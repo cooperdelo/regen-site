@@ -233,7 +233,13 @@ h1 .ch{display:inline-block;transform-origin:50% 70%;animation:wave 1.8s ease-in
  font:400 clamp(17px,calc(26*var(--u) + 6px),22px)/1.1 "Instrument Serif",Georgia,serif!important;letter-spacing:.005em;padding:6px 16px 7px!important;transform:rotate(-1.6deg);
  clip-path:polygon(0 8%,4% 0,11% 6%,19% 1%,28% 7%,37% 2%,46% 6%,55% 0,64% 5%,73% 1%,82% 6%,91% 0,100% 5%,98% 50%,100% 94%,92% 100%,83% 95%,74% 100%,65% 94%,56% 100%,47% 95%,38% 100%,29% 94%,20% 100%,11% 95%,3% 100%,0 92%,2% 50%)}
 /* opening ember: the ReGen flame drifts in over the sky, trailing sparks, and lands in the phone (Ditto's dove, our way) */
-.ember{position:absolute;left:0;top:0;z-index:11;width:calc(60*var(--u) + 20px);pointer-events:none;opacity:0;offset-path:var(--emp);offset-rotate:0deg;animation:emfly 3.6s 2.3s cubic-bezier(.45,.05,.35,1) forwards}
+.ember{display:none}
+/* small flame resting by the headline, gentle flicker, no flight */
+.hflame{display:inline-block;width:.42em;margin-left:.12em;vertical-align:.08em;opacity:0;animation:upin .7s 1.6s cubic-bezier(.2,.9,.3,1.2) forwards}
+.hflame svg{display:block;width:100%;height:auto;filter:drop-shadow(0 0 6px #ffb347) drop-shadow(0 0 16px #ff6a1a99);transform-origin:50% 100%;animation:flick 2.4s ease-in-out 2.4s infinite}
+@keyframes flick{0%,100%{transform:scale(1) rotate(0)}30%{transform:scale(1.06,.96) rotate(-2deg)}60%{transform:scale(.97,1.05) rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){.hflame{opacity:1;animation:none}.hflame svg{animation:none}}
+.sw .lab{display:none!important}
 .ember svg{display:block;width:100%;height:auto;filter:drop-shadow(0 0 8px #ffb347) drop-shadow(0 0 26px #ff6a1acc) drop-shadow(0 0 50px #ff6a1a66)}
 .ember i{position:absolute;left:40%;top:60%;width:6px;height:6px;border-radius:50%;background:#ffd28a;box-shadow:0 0 6px #ffae42;opacity:0;animation:spark 1s linear infinite}
 .ember i:nth-child(2){animation-delay:.2s;left:30%}.ember i:nth-child(3){animation-delay:.45s;left:55%}.ember i:nth-child(4){animation-delay:.7s;left:45%}
@@ -835,7 +841,7 @@ function speeds(){const u=Math.min(.8,Math.max(.45,hero.clientHeight/1600));for(
 const glints=seed=>{const c=document.createElement('canvas');c.width=940;c.height=120;const g=c.getContext('2d');let n=seed;const r=()=>(n=16807*n%2147483647)/2147483647;for(let i=0;i<60;i++){const y=30+70*r(),w=3+12*r();g.fillStyle=`rgba(255,240,215,${.35+.5*r()})`;g.fillRect(Math.round(930*r()),Math.round(y),Math.round(w),1);}return `url(${c.toDataURL()})`;};
 if(false){const gs=[glints(7),glints(91),glints(523)];hero.querySelectorAll('.near').forEach(w=>gs.forEach((g,i)=>{const e=document.createElement('i');e.className='glint';e.style.setProperty('--g',g);e.style.animationDelay=`${-.87*i}s`;w.append(e);}));}
 const h1=document.getElementById('h1');let ci=0;const lines=['the photos','you wish you had'];
-h1.innerHTML=lines.map(l=>[...l].map(c=>{const i=ci++;return `<span class="ch" style="animation-delay:${-60*i}ms,${600+28*i}ms">${c===' '?'&nbsp;':c}</span>`;}).join('')).join('<br>');
+h1.innerHTML=lines.map(l=>[...l].map(c=>{const i=ci++;return `<span class="ch" style="animation-delay:${-60*i}ms,${600+28*i}ms">${c===' '?'&nbsp;':c}</span>`;}).join('')).join('<br>');h1.insertAdjacentHTML('beforeend','<span class="hflame" aria-hidden="true"><svg viewBox="0 0 11 14"><defs><linearGradient id="hfg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset=".55" stop-color="#ff8a2a"/><stop offset="1" stop-color="#ff3d2e"/></linearGradient></defs><path fill="url(#hfg)" d="M5.6 0C6 3 9.8 4.6 9.8 8.6 9.8 11.6 7.8 14 5.2 14 2.4 14 .6 12 .6 9.4c0-2 1.2-3.3 2.2-4.2 0 1.7.7 2.7 1.6 3.1C3.9 5.7 4.6 2.6 5.6 0z"/></svg></span>');
 const tshade=document.getElementById('tshade');tshade.innerHTML=lines.join('<br>');
 const P=[['a/p1.webp','by the water, 7:42'],['a/p2.webp','the old town'],['a/p3.webp','golden hour'],['a/p4.webp','the walk home'],['a/p5.webp','last light'],['a/p6.webp','dinner after']];
 const RES=[['a/app/me-road-8.webp','dusk road']];
