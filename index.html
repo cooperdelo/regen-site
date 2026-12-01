@@ -224,6 +224,20 @@ h1 .ch{display:inline-block;transform-origin:50% 70%;animation:wave 1.8s ease-in
 .near{height:calc(250*var(--u))}
 #phone .rg .big{aspect-ratio:1/1}
 .hero{--phone-floor:calc(15*var(--u))}
+/* VARIANT B (?hero=split): text left, a bigger phone on the right standing in the harbor. Desktop only; phones keep the centered hero. */
+@media(min-width:1000px){
+ .hero.split{--title-fs:clamp(60px,calc(156*var(--u)),118px)}
+ .hero.split .center{left:max(6vw,48px);right:auto;width:min(46vw,640px);bottom:auto;top:50%;transform:translateY(-58%);align-items:flex-start}
+ .hero.split .stage,.hero.split h1,.hero.split .sub,.hero.split .eyebrow{text-align:left}
+ .hero.split h1{padding:0;white-space:normal}
+ .hero.split .sub{padding:0;max-width:30ch;margin-top:calc(26*var(--u) + 8px);font-size:clamp(18px,calc(30*var(--u) + 4px),22px)}
+ .hero.split .ctaw{left:max(6vw,48px);right:auto;bottom:auto;top:calc(50% + clamp(150px,22svh,210px));justify-content:flex-start}
+ .hero.split .phone.iph{--w:min(calc(720*var(--u)),30vw);--h:min(calc(1280*var(--u)),calc(100svh - 150px));left:auto;right:max(10vw,80px);margin:0;bottom:auto;top:clamp(96px,12svh,130px)}
+ .hero.split .center::before{content:"";position:absolute;inset:-90px -140px -200px -160px;z-index:-1;background:radial-gradient(closest-side,#2a1430a6,#2a143059 55%,#0000);pointer-events:none}
+ .hero.split .ctaw{z-index:12}
+ .hero.split .phone.iph{-webkit-mask-image:linear-gradient(#000 90%,#0000 100%);mask-image:linear-gradient(#000 90%,#0000 100%)}
+ .hero.split .phone-slot::after{content:"";position:absolute;right:calc(max(9vw,72px) - 6vw);bottom:0;width:calc(36vw + 12vw);height:70%;background:radial-gradient(50% 60% at 50% 60%,#ffd9a840,#0000 70%);pointer-events:none;z-index:-1}
+}
 /* hero swap demo */
 .sw .swc{position:absolute;left:calc(14*var(--pt));right:calc(14*var(--pt));top:calc(90*var(--pt));aspect-ratio:1/1;border-radius:calc(22*var(--pt));overflow:hidden;box-shadow:0 calc(10*var(--pt)) calc(30*var(--pt)) #0007;transition:opacity .35s,transform .35s}
 .sw .swc.out{opacity:0;transform:scale(.97)}
@@ -291,13 +305,9 @@ body{background:#14101a}
 #proof .row{justify-content:center}
 #looks .inner{text-align:center}
 .bgimg{image-rendering:pixelated}
-/* seamless scroll (designer): no paper edges, each scene fades in over the previous one */
+/* scene seams: a band of frosted liquid glass where two scenes meet (no colour fades, no overlap) */
 .scene::before{display:none!important}
-.scene+.scene{margin-top:-30svh}
-.scene+.scene .bgwrap{-webkit-mask-image:linear-gradient(#0000,#000 30svh);mask-image:linear-gradient(#0000,#000 30svh)}
-.scene+.scene>.inner{padding-top:calc(30svh + clamp(60px,9svh,110px))}
-.scene+.scene>.inner{pointer-events:none}.scene+.scene>.inner>*{pointer-events:auto}
-.scene:has(+.scene)>.inner{padding-bottom:calc(30svh + clamp(40px,6svh,80px))}
+.scene+.scene::after{content:"";position:absolute;left:0;right:0;top:-13svh;height:26svh;z-index:2;pointer-events:none;-webkit-backdrop-filter:blur(26px) saturate(1.3) brightness(1.04);backdrop-filter:blur(26px) saturate(1.3) brightness(1.04);-webkit-mask-image:linear-gradient(#0000,#000 38%,#000 62%,#0000);mask-image:linear-gradient(#0000,#000 38%,#000 62%,#0000)}
 /* a light paper break between the painted scenes (Ditto alternates) */
 #tired{color:#1d1620}
 #tired .bgwrap{background:#f3ead9}
@@ -313,7 +323,7 @@ body{background:#14101a}
 .stats small{display:block;margin-top:6px;font:500 13px Inter,sans-serif;color:#ffffffc0}
 @media(max-width:760px){.stats{grid-template-columns:minmax(0,1fr);gap:16px}.stats div{border:0}}
 /* tappable steps */
-.step{cursor:pointer}.step:focus-visible{outline:2px solid #fff;outline-offset:4px}
+
 #looks .sticker{top:calc(30svh + clamp(70px,10svh,120px))}
 .sticker.s2{right:auto;left:max(5vw,20px);rotate:-5deg;background:#ffc9d6}
 #looks .sticker.s2{top:calc(30svh + clamp(110px,15svh,170px))}
@@ -329,6 +339,31 @@ body{background:#14101a}
  #close>.inner{align-items:flex-start;text-align:left;justify-content:center;padding-bottom:clamp(60px,10svh,120px)}
  #close>.inner .h2{max-width:11ch}
 }
+.rg.dm{background:linear-gradient(#140c1cb3,#140c1c8c 40%,#140c1ca6)}
+.rg.dm .scr2.on{pointer-events:auto}
+:where(.rg.dm) button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rg.dm button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.rg.dm .brand{font:700 calc(15*var(--pt)) -apple-system,Inter}
+.rg.dm .dgrid{display:grid;grid-template-columns:1fr 1fr;gap:calc(8*var(--pt))}
+.rg.dm .dl{position:relative;display:block;aspect-ratio:4/5;border-radius:calc(14*var(--pt));overflow:hidden;transition:transform .18s}
+.rg.dm .dl:active,.rg.dm .lock:active,.rg.dm .rgbtn:active{transform:scale(.96)}
+.rg.dm .dl span{position:absolute;left:calc(8*var(--pt));bottom:calc(8*var(--pt));padding:calc(4*var(--pt)) calc(9*var(--pt));border-radius:99px;background:#140c1cb3;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:600 calc(10.5*var(--pt)) -apple-system,Inter}
+.rg.dm .pulse{position:absolute;left:50%;top:45%;width:calc(30*var(--pt));height:calc(30*var(--pt));margin:calc(-15*var(--pt));border-radius:50%;background:#ffffff59;border:calc(2*var(--pt)) solid #fff;box-shadow:0 0 0 0 #fff8;animation:dmp 1.6s ease-out infinite}
+.rg.dm.used .pulse{display:none}
+@keyframes dmp{70%{box-shadow:0 0 0 calc(16*var(--pt)) #fff0}100%{box-shadow:0 0 0 0 #fff0}}
+.rg.dm .lock{position:relative;display:block;aspect-ratio:3/4;border-radius:calc(10*var(--pt));overflow:hidden}
+.rg.dm .lock img{filter:saturate(.7) brightness(.7)}
+.rg.dm .lock b{position:absolute;inset:0;display:grid;place-items:center;font-size:calc(16*var(--pt))}
+.rg.dm .ln{margin:calc(10*var(--pt)) 0 0;text-align:center;font:600 calc(14*var(--pt)) -apple-system,Inter}
+.rg.dm .rgbtn{display:block;width:100%;text-decoration:none;cursor:pointer}
+.rg.dm .back{display:grid;cursor:pointer;color:#fff}
+.rg.dm .dtag{padding:calc(4*var(--pt)) calc(10*var(--pt));border-radius:99px;background:#ffffff24;font:600 calc(10.5*var(--pt)) Inter;color:#fff}
+.rg.dm .seg button{position:relative;text-align:center;padding:calc(9*var(--pt)) 0;font:600 calc(11.5*var(--pt)) Inter;transition:color .2s}
+.rg.dm .seg button.sel{color:#000}
+.rg.dm .again{display:block;width:100%;margin-top:calc(8*var(--pt));padding:calc(10*var(--pt));text-align:center;font:600 calc(12*var(--pt)) -apple-system,Inter;color:#ffffffc0}
+.rg.dm .lk-p{margin:calc(6*var(--pt)) 0 calc(4*var(--pt));text-align:center;font:500 calc(11.5*var(--pt))/1.45 -apple-system,Inter;color:#ffffffb8}
+.rg.dm .s-lock .sheet,.rg.dm .s-sheet .sheet{background:#1c1a22e6}
+.rg.dm .res.one{padding:0 calc(30*var(--pt))}
 .motto{margin:8px 0 0;font:400 22px/1.1 "Instrument Serif",serif;color:#ffffffd9}
 .taphint{display:block;margin-top:10px;font:600 20px/1 Caveat,cursive;color:#ffd9a8}
 #private .inner{display:flex;flex-direction:column;align-items:center;text-align:center}
@@ -513,13 +548,13 @@ footer .logo2 img{width:26px;height:26px;border-radius:7px}
   <div class="bgwrap"><img class="bgimg" alt="" loading="lazy" decoding="async"><div class="dots2"></div></div>
   <div class="inner">
     <span class="kicker in">how it works</span>
-    <h2 class="h2 in">three taps,<br>then dinner</h2><span class="taphint in">tap a step to see it in the phone</span>
+    <h2 class="h2 in">three taps,<br>then dinner</h2><span class="taphint in">try it: tap a look in the phone</span>
     <div class="how">
-      <div class="sphone iph" id="sphone" aria-hidden="true"><i class="hb act"></i><i class="hb vu"></i><i class="hb vd"></i><i class="hb pw"></i><div class="dev"><div class="bez"><div class="rgw2" id="rgw2"></div><div class="dyn"></div><div class="sb"><b>9:41</b><span><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#fff"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#fff"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#fff"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#fff"/></svg><svg viewBox="0 0 16 12"><path fill="#fff" d="M8 2.6c2.3 0 4.4.9 6 2.4l1.2-1.3C13.3 1.9 10.8.8 8 .8S2.7 1.9.8 3.7L2 5c1.6-1.5 3.7-2.4 6-2.4zm0 3.5c1.3 0 2.5.5 3.5 1.3l1.2-1.3C11.4 5 9.8 4.3 8 4.3S4.6 5 3.3 6.1l1.2 1.3c1-.8 2.2-1.3 3.5-1.3zm0 3.5c.5 0 .9.2 1.2.5L8 11.4 6.8 10.1c.3-.3.7-.5 1.2-.5z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="#fff" stroke-opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2" fill="#fff"/><path d="M25 4v4c.8-.3 1.3-1.1 1.3-2S25.8 4.3 25 4z" fill="#fff" fill-opacity=".5"/></svg></span></div></div></div></div>
+      <div class="sphone iph" id="sphone"><i class="hb act"></i><i class="hb vu"></i><i class="hb vd"></i><i class="hb pw"></i><div class="dev"><div class="bez"><div class="rgw2" id="rgw2"></div><div class="dyn"></div><div class="sb"><b>9:41</b><span><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#fff"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#fff"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#fff"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#fff"/></svg><svg viewBox="0 0 16 12"><path fill="#fff" d="M8 2.6c2.3 0 4.4.9 6 2.4l1.2-1.3C13.3 1.9 10.8.8 8 .8S2.7 1.9.8 3.7L2 5c1.6-1.5 3.7-2.4 6-2.4zm0 3.5c1.3 0 2.5.5 3.5 1.3l1.2-1.3C11.4 5 9.8 4.3 8 4.3S4.6 5 3.3 6.1l1.2 1.3c1-.8 2.2-1.3 3.5-1.3zm0 3.5c.5 0 .9.2 1.2.5L8 11.4 6.8 10.1c.3-.3.7-.5 1.2-.5z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="#fff" stroke-opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2" fill="#fff"/><path d="M25 4v4c.8-.3 1.3-1.1 1.3-2S25.8 4.3 25 4z" fill="#fff" fill-opacity=".5"/></svg></span></div></div></div></div>
       <div class="steps">
-        <div class="step glass" data-s="1" data-t="0" role="button" tabindex="0"><img class="obj" src="a/obj-diorama.webp" alt=""><span class="n">1</span><h3>Pick your looks</h3><p>Rooftop dinner, golden hour, coffee date. 200+ places you'd actually go.</p></div>
-        <div class="step glass" data-s="2" data-t="3400" role="button" tabindex="0"><img class="obj" src="a/obj-bundle.webp" alt=""><span class="n">2</span><h3>Tap Generate</h3><p>Your avatar is made once from a few selfies. Pick how many photos you want.</p></div>
-        <div class="step glass" data-s="3" data-t="6900" role="button" tabindex="0"><img class="obj" src="a/obj-camera.webp" alt=""><span class="n">3</span><h3>Post them on your profile</h3><p>Real-looking photos of you for Hinge, Tinder or Bumble, in minutes.</p></div>
+        <div class="step glass" data-s="1"><img class="obj" src="a/obj-diorama.webp" alt=""><span class="n">1</span><h3>Pick your looks</h3><p>Rooftop dinner, golden hour, coffee date. 200+ places you'd actually go.</p></div>
+        <div class="step glass" data-s="2"><img class="obj" src="a/obj-bundle.webp" alt=""><span class="n">2</span><h3>Tap Generate</h3><p>Your avatar is made once from a few selfies. Pick how many photos you want.</p></div>
+        <div class="step glass" data-s="3"><img class="obj" src="a/obj-camera.webp" alt=""><span class="n">3</span><h3>Post them on your profile</h3><p>Real-looking photos of you for Hinge, Tinder or Bumble, in minutes.</p></div>
       </div>
     </div>
   </div>
@@ -724,6 +759,7 @@ const flow=SwapDemo(document.getElementById('rgw'),[
   {name:'Dusk Road',t:'a/tpl/studio-look-20.webp',r:'a/app/me-road-8.webp',a:'a/app/me-avatar.webp'},
   {name:'Tropical Linen',t:'a/tpl/tropical-linen.webp',r:'a/app/r2-result.webp',a:'a/app/r2-avatar.webp'}]);
 /* M = mount: start when the sky and the first tile of each layer are decoded; wait for the font at most 600 ms (Ditto mounts ~1 s after navigation) */
+if(/[?&]hero=split\b/.test(location.search)||location.hash==='#split')document.getElementById('hero').classList.add('split');
 const key=[document.getElementById('skysrc'),hero.querySelector('.mid img'),hero.querySelector('.near img')];
 Promise.all(key.map(i=>i.decode().catch(()=>{}))).then(()=>Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,600))])).then(()=>{
   window.__M=performance.now();geo();setInterval(geo,300);
@@ -752,10 +788,41 @@ document.querySelectorAll('.cmp').forEach(c=>{const r=c.querySelector('input');c
 /* how it works: the live app loop drives the step cards */
 const steps=[...document.querySelectorAll('.step')];
 const FLOW2_ME={avatar:'a/app/me-avatar.webp',newWeek:['a/tpl-s/paris-steps.webp','a/tpl-s/amalfi-lunch.webp','a/tpl-s/riviera-beach.webp'],feed:['a/tpl-s/studio-look-20.webp','a/tpl-s/korean-cafe.webp','a/tpl-s/paris-steakhouse.webp','a/tpl-s/bar-holding-glass.webp'],big:'a/tpl/studio-look-20.webp',pick:0,results:['a/app/me-road-8.webp']};
-const FLOW2_B={avatar:'a/app/r2-avatar.webp',newWeek:['a/tpl-s/paris-steps.webp','a/tpl-s/amalfi-lunch.webp','a/tpl-s/riviera-beach.webp'],feed:['a/tpl-s/tropical-linen.webp','a/tpl-s/korean-cafe.webp','a/tpl-s/paris-steakhouse.webp','a/tpl-s/bar-holding-glass.webp'],big:'a/tpl/tropical-linen.webp',pick:0,results:['a/app/r2-result.webp']};
-const flow2=RGFlow(document.getElementById('rgw2'),{...FLOW2_B,onPhase:n=>{const st=n>=3?'3':String(n);steps.forEach(s=>s.classList.toggle('on',s.dataset.s===st));}});
-steps.forEach(s=>{const go=()=>{f2on=true;flow2.jump(+s.dataset.t);};s.addEventListener('click',go);s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});});
-let f2on=false;new IntersectionObserver(([e])=>{if(e.isIntersecting&&!f2on){f2on=true;flow2.start();}},{threshold:.3}).observe(document.getElementById('sphone'));
+/* interactive demo: a working copy of the app flow with real ReGen results (2 demo looks; the rest open an App Store sheet) */
+function RGDemo(el,o){
+  const P=o.looks.filter(l=>l.demo),L=o.looks.filter(l=>!l.demo);let cur=P[0],n=10,iv=0;
+  const img=(s,a='')=>`<img src="${s}" alt="${a}" decoding="async" loading="lazy">`;
+  el.classList.add('rg','dm');
+  el.innerHTML=`
+  <div class="scr2 s-home on"><div class="top"><div class="brand">Regen</div><span class="dtag">Demo</span></div>
+    <div class="h">Try a look</div>
+    <div class="dgrid">${P.map((l,k)=>`<button class="dl" data-k="${k}" aria-label="Try ${l.name}">${img(l.thumb,l.name)}<span>${l.name}</span>${k===0?'<em class="pulse"></em>':''}</button>`).join('')}</div>
+    <div class="h" style="margin-top:calc(14*var(--pt))">More in the app</div>
+    <div class="row3">${L.map(l=>`<button class="lock" aria-label="${l.name}, in the app">${img(l.thumb,l.name)}<b>&#128274;</b></button>`).join('')}</div></div>
+  <div class="scr2 s-look"><button class="back" aria-label="Back">&#8249;</button><div class="big"><img class="lb" alt="" decoding="async"></div><div class="ln"></div><button class="rgbtn go1">&#10022;&nbsp; Generate</button></div>
+  <div class="scr2 s-sheet"><div class="dim"></div><div class="sheet"><div class="grab"></div><h5>Generate photos</h5><div class="lbl">AVATAR</div><div class="avs"><div class="av sel"><i class="me"><img class="avi" alt="Your avatar" decoding="async"></i>Avatar 1</div></div><div class="lbl">NUMBER OF PHOTOS</div><div class="seg" role="radiogroup"><b></b>${[10,25,50].map((v,k)=>`<button role="radio" data-n="${v}" class="${k?'':'sel'}">${v}</button>`).join('')}</div><div class="fine">Demo with a real ReGen result. In the app it uses your own selfies.</div><button class="rgbtn go2">&#10022;&nbsp; Generate for 10 credits</button></div></div>
+  <div class="scr2 s-gen"><div class="gen"><div class="th"><img class="gt" alt="" decoding="async"></div><h6>Generating…</h6><div class="duo"><i><img class="gi" alt="" decoding="async"></i><span class="cnt">0/10</span></div><small>Sped up for the demo.<br>In the app it takes 3 to 5 minutes.</small></div></div>
+  <div class="scr2 s-res"><div class="rh"><div class="th"><img class="rt" alt="" decoding="async"></div><h6 class="rn">Your 10 photos</h6></div><div class="res one"><i class="lit"><img class="ri" alt="ReGen result" decoding="async"></i></div><a class="rgbtn" href="${o.store}">Get ReGen</a><button class="again">Try another look</button></div>
+  <div class="scr2 s-lock"><div class="dim"></div><div class="sheet"><div class="grab"></div><h5>This look is in the app</h5><p class="lk-p">The demo has 2 looks. ReGen has 200+, and it puts your own face in them.</p><a class="rgbtn" href="${o.store}">Get ReGen</a><button class="again x">Back to the demo</button></div></div>`;
+  const $=s=>el.querySelector(s);
+  const go=(name,ph)=>{el.querySelectorAll('.scr2').forEach(x=>x.classList.toggle('on',x.classList.contains(name)));o.onPhase&&o.onPhase(ph);};
+  const stop=()=>{clearInterval(iv);iv=0;};
+  el.querySelectorAll('.dl').forEach(b=>b.onclick=()=>{el.classList.add('used');cur=P[+b.dataset.k];$('.lb').src=cur.big;$('.ln').textContent=cur.name;go('s-look',1);});
+  el.querySelectorAll('.lock').forEach(b=>b.onclick=()=>{el.classList.add('used');go('s-lock',1);});
+  $('.back').onclick=()=>go('s-home',1);
+  $('.go1').onclick=()=>{$('.avi').src=cur.avatar;go('s-sheet',2);};
+  $('.s-sheet .dim').onclick=()=>go('s-look',1);$('.s-lock .dim').onclick=()=>go('s-home',1);
+  el.querySelectorAll('.seg button').forEach((b,k)=>b.onclick=()=>{n=+b.dataset.n;el.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('sel',x===b));$('.seg b').style.transform=`translateX(${k*100}%)`;$('.go2').innerHTML=`&#10022;&nbsp; Generate for ${n} credits`;});
+  $('.go2').onclick=()=>{$('.gt').src=cur.big;$('.gi').src=cur.avatar;let c=0;const N=n;$('.cnt').textContent=`0/${N}`;go('s-gen',3);stop();
+    iv=setInterval(()=>{c=Math.min(N,c+Math.ceil(N/12));$('.cnt').textContent=`${c}/${N}`;if(c>=N){stop();$('.rt').src=cur.big;$('.ri').src=cur.result;$('.rn').textContent=`Your ${N} photos`;setTimeout(()=>go('s-res',3),250);}},170);};
+  el.querySelectorAll('.again').forEach(b=>b.onclick=()=>{stop();go('s-home',1);});
+  o.onPhase&&o.onPhase(1);
+}
+RGDemo(document.getElementById('rgw2'),{store:'https://apps.apple.com/us/app/regen-ai-dating-photos/id6757136097?ct=lp-demo&mt=8',
+  looks:[{name:'Dusk Road',demo:1,thumb:'a/tpl-s/studio-look-20.webp',big:'a/tpl/studio-look-20.webp',result:'a/app/me-road-8.webp',avatar:'a/app/me-avatar.webp'},
+         {name:'Tropical Linen',demo:1,thumb:'a/tpl-s/tropical-linen.webp',big:'a/tpl/tropical-linen.webp',result:'a/app/r2-result.webp',avatar:'a/app/r2-avatar.webp'},
+         {name:'Paris Steps',thumb:'a/tpl-s/paris-steps.webp'},{name:'Amalfi Lunch',thumb:'a/tpl-s/amalfi-lunch.webp'},{name:'Riviera Beach',thumb:'a/tpl-s/riviera-beach.webp'}],
+  onPhase:n=>steps.forEach(s=>s.classList.toggle('on',s.dataset.s===String(n)))});
 /* looks wall: real look names from ReGen's template list, placeholder pictures */
 const NM={"studio-look-20": "Dusk Road", "amalfi-lunch": "Amalfi Lunch", "late-night-metro": "Late Night Metro", "greece-white-beach": "Greece White Beach", "paris-steps": "Paris Steps", "bar-holding-glass": "Bar Holding Glass", "brownstone-stoop": "Brownstone Stoop", "summer-europe-boat": "Summer Europe Boat", "korean-cafe": "Korean Cafe", "coastal-sunset-dinner": "Coastal Sunset Dinner", "vintage-lounge": "Vintage Lounge", "white-miami-yacht": "White Miami Yacht", "sidewalk-bistro": "Sidewalk Bistro", "mountain-balcony": "Mountain Balcony", "paris-steakhouse": "Paris Steakhouse", "riviera-beach": "Riviera Beach", "elevator-mirror": "Elevator Mirror", "pink-dinner-sunset": "Pink Dinner Sunset", "nyc-pizza-slice": "NYC Pizza Slice", "sunset-drive": "Sunset Drive", "all-black": "All Black", "light-cafe-side": "Light Cafe Side", "rocky-sunset-beach": "Rocky Sunset Beach", "parisian-espresso": "Parisian Espresso"};
 const LK=["a/tpl/studio-look-20.webp", "a/tpl/amalfi-lunch.webp", "a/tpl/late-night-metro.webp", "a/tpl/greece-white-beach.webp", "a/tpl/paris-steps.webp", "a/tpl/bar-holding-glass.webp", "a/tpl/brownstone-stoop.webp", "a/tpl/summer-europe-boat.webp", "a/tpl/korean-cafe.webp", "a/tpl/coastal-sunset-dinner.webp", "a/tpl/vintage-lounge.webp", "a/tpl/white-miami-yacht.webp", "a/tpl/sidewalk-bistro.webp", "a/tpl/mountain-balcony.webp", "a/tpl/paris-steakhouse.webp", "a/tpl/riviera-beach.webp", "a/tpl/elevator-mirror.webp", "a/tpl/pink-dinner-sunset.webp", "a/tpl/nyc-pizza-slice.webp", "a/tpl/sunset-drive.webp", "a/tpl/all-black.webp", "a/tpl/light-cafe-side.webp", "a/tpl/rocky-sunset-beach.webp", "a/tpl/parisian-espresso.webp"];
