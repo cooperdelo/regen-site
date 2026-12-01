@@ -19,3 +19,9 @@ html body{background:#1b1622!important}
 .rg-legal-bar img{width:28px;height:28px;border-radius:7px}
 .rg-legal-bar .cta{padding:10px 16px;border-radius:999px;background:#fff;color:#000!important;font-weight:600}
 [data-framer-root] [data-framer-component-type="RichTextContainer"]:not(:has([class*="framer-styles-preset"])) p{font-family:"Instrument Serif",Georgia,serif!important;--framer-font-family:"Instrument Serif",Georgia,serif!important;font-weight:400!important;--framer-font-weight:400!important;font-size:clamp(44px,7vw,76px)!important;--framer-font-size:clamp(44px,7vw,76px)!important;line-height:1.02!important;color:#fff!important;--framer-text-color:#fff!important;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.rg-legal-foot{position:relative;z-index:50;background:#120d16;color:#ffffffb8;padding:48px max(5vw,20px) 64px;font:500 14px/1.4 Inter,system-ui,sans-serif}
+.rg-legal-foot .fw{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
+.rg-legal-foot a{color:#fff!important;text-decoration:none;margin-right:18px}
+.rg-legal-foot .logo2{display:flex;align-items:center;gap:8px;font:600 18px Inter,sans-serif;margin:0}
+.rg-legal-foot .logo2 img{width:26px;height:26px;border-radius:7px}
+.rg-legal-foot .motto{margin:8px 0 0;font:400 22px/1.1 "Instrument Serif",Georgia,serif;color:#ffffffd9}
