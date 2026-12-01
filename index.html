@@ -772,7 +772,7 @@ function SwapDemo(el,pairs){
   function setCap(k,t){cap.classList.remove('on');setTimeout(()=>{cap.querySelector('b').textContent=k;cap.querySelector('b').style.display=k?'':'none';cap.querySelector('span').textContent=t;cap.classList.add('on');},160);}
   function set(i,u){if(i.getAttribute('src')!==u)i.src=u;}
   function load(p){set($('.t'),p.t);set($('.r'),p.r);set(face.querySelector('img'),p.a);card.style.setProperty('--k','0%');}
-  pairs.forEach(p=>[p.t,p.r,p.a].forEach(u=>{const im=new Image();im.decoding='async';im.src=u;}));
+  addEventListener('load',()=>setTimeout(()=>pairs.forEach(p=>[p.t,p.r,p.a].forEach(u=>{const im=new Image();im.decoding='async';im.src=u;})),1500),{once:true});
   function sweep(ms){const t0=performance.now();card.classList.add('scan');(function f(t){const x=Math.min(1,(t-t0)/ms),e=x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;card.style.setProperty('--k',(e*100).toFixed(2)+'%');if(x<1&&alive)raf=requestAnimationFrame(f);else card.classList.remove('scan');})(t0);}
   function cycle(){const p=pairs[n%pairs.length];n++;
     card.classList.remove('out');face.classList.remove('on','scan','done');load(p);lab.textContent='Template · '+p.name;lab.classList.remove('you');st.textContent='';
@@ -803,13 +803,13 @@ Promise.all(key.map(i=>i.decode().catch(()=>{}))).then(()=>Promise.race([documen
 }
 </script>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
 <script>
 {
 /* sticky scenes: pre-dithered images, set the source just before they come near the screen */
 const scenes=[...document.querySelectorAll('.scene')];
-const ioArt=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;const s=e.target;ioArt.unobserve(s);const im=s.querySelector('.bgimg');im.style.objectPosition=s.dataset.pos;const b=s.dataset.art.replace('.webp','');im.sizes='100vw';im.srcset=`${b}-800.webp 800w, ${b}-1600.webp 1600w`;im.src=`${b}-1600.webp`;}},{rootMargin:'120% 0px'});
-scenes.forEach(s=>ioArt.observe(s));
+const ioArt=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;const s=e.target;ioArt.unobserve(s);const im=s.querySelector('.bgimg');im.style.objectPosition=s.dataset.pos;const b=s.dataset.art.replace('.webp','');im.sizes='100vw';im.srcset=`${b}-800.webp 800w, ${b}-1600.webp 1600w`;im.src=`${b}-1600.webp`;}},{rootMargin:'80% 0px'});
+{const go=()=>setTimeout(()=>scenes.forEach(s=>ioArt.observe(s)),400);document.readyState==='complete'?go():addEventListener('load',go,{once:true});}
 /* entrances: ah-in-up once, staggered by order inside each section */
 const ioIn=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){const el=e.target,sib=[...el.closest('.inner,.scene').querySelectorAll('.in')];el.style.animationDelay=`${Math.min(6,sib.indexOf(el))*90}ms`;el.classList.add('seen');ioIn.unobserve(el);}}},{threshold:.25});
 document.querySelectorAll('.in').forEach(el=>ioIn.observe(el));
@@ -864,7 +864,7 @@ document.getElementById('t2').innerHTML=half(LK.slice(12))+half(LK.slice(12));
 /* sticky install bar on phones once the hero is passed */
 const bar=document.getElementById('bar');new IntersectionObserver(([e])=>bar.classList.toggle('show',!e.isIntersecting),{threshold:.15}).observe(document.getElementById('hero'));
 /* desktop QR to the tagged App Store link */
-try{new QRCode(document.getElementById('qr'),{text:'https://apps.apple.com/us/app/regen-ai-dating-photos/id6757136097?ct=lp-qr&mt=8',width:96,height:96,colorDark:'#1a1418',colorLight:'#ffffff'});}catch(e){}
+{const q=document.getElementById('qr');if(q){const io=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;io.disconnect();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';s.onload=()=>{try{new QRCode(q,{text:'https://apps.apple.com/us/app/regen-ai-dating-photos/id6757136097?ct=lp-qr&mt=8',width:96,height:96,colorDark:'#1a1418',colorLight:'#ffffff'});}catch(_){}};document.head.appendChild(s);},{rootMargin:'100% 0px'});io.observe(q);}}
 }
 </script>
 
