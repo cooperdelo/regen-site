@@ -358,7 +358,7 @@ body{background:#14101a}
  #close .bgwrap{animation:fadein linear both;animation-timeline:--sec;animation-range:entry 0% entry 60%}
 }
 @keyframes paneup{from{transform:translateY(22vh) scale(.94);opacity:.2}}
-@keyframes iris{from{clip-path:circle(12% at 50% 100%)}to{clip-path:circle(150% at 50% 100%)}}
+@keyframes iris{from{clip-path:inset(38% 6% 0 6% round 48px 48px 0 0)}to{clip-path:inset(0 0 0 0 round 0)}}
 @keyframes wipe{from{clip-path:polygon(0 100%,100% 70%,100% 100%,0 100%)}to{clip-path:polygon(0 -40%,100% -80%,100% 100%,0 100%)}}
 @keyframes zoomthru{from{transform:scale(1.6);filter:blur(10px)}}
 @keyframes fadein{from{opacity:0}}
@@ -545,6 +545,8 @@ footer{background:radial-gradient(40% 70% at 30% 100%,#5b3b7a99,transparent),rad
 @media(max-width:899px){#close .eq{justify-content:center;gap:6px;margin:0 auto 30px;max-width:100%}#close .eq figure{width:22vw}#close .eq figure.out{width:28vw}#close .eq .op{font-size:28px}#close .eq figcaption{font-size:15px}}
 #close .qrw{width:max-content;max-width:360px}
 #close .qrw .q img,#close .qrw .q canvas{width:96px!important;height:96px!important}
+/* never show the Framer page colour behind clipped scenes */
+#regen-root,.scene{background:#140f1c}
 .motto{margin:8px 0 0;font:400 22px/1.1 "Instrument Serif",serif;color:#ffffffd9}
 .taphint{display:block;margin-top:10px;font:600 20px/1 Caveat,cursive;color:#ffd9a8}
 #private .inner{display:flex;flex-direction:column;align-items:center;text-align:center}
