@@ -704,7 +704,9 @@ function SwapDemo(el,pairs){
   <div class="face"><i><img alt="" decoding="async"><s></s></i><div><b>Your face</b><small>from a few selfies</small></div><span class="st"></span></div>`;
   const $=q=>el.querySelector(q),card=$('.swc'),face=$('.face'),lab=$('.lab'),st=$('.st'),cap=$('.cap');
   function setCap(k,t){cap.classList.remove('on');setTimeout(()=>{cap.querySelector('b').textContent=k;cap.querySelector('b').style.display=k?'':'none';cap.querySelector('span').textContent=t;cap.classList.add('on');},160);}
-  function load(p){$('.t').src=p.t;$('.r').src=p.r;face.querySelector('img').src=p.a;card.style.setProperty('--k','0%');}
+  function set(i,u){if(i.getAttribute('src')!==u)i.src=u;}
+  function load(p){set($('.t'),p.t);set($('.r'),p.r);set(face.querySelector('img'),p.a);card.style.setProperty('--k','0%');}
+  pairs.forEach(p=>[p.t,p.r,p.a].forEach(u=>{const im=new Image();im.decoding='async';im.src=u;}));
   function sweep(ms){const t0=performance.now();card.classList.add('scan');(function f(t){const x=Math.min(1,(t-t0)/ms),e=x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;card.style.setProperty('--k',(e*100).toFixed(2)+'%');if(x<1&&alive)raf=requestAnimationFrame(f);else card.classList.remove('scan');})(t0);}
   function cycle(){const p=pairs[n%pairs.length];n++;
     card.classList.remove('out');face.classList.remove('on','scan','done');load(p);lab.textContent='Template · '+p.name;lab.classList.remove('you');st.textContent='';
