@@ -499,6 +499,30 @@ footer{padding-bottom:0!important;overflow:hidden;background:linear-gradient(#12
 footer{background:radial-gradient(40% 70% at 30% 100%,#5b3b7a99,transparent),radial-gradient(35% 60% at 72% 85%,#c0603a55,transparent),linear-gradient(#120d16,#1c1530 60%,#2a1d3a)!important}
 .track .pr figcaption{display:none!important}
 .track .pr img{border:0!important;outline:0!important}
+/* salon hang: a gallery wall of real looks, mixed sizes, picture lights above each, no frames or captions */
+.salon{position:relative;width:min(1180px,94vw);height:clamp(520px,58vw,700px);margin:44px auto 0}
+.hang{position:absolute;margin:0;transition:transform .6s cubic-bezier(.2,.9,.3,1.1)}
+.hang img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:2px;box-shadow:0 1px 2px #0007,0 22px 40px -14px #000d,0 40px 80px -30px #0009}
+.hang::before{content:"";position:absolute;left:-30%;right:-30%;top:-34%;height:60%;z-index:-1;background:radial-gradient(50% 60% at 50% 30%,#ffe2b04d,#ffe2b000 70%);opacity:.0;transition:opacity 1.2s}
+.hang::after{content:"";position:absolute;left:50%;top:-14px;width:34%;height:6px;translate:-50% 0;border-radius:3px;background:linear-gradient(#5b4a3a,#2a221a);box-shadow:0 2px 3px #0008}
+.salon.lit .hang::before{opacity:1}
+.hang:hover{transform:translateY(-6px) scale(1.03);z-index:3}
+.g1{left:0;top:8%;width:21%;height:46%}
+.g2{left:23%;top:0;width:15%;height:30%}
+.g3{left:23%;top:34%;width:15%;height:34%}
+.g4{left:40%;top:4%;width:22%;height:58%}
+.g5{left:64%;top:0;width:17%;height:36%}
+.g6{left:83%;top:6%;width:17%;height:40%}
+.g7{left:64%;top:40%;width:17%;height:30%}
+.g8{left:2%;top:60%;width:19%;height:36%}
+.g9{left:23%;top:72%;width:15%;height:28%}
+.g10{left:40%;top:66%;width:22%;height:34%}
+.g11{left:83%;top:50%;width:17%;height:46%}
+@media(max-width:760px){.salon{height:auto;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 6vw 30px;width:100vw;margin-left:calc(50% - 50vw);scrollbar-width:none}.salon::-webkit-scrollbar{display:none}
+ .hang{position:relative;left:auto!important;top:auto!important;flex:none;width:62vw!important;height:78vw!important;scroll-snap-align:center}.hang:nth-child(even){margin-top:30px}}
+.rg.dm .s-res .rh{margin-top:calc(14*var(--pt))!important}
+.rg.dm .s-res .rh .th{width:calc(40*var(--pt))!important}
+.rg.dm .res.many i.big{aspect-ratio:1/1}
 .motto{margin:8px 0 0;font:400 22px/1.1 "Instrument Serif",serif;color:#ffffffd9}
 .taphint{display:block;margin-top:10px;font:600 20px/1 Caveat,cursive;color:#ffd9a8}
 #private .inner{display:flex;flex-direction:column;align-items:center;text-align:center}
@@ -700,10 +724,7 @@ footer .logo2 img{width:26px;height:26px;border-radius:7px}
   <div class="bgwrap"><img class="bgimg" alt="" decoding="async"><div class="dots2"></div></div>
   <div class="inner">
     <h2 class="h2 in">pick any of 200+ looks.<br>ReGen puts you in it.</h2>
-    <div class="wall in">
-      <div class="track" id="t1"></div>
-      <div class="track rev" id="t2"></div>
-    </div>
+    <div class="salon in" id="salon"></div>
   </div>
 </section>
 
@@ -963,8 +984,10 @@ const NM={"studio-look-20": "Dusk Road", "amalfi-lunch": "Amalfi Lunch", "late-n
 const LK=["a/tpl/studio-look-20.webp", "a/tpl/amalfi-lunch.webp", "a/tpl/late-night-metro.webp", "a/tpl/greece-white-beach.webp", "a/tpl/paris-steps.webp", "a/tpl/bar-holding-glass.webp", "a/tpl/brownstone-stoop.webp", "a/tpl/summer-europe-boat.webp", "a/tpl/korean-cafe.webp", "a/tpl/coastal-sunset-dinner.webp", "a/tpl/vintage-lounge.webp", "a/tpl/white-miami-yacht.webp", "a/tpl/sidewalk-bistro.webp", "a/tpl/mountain-balcony.webp", "a/tpl/paris-steakhouse.webp", "a/tpl/riviera-beach.webp", "a/tpl/elevator-mirror.webp", "a/tpl/pink-dinner-sunset.webp", "a/tpl/nyc-pizza-slice.webp", "a/tpl/sunset-drive.webp", "a/tpl/all-black.webp", "a/tpl/light-cafe-side.webp", "a/tpl/rocky-sunset-beach.webp", "a/tpl/parisian-espresso.webp"];
 const card=(src,i)=>`<figure class="pr"><img src="${src}" alt="" loading="lazy"><figcaption>${NM[src.split('/').pop().replace('.webp','')]}</figcaption></figure>`;
 const half=a=>a.map((x,i)=>card(x,i)).join('');
-document.getElementById('t1').innerHTML=half(LK.slice(0,12))+half(LK.slice(0,12));
-document.getElementById('t2').innerHTML=half(LK.slice(12))+half(LK.slice(12));
+{const S=document.getElementById('salon');const pick=[0,3,6,1,9,13,16,4,20,11,22];
+ const cls=['g1','g2','g3','g4','g5','g6','g7','g8','g9','g10','g11'];
+ S.innerHTML=pick.map((k,n)=>`<figure class="hang ${cls[n]}"><img decoding="async" loading="lazy" src="${LK[k]}" alt="ReGen look: ${NM[LK[k].split('/').pop().replace('.webp','')]}"></figure>`).join('');
+ const io=new IntersectionObserver(([e])=>{S.classList.toggle('lit',e.isIntersecting);},{threshold:.15});io.observe(S);}
 /* sticky install bar on phones once the hero is passed */
 const bar=document.getElementById('bar');new IntersectionObserver(([e])=>bar.classList.toggle('show',!e.isIntersecting),{threshold:.15}).observe(document.getElementById('hero'));
 /* desktop QR to the tagged App Store link */
