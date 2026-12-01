@@ -270,6 +270,31 @@ body{background:#14101a}
 #proof .row{justify-content:center}
 #looks .inner{text-align:center}
 .bgimg{image-rendering:pixelated}
+/* seamless scroll (designer): no paper edges, each scene fades in over the previous one */
+.scene::before{display:none!important}
+.scene+.scene{margin-top:-30svh}
+.scene+.scene .bgwrap{-webkit-mask-image:linear-gradient(#0000,#000 30svh);mask-image:linear-gradient(#0000,#000 30svh)}
+.scene+.scene>.inner{padding-top:calc(30svh + clamp(60px,9svh,110px))}
+.scene+.scene>.inner{pointer-events:none}.scene+.scene>.inner>*{pointer-events:auto}
+.scene:has(+.scene)>.inner{padding-bottom:calc(30svh + clamp(40px,6svh,80px))}
+/* a light paper break between the painted scenes (Ditto alternates) */
+#tired{color:#1d1620}
+#tired .bgwrap{background:#f3ead9}
+#tired .bgimg,#tired .dots2{display:none}
+#tired .bgwrap::after{background:radial-gradient(120% 80% at 50% 40%,#0000 55%,#3b2a1a14),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+#tired .vs small{color:#1d1620a6}
+#tired .notif{background:#ffffffb8;color:#1d1620;box-shadow:0 18px 40px #3b2a1a2e,inset 0 0 0 1px #ffffff}
+#tired .nbody p{color:#1d1620d0}
+/* stats (true product facts only) */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:40px auto 0;max-width:760px;width:100%;padding:22px 8px}
+.stats div{text-align:center;padding:0 10px;border-left:1px solid #ffffff26}.stats div:first-child{border:0}
+.stats b{display:block;font:400 clamp(30px,3.4vw,44px)/1 "Instrument Serif",serif;color:#fff}
+.stats small{display:block;margin-top:6px;font:500 13px Inter,sans-serif;color:#ffffffc0}
+@media(max-width:760px){.stats{grid-template-columns:minmax(0,1fr);gap:16px}.stats div{border:0}}
+/* tappable steps */
+.step{cursor:pointer}.step:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.motto{margin:8px 0 0;font:400 22px/1.1 "Instrument Serif",serif;color:#ffffffd9}
+.taphint{display:block;margin-top:10px;font:600 20px/1 Caveat,cursive;color:#ffd9a8}
 #private .inner{display:flex;flex-direction:column;align-items:center;text-align:center}
 #private .cards3{width:100%}
 #private .pricing{width:100%;margin-inline:auto}
@@ -400,12 +425,12 @@ footer .logo2 img{width:26px;height:26px;border-radius:7px}
 <link rel="canonical" href="https://withregen.com/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://withregen.com/">
 <meta property="og:title" content="ReGen: AI dating photos from your own pictures">
-<meta property="og:description" content="Realistic dating profile photos made from your own photos. Still you, on your best night. iPhone app, first photo free.">
+<meta property="og:description" content="Realistic dating profile photos made from your own photos. Still you, on your best night. iPhone app for Hinge, Tinder and Bumble.">
 <meta property="og:image" content="https://withregen.com/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://withregen.com/og.jpg">
 <meta name="theme-color" content="#d99a6c"><link rel="icon" href="a/icon.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "ReGen: AI Dating Photos", "operatingSystem": "iOS", "applicationCategory": "LifestyleApplication", "description": "Turn your own photos into realistic dating profile photos for Hinge, Tinder and Bumble.", "url": "https://withregen.com/", "downloadUrl": "https://apps.apple.com/us/app/regen-ai-dating-photos/id6757136097", "image": "https://withregen.com/og.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is ReGen a dating app?", "acceptedAnswer": {"@type": "Answer", "text": "No. ReGen makes photos of you for the dating apps you already use, like Hinge, Tinder and Bumble. Add them to your profile there."}}, {"@type": "Question", "name": "Will it actually look like me?", "acceptedAnswer": {"@type": "Answer", "text": "That's the whole point. ReGen keeps your face from the photos you add. Add 3 to 6 clear photos of you for the closest match."}}, {"@type": "Question", "name": "Is it allowed on Hinge, Tinder and Bumble?", "acceptedAnswer": {"@type": "Answer", "text": "They want photos that show the real you. ReGen photos are made from your own face, so they still look like you. Mix them with your favorite real photos."}}, {"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "Usually a few minutes. We'll tell you when they're ready."}}, {"@type": "Question", "name": "How much is it?", "acceptedAnswer": {"@type": "Answer", "text": "Your first photo is free. After that, see the plans in the app."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is ReGen a dating app?", "acceptedAnswer": {"@type": "Answer", "text": "No. ReGen makes photos of you for the dating apps you already use, like Hinge, Tinder and Bumble. Add them to your profile there."}}, {"@type": "Question", "name": "Will it actually look like me?", "acceptedAnswer": {"@type": "Answer", "text": "That's the whole point. ReGen keeps your face from the photos you add. Add 3 to 6 clear photos of you for the closest match."}}, {"@type": "Question", "name": "Is it allowed on Hinge, Tinder and Bumble?", "acceptedAnswer": {"@type": "Answer", "text": "They want photos that show the real you. ReGen photos are made from your own face, so they still look like you. Mix them with your favorite real photos."}}, {"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "Usually a few minutes. We'll tell you when they're ready."}}, {"@type": "Question", "name": "How much is it?", "acceptedAnswer": {"@type": "Answer", "text": "You buy credits in the app and pick 10, 25 or 50 photos per batch. See the current plans in the app."}}]}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lq" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage id="lqmap" result="map" preserveAspectRatio="none"/><feDisplacementMap id="lqbend" in="SourceGraphic" in2="map" scale="0" xChannelSelector="R" yChannelSelector="G" result="bent"/><feImage id="lqrim" result="rim" preserveAspectRatio="none"/><feBlend in="rim" in2="bent" mode="screen"/></filter></svg>
@@ -430,6 +455,7 @@ footer .logo2 img{width:26px;height:26px;border-radius:7px}
     <div class="pairs">
       <figure class="pr bare in"><div class="cmp" data-sweep><img src="a/me-before.webp" alt="Selfie before ReGen"><img class="after" src="a/app/me-road-8.webp" alt="ReGen photo after"><span class="tag l">Before</span><span class="tag r">ReGen</span><div class="bar"></div><div class="knob">&#8596;</div><input type="range" min="0" max="100" value="50" aria-label="Compare before and after"></div><figcaption>my selfie &rarr; dusk road</figcaption></figure>
     </div>
+    <div class="stats glass in"><div><b>100+</b><small>looks to pick from</small></div><div><b>3–5 min</b><small>per batch</small></div><div><b>10 · 25 · 50</b><small>photos per batch</small></div></div>
     <p class="note in">Founder's own photos. More real results from ReGen creators, with their permission, coming soon.</p>
     <div class="row in"><a class="btn" href="https://apps.apple.com/us/app/regen-ai-dating-photos/id6757136097?ct=lp-proof&mt=8"><svg viewBox="0 0 24 24"><path fill="#1a1418" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.9-4.2zM13.9 5.3c.7-.9 1.2-2 1-3.2-1 .1-2.2.7-3 1.6-.6.7-1.2 1.9-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>Make yours</a></div>
   </div>
@@ -452,13 +478,13 @@ footer .logo2 img{width:26px;height:26px;border-radius:7px}
   <div class="bgwrap"><img class="bgimg" alt="" loading="lazy" decoding="async"><div class="dots2"></div></div>
   <div class="inner">
     <span class="kicker in">how it works</span>
-    <h2 class="h2 in">three taps,<br>then dinner</h2>
+    <h2 class="h2 in">three taps,<br>then dinner</h2><span class="taphint in">tap a step to see it in the phone</span>
     <div class="how">
       <div class="sphone iph" id="sphone"><i class="hb act"></i><i class="hb vu"></i><i class="hb vd"></i><i class="hb pw"></i><div class="dev"><div class="bez"><div class="rgw2" id="rgw2"></div><div class="dyn"></div><div class="sb"><b>9:41</b><span><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#fff"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#fff"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#fff"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#fff"/></svg><svg viewBox="0 0 16 12"><path fill="#fff" d="M8 2.6c2.3 0 4.4.9 6 2.4l1.2-1.3C13.3 1.9 10.8.8 8 .8S2.7 1.9.8 3.7L2 5c1.6-1.5 3.7-2.4 6-2.4zm0 3.5c1.3 0 2.5.5 3.5 1.3l1.2-1.3C11.4 5 9.8 4.3 8 4.3S4.6 5 3.3 6.1l1.2 1.3c1-.8 2.2-1.3 3.5-1.3zm0 3.5c.5 0 .9.2 1.2.5L8 11.4 6.8 10.1c.3-.3.7-.5 1.2-.5z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="#fff" stroke-opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2" fill="#fff"/><path d="M25 4v4c.8-.3 1.3-1.1 1.3-2S25.8 4.3 25 4z" fill="#fff" fill-opacity=".5"/></svg></span></div></div></div></div>
       <div class="steps">
-        <div class="step glass" data-s="1"><img class="obj" src="a/obj-diorama.webp" alt=""><span class="n">1</span><h3>Pick your looks</h3><p>Rooftop dinner, golden hour, coffee date. 100+ places you'd actually go.</p></div>
-        <div class="step glass" data-s="2"><img class="obj" src="a/obj-bundle.webp" alt=""><span class="n">2</span><h3>Tap Generate</h3><p>Your avatar is made once from a few selfies. Pick how many photos you want.</p></div>
-        <div class="step glass" data-s="3"><img class="obj" src="a/obj-camera.webp" alt=""><span class="n">3</span><h3>Post them on your profile</h3><p>Real-looking photos of you for Hinge, Tinder or Bumble, in minutes. Your first one is free.</p></div>
+        <div class="step glass" data-s="1" data-t="0" role="button" tabindex="0" aria-label="Show step 1 in the phone"><img class="obj" src="a/obj-diorama.webp" alt=""><span class="n">1</span><h3>Pick your looks</h3><p>Rooftop dinner, golden hour, coffee date. 100+ places you'd actually go.</p></div>
+        <div class="step glass" data-s="2" data-t="3400" role="button" tabindex="0" aria-label="Show step 2 in the phone"><img class="obj" src="a/obj-bundle.webp" alt=""><span class="n">2</span><h3>Tap Generate</h3><p>Your avatar is made once from a few selfies. Pick how many photos you want.</p></div>
+        <div class="step glass" data-s="3" data-t="6900" role="button" tabindex="0" aria-label="Show step 3 in the phone"><img class="obj" src="a/obj-camera.webp" alt=""><span class="n">3</span><h3>Post them on your profile</h3><p>Real-looking photos of you for Hinge, Tinder or Bumble, in minutes.</p></div>
       </div>
     </div>
   </div>
@@ -466,7 +492,7 @@ footer .logo2 img{width:26px;height:26px;border-radius:7px}
 
 <section class="scene" data-art="a/piazza.webp" data-pos="50% 60%" id="looks">
   <div class="bgwrap"><img class="bgimg" alt="" loading="lazy" decoding="async"><div class="dots2"></div></div>
-  <div class="sticker in">100+ looks<small>new ones every week</small></div>
+  <div class="sticker in">100+ looks<small>and counting</small></div>
   <div class="inner">
     <span class="kicker in">pick a look, become it</span>
     <h2 class="h2 in">pick any of 100+ looks.<br>ReGen puts you in it.</h2>
@@ -487,7 +513,7 @@ footer .logo2 img{width:26px;height:26px;border-radius:7px}
       <div class="c3 glass in"><img class="obj3" src="a/obj-torn.webp" alt=""><h3>Delete anytime</h3><p>Remove your uploads and results whenever you want.</p></div>
       <div class="c3 glass in"><img class="obj3" src="a/obj-stamp.webp" alt="" style="width:130px"><h3>Made from you</h3><p>No stock models, no strangers. Every photo starts from your own selfies.</p></div>
     </div>
-    <div class="pricing glass in" style="grid-template-columns:repeat(2,minmax(0,1fr));max-width:520px"><div><b>Free</b><small>your first photo</small></div><div><b>10 · 25 · 50</b><small>photos per batch</small></div></div>
+    
     <div class="faq glass in">
       <details><summary>Is ReGen a dating app?</summary><p>No. ReGen makes photos of you for the dating apps you already use, like Hinge, Tinder and Bumble. Add them to your profile there.</p></details>
       <details><summary>Will it actually look like me?</summary><p>That's the whole point. ReGen keeps your face from the photos you add. Add 3 to 6 clear photos of you for the closest match.</p></details>
@@ -495,7 +521,7 @@ footer .logo2 img{width:26px;height:26px;border-radius:7px}
       <details><summary>How many photos do I get?</summary><p>Each look gives you a set of photos to choose from. Keep the ones you'd post.</p></details>
       <details><summary>How long does it take?</summary><p>Usually a few minutes. We'll tell you when they're ready.</p></details>
       <details><summary>What happens to my photos?</summary><p>They're used to make your photos and stay in your account. You can delete them anytime.</p></details>
-      <details><summary>How much is it?</summary><p>Your first photo is free. After that, see the plans in the app.</p></details>
+      <details><summary>How much is it?</summary><p>You buy credits in the app and pick 10, 25 or 50 photos per batch. See the current plans in the app.</p></details>
     </div>
   </div>
 </section>
@@ -509,7 +535,7 @@ footer .logo2 img{width:26px;height:26px;border-radius:7px}
     <div class="qrw glass in"><div class="q" id="qr"></div><p>On a computer? Scan to get ReGen on your iPhone.</p></div>
   </div>
 </section>
-<footer><div class="fw"><div class="logo2"><img src="a/icon.png" alt="">ReGen</div><div><a href="mailto:regen@bounty.app">regen@bounty.app</a><a href="/help">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div><div>&copy; 2026 ReGen</div></div></footer>
+<footer><div class="fw"><div><div class="logo2"><img src="a/icon.png" alt="">ReGen</div><p class="motto">Better photos. More matches.</p></div><div><a href="mailto:regen@bounty.app">regen@bounty.app</a><a href="/help">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div><div>&copy; 2026 ReGen</div></div></footer>
 <div class="bar glass" id="bar"><img src="a/icon.png" alt=""><div>ReGen<small>Dating photos that still look like you</small></div><a href="https://apps.apple.com/us/app/regen-ai-dating-photos/id6757136097?ct=lp-sticky&mt=8">Get</a></div>
 
 <script>
@@ -536,7 +562,7 @@ window.RGFlow=function(el,o){
   const $=s=>el.querySelector(s);
   const scr=n=>el.querySelectorAll('.scr2').forEach(x=>x.classList.toggle('on',x.classList.contains(n)));
   const fing=$('.fing');
-  const at=(ms,f)=>timers.push(setTimeout(()=>alive&&f(),ms));
+  let off=0;const at=(ms,f)=>{const d=ms-off;if(d<=0){alive&&f();return;}timers.push(setTimeout(()=>alive&&f(),d));};
   /* position inside the phone, measured against the element's own screen so screen transitions never shift the target */
   function pos(t){const s=t.closest('.scr2'),r=t.getBoundingClientRect(),sr=s.getBoundingClientRect(),bw=el.clientWidth/sr.width||1;return [(r.left-sr.left+r.width/2)*bw,(r.top-sr.top+r.height/2)*bw];}
   function moveTo(t){const [x,y]=pos(t);fing.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;}
@@ -564,10 +590,11 @@ window.RGFlow=function(el,o){
     const reveal=()=>{if(done||!landed||!shown)return;done=true;tiles.forEach((t,i)=>setTimeout(()=>alive&&t.classList.add('lit'),i*140));};
     at(7100,()=>{if(o.waitLanding)o.waitLanding(tiles[0],()=>{landed=true;reveal();});});
     at(9500,()=>{cap('','\u2713  Ready for your profile');scr('s-res');o.onPhase&&o.onPhase(4);shown=true;reveal();at(2300,()=>{landed=true;reveal();});});
+    off=0;
     if(o.save!==false){at(12400,()=>placeAt($('.save')));at(13000,()=>{tap($('.save'));$('.toast').classList.add('on');});at(14200,()=>{$('.toast').classList.remove('on');fing.classList.remove('on');});at(15200,()=>{k++;cycle();});}
     else at(13400,()=>{k++;cycle();});
   }
-  return {start(){alive=true;cycle();},stop(){alive=false;timers.forEach(clearTimeout);timers=[];}};
+  return {start(){alive=true;cycle();},stop(){alive=false;timers.forEach(clearTimeout);timers=[];},jump(ms){alive=false;timers.forEach(clearTimeout);timers=[];alive=true;off=ms;cycle();}};
 };
 /*/FLOWJS*/
 </script>
@@ -665,6 +692,7 @@ const steps=[...document.querySelectorAll('.step')];
 const FLOW2_ME={avatar:'a/app/me-avatar.webp',newWeek:['a/tpl-s/paris-steps.webp','a/tpl-s/amalfi-lunch.webp','a/tpl-s/riviera-beach.webp'],feed:['a/tpl-s/studio-look-20.webp','a/tpl-s/korean-cafe.webp','a/tpl-s/paris-steakhouse.webp','a/tpl-s/bar-holding-glass.webp'],big:'a/tpl/studio-look-20.webp',pick:0,results:['a/app/me-road-8.webp']};
 const FLOW2_B={avatar:'a/app/r2-avatar.webp',newWeek:['a/tpl-s/paris-steps.webp','a/tpl-s/amalfi-lunch.webp','a/tpl-s/riviera-beach.webp'],feed:['a/tpl-s/tropical-linen.webp','a/tpl-s/korean-cafe.webp','a/tpl-s/paris-steakhouse.webp','a/tpl-s/bar-holding-glass.webp'],big:'a/tpl/tropical-linen.webp',pick:0,results:['a/app/r2-result.webp']};
 const flow2=RGFlow(document.getElementById('rgw2'),{...FLOW2_B,onPhase:n=>{const st=n>=3?'3':String(n);steps.forEach(s=>s.classList.toggle('on',s.dataset.s===st));}});
+steps.forEach(s=>{const go=()=>{f2on=true;flow2.jump(+s.dataset.t);};s.addEventListener('click',go);s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});});
 let f2on=false;new IntersectionObserver(([e])=>{if(e.isIntersecting&&!f2on){f2on=true;flow2.start();}},{threshold:.3}).observe(document.getElementById('sphone'));
 /* looks wall: real look names from ReGen's template list, placeholder pictures */
 const NM={"studio-look-20": "Dusk Road", "amalfi-lunch": "Amalfi Lunch", "late-night-metro": "Late Night Metro", "greece-white-beach": "Greece White Beach", "paris-steps": "Paris Steps", "bar-holding-glass": "Bar Holding Glass", "brownstone-stoop": "Brownstone Stoop", "summer-europe-boat": "Summer Europe Boat", "korean-cafe": "Korean Cafe", "coastal-sunset-dinner": "Coastal Sunset Dinner", "vintage-lounge": "Vintage Lounge", "white-miami-yacht": "White Miami Yacht", "sidewalk-bistro": "Sidewalk Bistro", "mountain-balcony": "Mountain Balcony", "paris-steakhouse": "Paris Steakhouse", "riviera-beach": "Riviera Beach", "elevator-mirror": "Elevator Mirror", "pink-dinner-sunset": "Pink Dinner Sunset", "nyc-pizza-slice": "NYC Pizza Slice", "sunset-drive": "Sunset Drive", "all-black": "All Black", "light-cafe-side": "Light Cafe Side", "rocky-sunset-beach": "Rocky Sunset Beach", "parisian-espresso": "Parisian Espresso"};
