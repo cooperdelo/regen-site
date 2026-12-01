@@ -415,6 +415,24 @@ footer{padding-bottom:0!important;overflow:hidden;background:linear-gradient(#12
 #tired .vs h3{text-shadow:0 1px 2px #14101a99,0 2px 18px #14101aa0}
 #tired .bgwrap::after{background:linear-gradient(#14101a40,#14101a73)!important}
 #proof .cmp .after{object-position:50% 0}
+/* stats row (replaces sticky notes) */
+.kpis{display:flex;justify-content:center;gap:clamp(20px,5vw,72px);margin:22px auto 0;flex-wrap:wrap}
+.kpis div{text-align:center}
+.kpis b{display:block;font:400 clamp(34px,3.6vw,48px)/1 "Instrument Serif",Georgia,serif;color:#fff;text-shadow:0 2px 16px #14101a99}
+.kpis small{display:block;margin-top:6px;font:500 13px Inter,sans-serif;color:#ffffffc8;letter-spacing:.01em}
+/* no blur seams (Cooper): scenes meet cleanly */
+#proof::after,#tired::after{display:none!important;content:none!important}
+/* smaller section headings (hero keeps its size) */
+.h2{font-size:clamp(34px,4.2vw,58px)!important;line-height:1!important}
+/* demo: scrollable library + multi-photo results */
+.rg.dm .s-home{overflow-y:auto;padding-bottom:calc(40*var(--pt));scrollbar-width:none}.rg.dm .s-home::-webkit-scrollbar{display:none}
+.rg.dm .row3{grid-template-columns:repeat(3,1fr)}
+.rg.dm .res.many{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(6*var(--pt));padding:0 calc(6*var(--pt))}
+.rg.dm .res.many i{display:block;aspect-ratio:4/5;border-radius:calc(10*var(--pt));overflow:hidden;position:relative}
+.rg.dm .res.many i.big{grid-column:1/-1;aspect-ratio:5/5}
+.rg.dm .res.many i.mo img{filter:blur(6px) brightness(.8);transform:scale(1.15);opacity:1!important}
+.rg.dm .res.many .mn{position:absolute;inset:0;display:grid;place-items:center;font:700 calc(18*var(--pt)) -apple-system,Inter;color:#fff}
+.rg.dm .rnote{margin:calc(6*var(--pt)) 0 0;text-align:center;font:500 calc(10.5*var(--pt)) -apple-system,Inter;color:#ffffffa8}
 .motto{margin:8px 0 0;font:400 22px/1.1 "Instrument Serif",serif;color:#ffffffd9}
 .taphint{display:block;margin-top:10px;font:600 20px/1 Caveat,cursive;color:#ffd9a8}
 #private .inner{display:flex;flex-direction:column;align-items:center;text-align:center}
@@ -611,9 +629,8 @@ footer .logo2 img{width:26px;height:26px;border-radius:7px}
 
 <section class="scene" data-art="a/piazza.webp" data-pos="50% 60%" id="looks">
   <div class="bgwrap"><img class="bgimg" alt="" decoding="async"><div class="dots2"></div></div>
-  <div class="sticker in">200+ looks<small>and counting</small></div><div class="sticker s2 in">8,000+<small>photos made in one week</small></div><div class="sticker s3 in">4,000+<small>new people in one week</small></div>
   <div class="inner">
-    <h2 class="h2 in">pick any of 200+ looks.<br>ReGen puts you in it.</h2>
+    <h2 class="h2 in">pick any of 200+ looks.<br>ReGen puts you in it.</h2><div class="kpis in"><div><b>200+</b><small>looks</small></div><div><b>8,000+</b><small>photos made in one week</small></div><div><b>4,000+</b><small>new people in one week</small></div></div>
     <div class="wall in">
       <div class="track" id="t1"></div>
       <div class="track rev" id="t2"></div>
@@ -844,12 +861,12 @@ function RGDemo(el,o){
   <div class="scr2 s-home on"><div class="top"><div class="brand">Regen</div><span class="dtag">Demo</span></div>
     <div class="h">Try a look</div>
     <div class="dgrid">${P.map((l,k)=>`<button class="dl" data-k="${k}" aria-label="Try ${l.name}">${img(l.thumb)}<span>${l.name}</span>${k===0?'<em class="pulse"></em>':''}</button>`).join('')}</div>
-    <div class="h" style="margin-top:calc(14*var(--pt))">More in the app</div>
+    <div class="h" style="margin-top:calc(14*var(--pt))">200+ more in the app</div>
     <div class="row3">${L.map(l=>`<button class="lock" aria-label="${l.name}, in the app">${img(l.thumb)}<b aria-hidden="true">&#128274;</b></button>`).join('')}</div></div>
   <div class="scr2 s-look"><button class="back" aria-label="Back">&#8249;</button><div class="big"><img loading="lazy" decoding="async" class="lb" alt="" decoding="async"></div><div class="ln"></div><button class="rgbtn go1">&#10022;&nbsp; Generate</button></div>
   <div class="scr2 s-sheet"><div class="dim"></div><div class="sheet"><div class="grab"></div><div class="h5">Generate photos</div><div class="lbl">AVATAR</div><div class="avs"><div class="av sel"><i class="me"><img loading="lazy" decoding="async" class="avi" alt="Your avatar" decoding="async"></i>Avatar 1</div></div><div class="lbl">NUMBER OF PHOTOS</div><div class="seg" role="group" aria-label="Number of photos"><b></b>${[10,25,50].map((v,k)=>`<button data-n="${v}" aria-pressed="${k?'false':'true'}" class="${k?'':'sel'}">${v}</button>`).join('')}</div><div class="fine">Demo with a real ReGen result. In the app it uses your own selfies.</div><button class="rgbtn go2">&#10022;&nbsp; Generate for 10 credits</button></div></div>
   <div class="scr2 s-gen"><div class="gen"><div class="th"><img loading="lazy" decoding="async" class="gt" alt="" decoding="async"></div><div class="h6">Generating…</div><div class="duo"><i><img loading="lazy" decoding="async" class="gi" alt="" decoding="async"></i><span class="cnt">0/10</span></div><small>Sped up for the demo.<br>In the app it takes 3 to 5 minutes.</small></div></div>
-  <div class="scr2 s-res"><div class="rh"><div class="th"><img loading="lazy" decoding="async" class="rt" alt="" decoding="async"></div><div class="h6 rn">Your 10 photos</div></div><div class="res one"><i class="lit"><img loading="lazy" decoding="async" class="ri" alt="ReGen result" decoding="async"></i></div><a class="rgbtn" href="${o.store}">Get ReGen</a><button class="again">Try another look</button></div>
+  <div class="scr2 s-res"><div class="rh"><div class="th"><img loading="lazy" decoding="async" class="rt" alt="" decoding="async"></div><div class="h6 rn">Your 10 photos</div></div><div class="res many"><i class="lit big"><img class="ri" alt="ReGen result" decoding="async"></i><i class="mo"><img class="rb" alt="" decoding="async"></i><i class="mo"><img class="rb" alt="" decoding="async"></i><i class="mo last"><img class="rb" alt="" decoding="async"><b class="mn"></b></i></div><p class="rnote">More of your photos are in the app</p><a class="rgbtn" href="${o.store}">Get ReGen</a><button class="again">Try another look</button></div>
   <div class="scr2 s-lock"><div class="dim"></div><div class="sheet"><div class="grab"></div><div class="h5">This look is in the app</div><p class="lk-p">The demo has 2 looks. ReGen has 200+, and it puts your own face in them.</p><a class="rgbtn" href="${o.store}">Get ReGen</a><button class="again x">Back to the demo</button></div></div>`;
   const $=s=>el.querySelector(s);
   const go=(name,ph)=>{el.querySelectorAll('.scr2').forEach(x=>x.classList.toggle('on',x.classList.contains(name)));o.onPhase&&o.onPhase(ph);};
@@ -861,14 +878,14 @@ function RGDemo(el,o){
   $('.s-sheet .dim').onclick=()=>go('s-look',1);$('.s-lock .dim').onclick=()=>go('s-home',1);
   el.querySelectorAll('.seg button').forEach((b,k)=>b.onclick=()=>{n=+b.dataset.n;el.querySelectorAll('.seg button').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',x===b);});$('.seg b').style.transform=`translateX(${k*100}%)`;$('.go2').innerHTML=`&#10022;&nbsp; Generate for ${n} credits`;});
   $('.go2').onclick=()=>{$('.gt').src=cur.big;$('.gi').src=cur.avatar;let c=0;const N=n;$('.cnt').textContent=`0/${N}`;go('s-gen',3);stop();
-    iv=setInterval(()=>{c=Math.min(N,c+Math.ceil(N/12));$('.cnt').textContent=`${c}/${N}`;if(c>=N){stop();$('.rt').src=cur.big;$('.ri').src=cur.result;$('.rn').textContent=`Your ${N} photos`;setTimeout(()=>go('s-res',3),250);}},170);};
+    iv=setInterval(()=>{c=Math.min(N,c+Math.ceil(N/12));$('.cnt').textContent=`${c}/${N}`;if(c>=N){stop();$('.rt').src=cur.big;$('.ri').src=cur.result;el.querySelectorAll('.rb').forEach(i=>i.src=cur.result);$('.mn').textContent=`+${N-1}`;$('.rn').textContent=`Your ${N} photos`;setTimeout(()=>go('s-res',3),250);}},170);};
   el.querySelectorAll('.again').forEach(b=>b.onclick=()=>{stop();go('s-home',1);});
   o.onPhase&&o.onPhase(1);
 }
 RGDemo(document.getElementById('rgw2'),{store:'https://apps.apple.com/us/app/regen-ai-dating-photos/id6757136097?ct=lp-demo&mt=8',
   looks:[{name:'Dusk Road',demo:1,thumb:'a/tpl-s/studio-look-20.webp',big:'a/tpl/studio-look-20.webp',result:'a/app/me-road-8.webp',avatar:'a/app/me-avatar.webp'},
          {name:'Tropical Linen',demo:1,thumb:'a/tpl-s/tropical-linen.webp',big:'a/tpl/tropical-linen.webp',result:'a/app/r2-result.webp',avatar:'a/app/r2-avatar.webp'},
-         {name:'Paris Steps',thumb:'a/tpl-s/paris-steps.webp'},{name:'Amalfi Lunch',thumb:'a/tpl-s/amalfi-lunch.webp'},{name:'Riviera Beach',thumb:'a/tpl-s/riviera-beach.webp'}],
+         {name:'Paris Steps',thumb:'a/tpl-s/paris-steps.webp'},{name:'Amalfi Lunch',thumb:'a/tpl-s/amalfi-lunch.webp'},{name:'Riviera Beach',thumb:'a/tpl-s/riviera-beach.webp'},{name:'Greece White Beach',thumb:'a/tpl-s/greece-white-beach.webp'},{name:'Korean Cafe',thumb:'a/tpl-s/korean-cafe.webp'},{name:'White Miami Yacht',thumb:'a/tpl-s/white-miami-yacht.webp'},{name:'Late Night Metro',thumb:'a/tpl-s/late-night-metro.webp'},{name:'Pink Dinner Sunset',thumb:'a/tpl-s/pink-dinner-sunset.webp'},{name:'Vintage Lounge',thumb:'a/tpl-s/vintage-lounge.webp'},{name:'Summer Europe Boat',thumb:'a/tpl-s/summer-europe-boat.webp'},{name:'NYC Pizza Slice',thumb:'a/tpl-s/nyc-pizza-slice.webp'},{name:'Elevator Mirror',thumb:'a/tpl-s/elevator-mirror.webp'},{name:'Coastal Sunset Dinner',thumb:'a/tpl-s/coastal-sunset-dinner.webp'},{name:'Sunset Drive',thumb:'a/tpl-s/sunset-drive.webp'},{name:'Bar Holding Glass',thumb:'a/tpl-s/bar-holding-glass.webp'}],
   onPhase:n=>steps.forEach(s=>s.classList.toggle('on',s.dataset.s===String(n)))});
 /* looks wall: real look names from ReGen's template list, placeholder pictures */
 const NM={"studio-look-20": "Dusk Road", "amalfi-lunch": "Amalfi Lunch", "late-night-metro": "Late Night Metro", "greece-white-beach": "Greece White Beach", "paris-steps": "Paris Steps", "bar-holding-glass": "Bar Holding Glass", "brownstone-stoop": "Brownstone Stoop", "summer-europe-boat": "Summer Europe Boat", "korean-cafe": "Korean Cafe", "coastal-sunset-dinner": "Coastal Sunset Dinner", "vintage-lounge": "Vintage Lounge", "white-miami-yacht": "White Miami Yacht", "sidewalk-bistro": "Sidewalk Bistro", "mountain-balcony": "Mountain Balcony", "paris-steakhouse": "Paris Steakhouse", "riviera-beach": "Riviera Beach", "elevator-mirror": "Elevator Mirror", "pink-dinner-sunset": "Pink Dinner Sunset", "nyc-pizza-slice": "NYC Pizza Slice", "sunset-drive": "Sunset Drive", "all-black": "All Black", "light-cafe-side": "Light Cafe Side", "rocky-sunset-beach": "Rocky Sunset Beach", "parisian-espresso": "Parisian Espresso"};
