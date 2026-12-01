@@ -224,6 +224,27 @@ h1 .ch{display:inline-block;transform-origin:50% 70%;animation:wave 1.8s ease-in
 .near{height:calc(250*var(--u))}
 #phone .rg .big{aspect-ratio:1/1}
 .hero{--phone-floor:calc(15*var(--u))}
+/* hero swap demo */
+.sw .swc{position:absolute;left:calc(14*var(--pt));right:calc(14*var(--pt));top:calc(90*var(--pt));aspect-ratio:1/1;border-radius:calc(22*var(--pt));overflow:hidden;box-shadow:0 calc(10*var(--pt)) calc(30*var(--pt)) #0007;transition:opacity .35s,transform .35s}
+.sw .swc.out{opacity:0;transform:scale(.97)}
+.sw .swc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.sw .swc .r{clip-path:inset(0 0 calc(100% - var(--k,0%)) 0)}
+.sw .beam{position:absolute;left:-4%;right:-4%;top:var(--k,0%);height:calc(3*var(--pt));margin-top:calc(-1.5*var(--pt));background:linear-gradient(90deg,#fff0,#fff 30%,#fff 70%,#fff0);box-shadow:0 0 calc(16*var(--pt)) calc(5*var(--pt)) #ffd9a8b3,0 calc(-30*var(--pt)) calc(40*var(--pt)) #ffd9a826;opacity:0;transition:opacity .2s}
+.sw .swc.scan .beam{opacity:1}
+.sw .lab{position:absolute;left:calc(10*var(--pt));bottom:calc(10*var(--pt));padding:calc(6*var(--pt)) calc(11*var(--pt));border-radius:99px;background:#140c1cb3;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font:600 calc(11.5*var(--pt)) -apple-system,Inter,sans-serif;box-shadow:inset 0 0 0 1px #ffffff2e;transition:background .4s,color .4s}
+.sw .lab.you{background:#fff;color:#14101a}
+.sw .face{position:absolute;left:calc(14*var(--pt));right:calc(14*var(--pt));top:calc(90*var(--pt) + (393*var(--pt) - 44*var(--pt)) + 12*var(--pt));display:flex;align-items:center;gap:calc(10*var(--pt));padding:calc(9*var(--pt)) calc(12*var(--pt));border-radius:calc(18*var(--pt));background:#1c1a22d9;box-shadow:inset 0 0 0 1px #ffffff1a;opacity:0;transform:translateY(calc(10*var(--pt)));transition:opacity .4s,transform .5s cubic-bezier(.2,.9,.3,1.2)}
+.sw .face.on{opacity:1;transform:none}
+.sw .face i{position:relative;flex:none;width:calc(40*var(--pt));height:calc(40*var(--pt));border-radius:50%;overflow:hidden;box-shadow:0 0 0 calc(2*var(--pt)) #ffffff40;transition:box-shadow .3s}
+.sw .face.done i{box-shadow:0 0 0 calc(2*var(--pt)) #8fe3a3}
+.sw .face i img{width:100%;height:100%;object-fit:cover}
+.sw .face i s{position:absolute;left:0;right:0;top:0;height:calc(2*var(--pt));background:#fff;box-shadow:0 0 calc(8*var(--pt)) #ffd9a8;opacity:0}
+.sw .face.scan i s{opacity:1;animation:fscan .7s ease-in-out infinite alternate}
+@keyframes fscan{to{transform:translateY(calc(38*var(--pt)))}}
+.sw .face b{display:block;font:600 calc(13*var(--pt)) -apple-system,Inter;color:#fff}
+.sw .face small{display:block;font:500 calc(10.5*var(--pt)) -apple-system,Inter;color:#ffffff99}
+.sw .face .st{margin-left:auto;font:600 calc(11*var(--pt)) -apple-system,Inter;color:#ffd9a8;text-align:right}
+.sw .face.done .st{color:#8fe3a3}
 .orbit,.tshade,.shade{display:none!important}
 /* Ditto-style chunky pixels: every painted layer is low-res, ordered-dithered and scaled up crisp */
 .sky,.strip img{image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pixelated}
@@ -293,6 +314,21 @@ body{background:#14101a}
 @media(max-width:760px){.stats{grid-template-columns:minmax(0,1fr);gap:16px}.stats div{border:0}}
 /* tappable steps */
 .step{cursor:pointer}.step:focus-visible{outline:2px solid #fff;outline-offset:4px}
+#looks .sticker{top:calc(30svh + clamp(70px,10svh,120px))}
+.sticker.s2{right:auto;left:max(5vw,20px);rotate:-5deg;background:#ffc9d6}
+#looks .sticker.s2{top:calc(30svh + clamp(110px,15svh,170px))}
+.sticker.s3{right:auto;left:max(7vw,24px);rotate:3deg;background:#cde7ff;z-index:4}
+#looks .sticker.s3{top:calc(30svh + clamp(230px,30svh,300px))}
+@media(max-width:760px){#looks .sticker,#looks .sticker.s2,#looks .sticker.s3{position:relative;left:auto;right:auto;top:auto;bottom:auto;margin:16px 6px 0}}
+#close .bgimg{image-rendering:pixelated}
+#close>.inner{justify-content:flex-end;padding-bottom:clamp(48px,8svh,90px)}
+@media(min-width:900px){
+ #close .bgwrap{background:radial-gradient(90% 90% at 70% 30%,#2a1d33,#120d16 70%)}
+ #close .bgwrap .bgimg{left:auto;right:5vw;width:auto;height:100%;aspect-ratio:560/699;-webkit-mask-image:radial-gradient(ellipse 50% 52% at 50% 40%,#000 55%,#0000 100%);mask-image:radial-gradient(ellipse 50% 52% at 50% 40%,#000 55%,#0000 100%)}
+ #close .bgwrap::after{background:linear-gradient(90deg,#120d16e6 0%,#120d1680 45%,#120d1600 70%)}
+ #close>.inner{align-items:flex-start;text-align:left;justify-content:center;padding-bottom:clamp(60px,10svh,120px)}
+ #close>.inner .h2{max-width:11ch}
+}
 .motto{margin:8px 0 0;font:400 22px/1.1 "Instrument Serif",serif;color:#ffffffd9}
 .taphint{display:block;margin-top:10px;font:600 20px/1 Caveat,cursive;color:#ffd9a8}
 #private .inner{display:flex;flex-direction:column;align-items:center;text-align:center}
@@ -440,7 +476,7 @@ footer .logo2 img{width:26px;height:26px;border-radius:7px}
   <div class="phone-slot" id="slot" aria-hidden="true"><div class="phone iph" id="phone"><i class="hb act"></i><i class="hb vu"></i><i class="hb vd"></i><i class="hb pw"></i><div class="dev"><div class="bez"><div class="rgw" id="rgw"></div><div class="dyn"></div><div class="sb"><b>9:41</b><span><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#fff"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#fff"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#fff"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#fff"/></svg><svg viewBox="0 0 16 12"><path fill="#fff" d="M8 2.6c2.3 0 4.4.9 6 2.4l1.2-1.3C13.3 1.9 10.8.8 8 .8S2.7 1.9.8 3.7L2 5c1.6-1.5 3.7-2.4 6-2.4zm0 3.5c1.3 0 2.5.5 3.5 1.3l1.2-1.3C11.4 5 9.8 4.3 8 4.3S4.6 5 3.3 6.1l1.2 1.3c1-.8 2.2-1.3 3.5-1.3zm0 3.5c.5 0 .9.2 1.2.5L8 11.4 6.8 10.1c.3-.3.7-.5 1.2-.5z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="#fff" stroke-opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2" fill="#fff"/><path d="M25 4v4c.8-.3 1.3-1.1 1.3-2S25.8 4.3 25 4z" fill="#fff" fill-opacity=".5"/></svg></span></div></div></div><div class="shade"><i id="pshade"></i></div></div></div>
   <div class="strip near" aria-hidden="true"></div>
   <div class="sun" aria-hidden="true"></div><div class="rays" aria-hidden="true"></div>
-  <div class="center" id="center"><div class="stage"><p class="eyebrow"><span>Photos for your dating profile</span></p><h1 id="h1" aria-label="still you, on your best night"></h1><div class="tshade" id="tshade" aria-hidden="true"></div><div class="orbit" id="orbit" aria-hidden="true"><div class="print" id="print"><img id="pimg" src="a/app/me-road-8.webp" alt=""><span id="pcap">dusk road</span></div></div></div><p class="sub">Made from your own selfies. Ready for Hinge, Tinder and Bumble.</p></div>
+  <div class="center" id="center"><div class="stage"><p class="eyebrow"><span>Photos for your dating profile</span></p><h1 id="h1" aria-label="the photos you wish you had"></h1><div class="tshade" id="tshade" aria-hidden="true"></div><div class="orbit" id="orbit" aria-hidden="true"><div class="print" id="print"><img id="pimg" src="a/app/me-road-8.webp" alt=""><span id="pcap">dusk road</span></div></div></div><p class="sub">Pick a scene you love. ReGen scans your face and puts you in it.</p></div>
   <div class="dots" aria-hidden="true"></div><div class="flash" id="flash" aria-hidden="true"></div>
   <nav><div class="logo"><img src="a/icon.png" alt="">ReGen</div><a class="pill" href="#get">Get the app</a></nav>
   <div class="ctaw"><a class="cta" id="get" href="https://apps.apple.com/us/app/regen-ai-dating-photos/id6757136097?ct=lp-hero&mt=8"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1a1418" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.9-4.2zM13.9 5.3c.7-.9 1.2-2 1-3.2-1 .1-2.2.7-3 1.6-.6.7-1.2 1.9-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>Download on the App Store</a></div>
@@ -455,8 +491,7 @@ footer .logo2 img{width:26px;height:26px;border-radius:7px}
     <div class="pairs">
       <figure class="pr bare in"><div class="cmp" data-sweep><img src="a/me-before.webp" alt="Selfie before ReGen"><img class="after" src="a/app/me-road-8.webp" alt="ReGen photo after"><span class="tag l">Before</span><span class="tag r">ReGen</span><div class="bar"></div><div class="knob">&#8596;</div><input type="range" min="0" max="100" value="50" aria-label="Compare before and after"></div><figcaption>my selfie &rarr; dusk road</figcaption></figure>
     </div>
-    <div class="stats glass in"><div><b>100+</b><small>looks to pick from</small></div><div><b>3–5 min</b><small>per batch</small></div><div><b>10 · 25 · 50</b><small>photos per batch</small></div></div>
-    <p class="note in">Founder's own photos. More real results from ReGen creators, with their permission, coming soon.</p>
+        <p class="note in">Founder's own photos. More real results from ReGen creators, with their permission, coming soon.</p>
     <div class="row in"><a class="btn" href="https://apps.apple.com/us/app/regen-ai-dating-photos/id6757136097?ct=lp-proof&mt=8"><svg viewBox="0 0 24 24"><path fill="#1a1418" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.9-4.2zM13.9 5.3c.7-.9 1.2-2 1-3.2-1 .1-2.2.7-3 1.6-.6.7-1.2 1.9-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>Make yours</a></div>
   </div>
 </section>
@@ -482,7 +517,7 @@ footer .logo2 img{width:26px;height:26px;border-radius:7px}
     <div class="how">
       <div class="sphone iph" id="sphone" aria-hidden="true"><i class="hb act"></i><i class="hb vu"></i><i class="hb vd"></i><i class="hb pw"></i><div class="dev"><div class="bez"><div class="rgw2" id="rgw2"></div><div class="dyn"></div><div class="sb"><b>9:41</b><span><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#fff"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#fff"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#fff"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#fff"/></svg><svg viewBox="0 0 16 12"><path fill="#fff" d="M8 2.6c2.3 0 4.4.9 6 2.4l1.2-1.3C13.3 1.9 10.8.8 8 .8S2.7 1.9.8 3.7L2 5c1.6-1.5 3.7-2.4 6-2.4zm0 3.5c1.3 0 2.5.5 3.5 1.3l1.2-1.3C11.4 5 9.8 4.3 8 4.3S4.6 5 3.3 6.1l1.2 1.3c1-.8 2.2-1.3 3.5-1.3zm0 3.5c.5 0 .9.2 1.2.5L8 11.4 6.8 10.1c.3-.3.7-.5 1.2-.5z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="#fff" stroke-opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2" fill="#fff"/><path d="M25 4v4c.8-.3 1.3-1.1 1.3-2S25.8 4.3 25 4z" fill="#fff" fill-opacity=".5"/></svg></span></div></div></div></div>
       <div class="steps">
-        <div class="step glass" data-s="1" data-t="0" role="button" tabindex="0"><img class="obj" src="a/obj-diorama.webp" alt=""><span class="n">1</span><h3>Pick your looks</h3><p>Rooftop dinner, golden hour, coffee date. 100+ places you'd actually go.</p></div>
+        <div class="step glass" data-s="1" data-t="0" role="button" tabindex="0"><img class="obj" src="a/obj-diorama.webp" alt=""><span class="n">1</span><h3>Pick your looks</h3><p>Rooftop dinner, golden hour, coffee date. 200+ places you'd actually go.</p></div>
         <div class="step glass" data-s="2" data-t="3400" role="button" tabindex="0"><img class="obj" src="a/obj-bundle.webp" alt=""><span class="n">2</span><h3>Tap Generate</h3><p>Your avatar is made once from a few selfies. Pick how many photos you want.</p></div>
         <div class="step glass" data-s="3" data-t="6900" role="button" tabindex="0"><img class="obj" src="a/obj-camera.webp" alt=""><span class="n">3</span><h3>Post them on your profile</h3><p>Real-looking photos of you for Hinge, Tinder or Bumble, in minutes.</p></div>
       </div>
@@ -492,10 +527,10 @@ footer .logo2 img{width:26px;height:26px;border-radius:7px}
 
 <section class="scene" data-art="a/piazza.webp" data-pos="50% 60%" id="looks">
   <div class="bgwrap"><img class="bgimg" alt="" loading="lazy" decoding="async"><div class="dots2"></div></div>
-  <div class="sticker in">100+ looks<small>and counting</small></div>
+  <div class="sticker in">200+ looks<small>and counting</small></div><div class="sticker s2 in">8,000+<small>photos made in one week</small></div><div class="sticker s3 in">4,000+<small>new people in one week</small></div>
   <div class="inner">
     <span class="kicker in">pick a look, become it</span>
-    <h2 class="h2 in">pick any of 100+ looks.<br>ReGen puts you in it.</h2>
+    <h2 class="h2 in">pick any of 200+ looks.<br>ReGen puts you in it.</h2>
     <div class="wall in">
       <div class="track" id="t1"></div>
       <div class="track rev" id="t2"></div>
@@ -526,7 +561,7 @@ footer .logo2 img{width:26px;height:26px;border-radius:7px}
   </div>
 </section>
 
-<section class="scene close" data-art="a/night.webp" data-pos="50% 55%" id="close">
+<section class="scene close" data-art="a/close-me.webp" data-pos="50% 0%" id="close" style="--veil:linear-gradient(#14101a66,#14101a99 60%,#14101add)">
   <div class="bgwrap"><img class="bgimg" alt="" loading="lazy" decoding="async"><div class="dots2"></div></div>
   <div class="inner">
     <span class="kicker in">see you out there</span>
@@ -609,7 +644,7 @@ for(const [k,[src]] of Object.entries(strips)){hero.querySelector('.'+k).innerHT
 function speeds(){const u=Math.min(.8,Math.max(.45,hero.clientHeight/1600));for(const [k,[,v]] of Object.entries(strips)){const el=hero.querySelector('.'+k),tw=el.firstElementChild.getBoundingClientRect().width;if(tw)el.style.setProperty('--dur',`${(tw/(v*u)).toFixed(2)}s`);}}
 const glints=seed=>{const c=document.createElement('canvas');c.width=940;c.height=120;const g=c.getContext('2d');let n=seed;const r=()=>(n=16807*n%2147483647)/2147483647;for(let i=0;i<60;i++){const y=30+70*r(),w=3+12*r();g.fillStyle=`rgba(255,240,215,${.35+.5*r()})`;g.fillRect(Math.round(930*r()),Math.round(y),Math.round(w),1);}return `url(${c.toDataURL()})`;};
 if(false){const gs=[glints(7),glints(91),glints(523)];hero.querySelectorAll('.near').forEach(w=>gs.forEach((g,i)=>{const e=document.createElement('i');e.className='glint';e.style.setProperty('--g',g);e.style.animationDelay=`${-.87*i}s`;w.append(e);}));}
-const h1=document.getElementById('h1');let ci=0;const lines=['still you,','on your best night'];
+const h1=document.getElementById('h1');let ci=0;const lines=['the photos','you wish you had'];
 h1.innerHTML=lines.map(l=>[...l].map(c=>{const i=ci++;return `<span class="ch" style="animation-delay:${-60*i}ms,${600+28*i}ms">${c===' '?'&nbsp;':c}</span>`;}).join('')).join('<br>');
 const tshade=document.getElementById('tshade');tshade.innerHTML=lines.join('<br>');
 const P=[['a/p1.webp','by the water, 7:42'],['a/p2.webp','the old town'],['a/p3.webp','golden hour'],['a/p4.webp','the walk home'],['a/p5.webp','last light'],['a/p6.webp','dinner after']];
@@ -660,7 +695,32 @@ const prof=t=>Math.pow(1-Math.pow(1-t,4),.25);
 function glass(){const GL=phone.querySelector('.dev')||phone,w=Math.round(GL.offsetWidth),h=Math.round(GL.offsetHeight);if(!w||!h)return;const rad=Math.min(parseFloat(getComputedStyle(GL).borderTopLeftRadius),w/2,h/2),bz=Math.min(30,.11*w,.4*h),N=128,tab=new Float32Array(N);for(let i=0;i<N;i++){const t=(i+.5)/N,sl=Math.atan((prof(Math.min(1,t+.002))-prof(Math.max(0,t-.002)))/.004*.9),rf=Math.asin(Math.sin(sl)/1.5);tab[i]=bz*.9*prof(t)*Math.tan(sl-rf);}const mx=Math.max(...tab);const c1=document.createElement('canvas'),c2=document.createElement('canvas');c1.width=c2.width=w;c1.height=c2.height=h;const a=c1.getContext('2d').createImageData(w,h),b=c2.getContext('2d').createImageData(w,h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const fx=x+.5-w/2,fy=y+.5-h/2,px=Math.abs(fx)-(w/2-rad),py=Math.abs(fy)-(h/2-rad);let d,nx,ny;if(px>0&&py>0){const e=Math.hypot(px,py);d=rad-e;nx=px/e*Math.sign(fx);ny=py/e*Math.sign(fy);}else if(px>py){d=rad-px;nx=Math.sign(fx);ny=0;}else{d=rad-py;nx=0;ny=Math.sign(fy);}const i=(y*w+x)*4,t=d/bz,v=t<1&&t>=0?tab[Math.min(N-1,t*N|0)]/mx:0;a.data[i]=128-nx*v*127;a.data[i+1]=128-ny*v*127;a.data[i+2]=128;a.data[i+3]=255;const l=-.6*nx-.8*ny,wg=Math.max(0,1-d/2.2)*(Math.max(0,l)**1.5*.85+Math.max(0,-l)**2*.35);b.data[i]=b.data[i+1]=b.data[i+2]=255;b.data[i+3]=Math.round(255*wg);}c1.getContext('2d').putImageData(a,0,0);c2.getContext('2d').putImageData(b,0,0);for(const [id,cv] of [['lqmap',c1],['lqrim',c2]]){const el=document.getElementById(id);el.setAttribute('width',w);el.setAttribute('height',h);el.setAttribute('href',cv.toDataURL());}document.getElementById('lqbend').setAttribute('scale',(2*mx).toFixed(1));}
 if(/Chrome\//.test(navigator.userAgent)&&CSS.supports('backdrop-filter','url(#lq)')){glass();(phone.querySelector('.dev')||phone).classList.add('liquid');const roPhone=new ResizeObserver(glass);roPhone.observe(phone);}
 
-const flow=RGFlow(document.getElementById('rgw'),{save:false,captions:true,avatar:'a/app/me-avatar.webp',newWeek:['a/tpl-s/sidewalk-bistro.webp','a/tpl-s/mountain-balcony.webp','a/tpl-s/vintage-lounge.webp'],feed:['a/tpl-s/studio-look-20.webp','a/tpl-s/studio-mirror.webp','a/tpl-s/late-night-metro.webp','a/tpl-s/brownstone-stoop.webp'],big:'a/tpl/studio-look-20.webp',pick:0,results:['a/app/me-road-8.webp']});
+/* SwapDemo: the premise in one loop. template -> scan your face -> the scan line turns the model into you */
+function SwapDemo(el,pairs){
+  let alive=false,T=[],raf=0,n=0;const at=(ms,f)=>T.push(setTimeout(()=>alive&&f(),ms));
+  el.classList.add('rg','sw');
+  el.innerHTML=`<div class="cap on"><b>1</b><span>Pick a look</span></div>
+  <div class="swc"><img class="t" alt="" decoding="async"><img class="r" alt="" decoding="async"><div class="beam"></div><span class="lab"></span></div>
+  <div class="face"><i><img alt="" decoding="async"><s></s></i><div><b>Your face</b><small>from a few selfies</small></div><span class="st"></span></div>`;
+  const $=q=>el.querySelector(q),card=$('.swc'),face=$('.face'),lab=$('.lab'),st=$('.st'),cap=$('.cap');
+  function setCap(k,t){cap.classList.remove('on');setTimeout(()=>{cap.querySelector('b').textContent=k;cap.querySelector('b').style.display=k?'':'none';cap.querySelector('span').textContent=t;cap.classList.add('on');},160);}
+  function load(p){$('.t').src=p.t;$('.r').src=p.r;face.querySelector('img').src=p.a;card.style.setProperty('--k','0%');}
+  function sweep(ms){const t0=performance.now();card.classList.add('scan');(function f(t){const x=Math.min(1,(t-t0)/ms),e=x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;card.style.setProperty('--k',(e*100).toFixed(2)+'%');if(x<1&&alive)raf=requestAnimationFrame(f);else card.classList.remove('scan');})(t0);}
+  function cycle(){const p=pairs[n%pairs.length];n++;
+    card.classList.remove('out');face.classList.remove('on','scan','done');load(p);lab.textContent='Template · '+p.name;lab.classList.remove('you');st.textContent='';
+    setCap('1','Pick a look');
+    at(1300,()=>{face.classList.add('on','scan');st.textContent='Scanning…';setCap('2','Scan your face');});
+    at(2700,()=>{face.classList.remove('scan');face.classList.add('done');st.textContent='Got it';setCap('3','ReGen puts you in it');sweep(1700);});
+    at(4500,()=>{lab.textContent='You · '+p.name;lab.classList.add('you');st.textContent='Ready for your profile';setCap('','✓  Ready for your profile');});
+    at(7400,()=>card.classList.add('out'));
+    at(7750,cycle);
+  }
+  load(pairs[0]);lab.textContent='Template · '+pairs[0].name;
+  return {start(){if(alive)return;alive=true;cycle();},stop(){alive=false;T.forEach(clearTimeout);T=[];cancelAnimationFrame(raf);}};
+}
+const flow=SwapDemo(document.getElementById('rgw'),[
+  {name:'Dusk Road',t:'a/tpl/studio-look-20.webp',r:'a/app/me-road-8.webp',a:'a/app/me-avatar.webp'},
+  {name:'Tropical Linen',t:'a/tpl/tropical-linen.webp',r:'a/app/r2-result.webp',a:'a/app/r2-avatar.webp'}]);
 /* M = mount: start when the sky and the first tile of each layer are decoded; wait for the font at most 600 ms (Ditto mounts ~1 s after navigation) */
 const key=[document.getElementById('skysrc'),hero.querySelector('.mid img'),hero.querySelector('.near img')];
 Promise.all(key.map(i=>i.decode().catch(()=>{}))).then(()=>Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,600))])).then(()=>{
