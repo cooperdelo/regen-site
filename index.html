@@ -264,6 +264,15 @@ h1 .ch{display:inline-block;transform-origin:50% 70%;animation:wave 1.8s ease-in
 .sw .face small{display:block;font:500 calc(10.5*var(--pt)) -apple-system,Inter;color:#ffffff99}
 .sw .face .st{margin-left:auto;font:600 calc(11*var(--pt)) -apple-system,Inter;color:#ffd9a8;text-align:right}
 .sw .face.done .st{color:#8fe3a3}
+/* your face, shown big before the swap so the input is obvious */
+.sw .self{position:absolute;left:50%;top:46%;width:54%;transform:translate(-50%,-50%) scale(.7);opacity:0;z-index:4;text-align:center;transition:opacity .35s,transform .5s cubic-bezier(.2,.9,.3,1.2);pointer-events:none}
+.sw .swc .self img{position:static;inset:auto;height:auto;display:block;width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;border:calc(3*var(--pt)) solid #fff;box-shadow:0 calc(12*var(--pt)) calc(30*var(--pt)) #000a}
+.sw .self span{display:inline-block;margin-top:calc(8*var(--pt));padding:calc(5*var(--pt)) calc(12*var(--pt));border-radius:99px;background:#fff;color:#14101a;font:700 calc(12*var(--pt)) -apple-system,Inter,sans-serif}
+.sw .swc.showself::after{content:"";position:absolute;inset:0;background:#0b0710a6;z-index:3}
+.sw .swc.showself .self{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.sw .swc.flyself .self{opacity:0;transform:translate(-120%,120%) scale(.2);transition:opacity .4s .1s,transform .4s ease-in}
+.sw .face i{width:calc(48*var(--pt))!important;height:calc(48*var(--pt))!important}
+
 .orbit,.tshade,.shade{display:none!important}
 /* Ditto-style chunky pixels: every painted layer is low-res, ordered-dithered and scaled up crisp */
 .sky,.strip img{image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pixelated}
@@ -433,6 +442,41 @@ footer{padding-bottom:0!important;overflow:hidden;background:linear-gradient(#12
 .rg.dm .res.many i.mo img{filter:blur(6px) brightness(.8);transform:scale(1.15);opacity:1!important}
 .rg.dm .res.many .mn{position:absolute;inset:0;display:grid;place-items:center;font:700 calc(18*var(--pt)) -apple-system,Inter;color:#fff}
 .rg.dm .rnote{margin:calc(6*var(--pt)) 0 0;text-align:center;font:500 calc(10.5*var(--pt)) -apple-system,Inter;color:#ffffffa8}
+/* numbers collage (Ditto "Real Dates Delivered" style): borderless real photos + torn-paper stat labels */
+.tape{display:inline-block;padding:6px 16px 8px;background:#120d16;color:#fff;box-shadow:0 10px 24px #0007;transform:rotate(-1deg)}
+.nums{position:relative;width:min(900px,92vw);height:min(560px,120vw);margin:36px auto 10px}
+.nums img{position:absolute;object-fit:cover;box-shadow:0 2px 6px #0006,0 30px 60px -12px #000c}
+.nums .n1{left:2%;top:6%;width:44%;aspect-ratio:4/5;rotate:-3deg;z-index:2}
+.nums .n2{right:4%;top:0;width:36%;aspect-ratio:4/5;rotate:2.5deg;z-index:1}
+.nums .n3{left:38%;bottom:0;width:30%;aspect-ratio:3/4;rotate:-1deg;z-index:3;object-position:50% 30%}
+.nums .lab{position:absolute;z-index:4;display:block;padding:12px 18px 14px;color:#14101a;font:500 14px/1.15 Inter,sans-serif;text-align:left;box-shadow:0 8px 20px #0006;
+ clip-path:polygon(0 4%,6% 0,15% 3%,27% 0,40% 4%,52% 1%,66% 4%,78% 0,90% 3%,100% 1%,98% 30%,100% 58%,97% 100%,84% 96%,70% 100%,55% 97%,40% 100%,26% 96%,12% 100%,0 97%,2% 62%,0 30%)}
+.nums .lab b{display:block;font:400 clamp(40px,5vw,64px)/.95 "Instrument Serif",Georgia,serif;letter-spacing:-.01em}
+.nums .l1{left:30%;top:0;background:#ff9ec0;rotate:-3deg}
+.nums .l2{right:0;bottom:22%;background:#ffd84d;rotate:2deg}
+.nums .l3{left:0;bottom:6%;background:#8ec5ff;rotate:-2deg}
+@media(max-width:760px){.nums{height:150vw}.nums .n1{width:58%}.nums .n2{width:48%;top:10%}.nums .n3{width:44%;left:30%}.nums .lab b{font-size:34px}.nums .lab{font-size:12px;padding:9px 12px 11px}.nums .l1{left:36%}}
+/* looks wall: no polaroid frames, just photos with depth */
+.track .pr{padding:0!important;background:none!important;box-shadow:none!important;border-radius:0}
+.track .pr img{box-shadow:0 2px 6px #0006,0 26px 50px -12px #000b;border-radius:2px}
+.track .pr figcaption{position:static!important;margin-top:10px;color:#fff;font:600 20px/1 Caveat,cursive;text-shadow:0 1px 8px #000b}
+/* close: selfie -> look -> you, borderless */
+#close .prints .pr{padding:0!important;background:none!important;box-shadow:none!important}
+#close .prints .pr img{box-shadow:0 2px 6px #0006,0 30px 60px -12px #000c;border-radius:2px}
+#close .prints figcaption{position:static!important;margin-top:10px;color:#fff;font:600 20px/1 Caveat,cursive;text-align:center;text-shadow:0 1px 8px #000b}
+#close .p-s{left:-6%;bottom:-4%;width:38%!important;rotate:-4deg;z-index:3}
+#close .p-s img{aspect-ratio:1!important;object-position:50% 30%}
+#close .p-t{left:14%!important;top:2%!important;width:52%!important}
+#close .p-r{width:56%!important}
+/* private section: tighter on laptops */
+#private .cards3{max-width:900px;margin-left:auto;margin-right:auto}
+.c3{padding:18px 18px!important}
+.c3 .obj3{width:120px!important;height:100px!important;margin:-50px auto 2px!important}
+.c3 h3{font-size:24px!important;margin:10px 0 4px!important}
+.c3 p{font-size:13.5px!important}
+#private .faq{max-width:640px!important;padding:4px 22px!important}
+#private .faq summary{font-size:15px!important}#private .faq details{padding:12px 0!important}
+.bigmark2{display:block;width:min(720px,78vw);height:auto;margin:clamp(24px,4vw,48px) auto clamp(28px,4vw,56px)}
 .motto{margin:8px 0 0;font:400 22px/1.1 "Instrument Serif",serif;color:#ffffffd9}
 .taphint{display:block;margin-top:10px;font:600 20px/1 Caveat,cursive;color:#ffd9a8}
 #private .inner{display:flex;flex-direction:column;align-items:center;text-align:center}
@@ -589,12 +633,15 @@ footer .logo2 img{width:26px;height:26px;border-radius:7px}
 <section class="scene" data-art="a/lane.webp" data-pos="50% 60%" id="proof">
   <div class="bgwrap"><img class="bgimg" alt="" decoding="async"><div class="dots2"></div></div>
   <div class="inner">
-    <h2 class="h2 in">same face,<br>better night</h2>
-    <p class="lead in">Left is a selfie from a camera roll. Right is what ReGen made from it. Drag to compare.</p>
-    <div class="pairs">
-      <figure class="pr bare in"><div class="cmp" data-sweep><img decoding="async" data-lsrc="a/me-before.webp" alt="Selfie before ReGen"><img loading="lazy" decoding="async" class="after" src="a/app/me-road-8.webp" alt="ReGen photo after"><span class="tag l">Before</span><span class="tag r">ReGen</span><div class="bar"></div><div class="knob">&#8596;</div><input type="range" min="0" max="100" value="50" aria-label="Compare before and after"></div><figcaption>my selfie &rarr; dusk road</figcaption></figure>
+    <h2 class="h2 in"><span class="tape">Real photos, made by ReGen</span></h2>
+    <div class="nums in">
+      <img class="n1" decoding="async" data-lsrc="a/app/me-road-8.webp" alt="ReGen photo, Dusk Road look">
+      <img class="n2" decoding="async" data-lsrc="a/app/r2-result.webp" alt="ReGen photo, Tropical Linen look">
+      <img class="n3" decoding="async" data-lsrc="a/tpl/paris-steps.webp" alt="">
+      <span class="lab l1"><b>8,000+</b>photos made in one week</span>
+      <span class="lab l2"><b>4,000+</b>new people in one week</span>
+      <span class="lab l3"><b>200+</b>looks to pick from</span>
     </div>
-        <p class="note in">Founder's own photos. More real results from ReGen creators, with their permission, coming soon.</p>
     <div class="row in"><a class="btn" href="https://apps.apple.com/us/app/regen-ai-dating-photos/id6757136097?ct=lp-proof&mt=8"><svg viewBox="0 0 24 24"><path fill="#1a1418" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.9-4.2zM13.9 5.3c.7-.9 1.2-2 1-3.2-1 .1-2.2.7-3 1.6-.6.7-1.2 1.9-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>Make yours</a></div>
   </div>
 </section>
@@ -630,7 +677,7 @@ footer .logo2 img{width:26px;height:26px;border-radius:7px}
 <section class="scene" data-art="a/piazza.webp" data-pos="50% 60%" id="looks">
   <div class="bgwrap"><img class="bgimg" alt="" decoding="async"><div class="dots2"></div></div>
   <div class="inner">
-    <h2 class="h2 in">pick any of 200+ looks.<br>ReGen puts you in it.</h2><div class="kpis in"><div><b>200+</b><small>looks</small></div><div><b>8,000+</b><small>photos made in one week</small></div><div><b>4,000+</b><small>new people in one week</small></div></div>
+    <h2 class="h2 in">pick any of 200+ looks.<br>ReGen puts you in it.</h2>
     <div class="wall in">
       <div class="track" id="t1"></div>
       <div class="track rev" id="t2"></div>
@@ -663,12 +710,12 @@ footer .logo2 img{width:26px;height:26px;border-radius:7px}
 <section class="scene close" data-art="a/night.webp" data-pos="50% 55%" id="close" style="--veil:linear-gradient(#14101a55,#14101a88 60%,#14101acc)">
   <div class="bgwrap"><img class="bgimg" alt="" decoding="async"><div class="dots2"></div></div>
   <div class="inner">
-    <div class="prints in" aria-hidden="true"><figure class="pr p-t"><img src="a/tpl/studio-look-20.webp" alt="" loading="lazy"><figcaption>the look</figcaption></figure><figure class="pr p-r"><img src="a/app/me-road-8.webp" alt="" loading="lazy"><figcaption>you, by ReGen</figcaption></figure></div><h2 class="h2 in">your best night starts<br>with one photo</h2>
+    <div class="prints in" aria-hidden="true"><figure class="pr p-s"><img src="a/me-before.webp" alt="" loading="lazy"><figcaption>your selfie</figcaption></figure><figure class="pr p-t"><img src="a/tpl/studio-look-20.webp" alt="" loading="lazy"><figcaption>the look</figcaption></figure><figure class="pr p-r"><img src="a/app/me-road-8.webp" alt="" loading="lazy"><figcaption>you, by ReGen</figcaption></figure></div><h2 class="h2 in">your best night starts<br>with one photo</h2>
     <div class="row in" style="justify-content:center"><a class="btn" href="https://apps.apple.com/us/app/regen-ai-dating-photos/id6757136097?ct=lp-close&mt=8"><svg viewBox="0 0 24 24"><path fill="#1a1418" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.9-4.2zM13.9 5.3c.7-.9 1.2-2 1-3.2-1 .1-2.2.7-3 1.6-.6.7-1.2 1.9-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>Download on the App Store</a></div>
     <div class="qrw glass in"><div class="q" id="qr"></div><p>On a computer? Scan to get ReGen on your iPhone.</p></div>
   </div>
 </section>
-<footer><div class="fw"><div><div class="logo2"><img decoding="async" data-lsrc="a/icon.png" alt="">ReGen</div><p class="motto">Better photos. More matches.</p></div><div><a href="mailto:regen@bounty.app">regen@bounty.app</a><a href="/help">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div><div>&copy; 2026 ReGen</div></div><div class="bigmark" aria-hidden="true">REGEN</div></footer>
+<footer><div class="fw"><div><div class="logo2"><img decoding="async" data-lsrc="a/icon.png" alt="">ReGen</div><p class="motto">Better photos. More matches.</p></div><div><a href="mailto:regen@bounty.app">regen@bounty.app</a><a href="/help">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div><div>&copy; 2026 ReGen</div></div><img class="bigmark2" decoding="async" data-lsrc="a/regen-glass.webp" alt="ReGen" width="1193" height="299"></footer>
 <div class="bar glass" id="bar"><img decoding="async" data-lsrc="a/icon.png" alt=""><div>ReGen<small>Dating photos that still look like you</small></div><a href="https://apps.apple.com/us/app/regen-ai-dating-photos/id6757136097?ct=lp-sticky&mt=8">Get</a></div>
 
 <script>
@@ -798,22 +845,24 @@ function SwapDemo(el,pairs){
   let alive=false,T=[],raf=0,n=0;const at=(ms,f)=>T.push(setTimeout(()=>alive&&f(),ms));
   el.classList.add('rg','sw');
   el.innerHTML=`<div class="cap on"><b>1</b><span>Pick a look</span></div>
-  <div class="swc"><img class="t" alt="" decoding="async" fetchpriority="low"><img class="r" alt="" decoding="async" fetchpriority="low"><div class="beam"></div><span class="lab"></span></div>
+  <div class="swc"><img class="t" alt="" decoding="async" fetchpriority="low"><img class="r" alt="" decoding="async" fetchpriority="low"><div class="beam"></div><span class="lab"></span><div class="self"><img alt="" decoding="async"><span>Your face</span></div></div>
   <div class="face"><i><img alt="" decoding="async" fetchpriority="low"><s></s></i><div><b>Your face</b><small>from a few selfies</small></div><span class="st"></span></div>`;
   const $=q=>el.querySelector(q),card=$('.swc'),face=$('.face'),lab=$('.lab'),st=$('.st'),cap=$('.cap');
   function setCap(k,t){cap.classList.remove('on');setTimeout(()=>{cap.querySelector('b').textContent=k;cap.querySelector('b').style.display=k?'':'none';cap.querySelector('span').textContent=t;cap.classList.add('on');},160);}
   function set(i,u){if(i.getAttribute('src')!==u)i.src=u;}
-  function load(p){set($('.t'),p.t);set($('.r'),p.r);set(face.querySelector('img'),p.a);card.style.setProperty('--k','0%');}
+  function load(p){set($('.t'),p.t);set($('.r'),p.r);set(face.querySelector('img'),p.a);set($('.self img'),p.a);card.style.setProperty('--k','0%');}
   addEventListener('load',()=>setTimeout(()=>pairs.forEach(p=>[p.t,p.r,p.a].forEach(u=>{const im=new Image();im.decoding='async';im.src=u;})),1500),{once:true});
   function sweep(ms){const t0=performance.now();card.classList.add('scan');(function f(t){const x=Math.min(1,(t-t0)/ms),e=x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;card.style.setProperty('--k',(e*100).toFixed(2)+'%');if(x<1&&alive)raf=requestAnimationFrame(f);else card.classList.remove('scan');})(t0);}
   function cycle(){const p=pairs[n%pairs.length];n++;
     card.classList.remove('out');face.classList.remove('on','scan','done');load(p);lab.textContent='Template · '+p.name;lab.classList.remove('you');st.textContent='';
     setCap('1','Pick a look');
-    at(1300,()=>{face.classList.add('on','scan');st.textContent='Scanning…';setCap('2','Scan your face');});
-    at(2700,()=>{face.classList.remove('scan');face.classList.add('done');st.textContent='Got it';setCap('3','ReGen puts you in it');sweep(1700);});
-    at(4500,()=>{lab.textContent='You · '+p.name;lab.classList.add('you');st.textContent='Ready for your profile';setCap('','✓  Ready for your profile');});
-    at(7400,()=>card.classList.add('out'));
-    at(7750,cycle);
+    at(1300,()=>{card.classList.add('showself');setCap('2','Scan your face');});
+    at(2000,()=>{face.classList.add('on','scan');st.textContent='Scanning…';});
+    at(3300,()=>{card.classList.remove('showself');card.classList.add('flyself');face.classList.remove('scan');face.classList.add('done');st.textContent='Got it';setCap('3','ReGen puts you in it');});
+    at(3700,()=>{card.classList.remove('flyself');sweep(1700);});
+    at(5500,()=>{lab.textContent='You · '+p.name;lab.classList.add('you');st.textContent='Ready for your profile';setCap('','✓  Ready for your profile');});
+    at(8400,()=>card.classList.add('out'));
+    at(8750,cycle);
   }
   load(pairs[0]);lab.textContent='Template · '+pairs[0].name;
   return {start(){if(alive)return;alive=true;cycle();},stop(){alive=false;T.forEach(clearTimeout);T=[];cancelAnimationFrame(raf);}};
