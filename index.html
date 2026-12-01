@@ -223,7 +223,7 @@ h1 .ch{display:inline-block;transform-origin:50% 70%;animation:wave 1.8s ease-in
 .phone-slot{z-index:4}
 .near{height:calc(250*var(--u))}
 /* shallow depth of field: the boats closest to the camera are slightly out of focus, the town stays sharp */
-.near{filter:blur(calc(3*var(--u))) saturate(1.08)}
+.near{filter:none}
 #phone .rg .big{aspect-ratio:1/1}
 .hero{--phone-floor:calc(15*var(--u))}
 /* VARIANT B (?hero=split): text left, a bigger phone on the right standing in the harbor. Desktop only; phones keep the centered hero. */
@@ -311,6 +311,7 @@ body{background:#14101a}
 /* scene seams: a band of frosted liquid glass where two scenes meet (no colour fades, no overlap) */
 .scene::before{display:none!important}
 /* each seam is its own transition (Ditto varies them): 1 glass blur, 2 pane rises, 3 iris, 4 diagonal wipe, 5 nightfall, 6 zoom-through */
+#proof::after{top:0!important;-webkit-mask-image:linear-gradient(#000,#000 30%,#0000)!important;mask-image:linear-gradient(#000,#000 30%,#0000)!important}
 #proof::after,#tired::after{content:"";position:absolute;left:0;right:0;top:-13svh;height:26svh;z-index:2;pointer-events:none;-webkit-backdrop-filter:blur(26px) saturate(1.3) brightness(1.04);backdrop-filter:blur(26px) saturate(1.3) brightness(1.04);-webkit-mask-image:linear-gradient(#0000,#000 38%,#000 62%,#0000);mask-image:linear-gradient(#0000,#000 38%,#000 62%,#0000)}
 #private::after{content:"";position:absolute;left:0;right:0;top:-22svh;height:44svh;z-index:2;pointer-events:none;background:linear-gradient(#0b0f2600,#0b0f26e6 45%,#0b0f26e6 55%,#0b0f2600),radial-gradient(1.5px 1.5px at 12% 40%,#fff,#0000),radial-gradient(1px 1px at 33% 55%,#fffd,#0000),radial-gradient(1.5px 1.5px at 58% 45%,#fff,#0000),radial-gradient(1px 1px at 77% 60%,#fffc,#0000),radial-gradient(1.5px 1.5px at 90% 42%,#fff,#0000)}
 .scene{view-timeline-name:--sec}
