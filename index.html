@@ -279,6 +279,8 @@ h1 .ch{display:inline-block;transform-origin:50% 70%;animation:wave 1.8s ease-in
 .sw .face small{display:block;font:500 calc(10.5*var(--pt)) -apple-system,Inter;color:#ffffff99}
 .sw .face .st{margin-left:auto;font:600 calc(11*var(--pt)) -apple-system,Inter;color:#ffd9a8;text-align:right}
 .sw .face.done .st{color:#8fe3a3}
+.sw .lab{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important;left:calc(12*var(--pt))!important;bottom:calc(8*var(--pt))!important;font:600 calc(17*var(--pt))/1 Caveat,"Instrument Serif",cursive!important;color:#fff!important;text-shadow:0 1px 6px #000c,0 0 2px #000a;transform:rotate(-3deg)}
+.sw .lab.you{color:#ffe2b0!important}
 /* your face, shown big before the swap so the input is obvious */
 .sw .self{position:absolute;left:50%;top:46%;width:54%;transform:translate(-50%,-50%) scale(.7);opacity:0;z-index:4;text-align:center;transition:opacity .35s,transform .5s cubic-bezier(.2,.9,.3,1.2);pointer-events:none}
 .sw .swc .self img{position:static;inset:auto;height:auto;display:block;width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;border:calc(3*var(--pt)) solid #fff;box-shadow:0 calc(12*var(--pt)) calc(30*var(--pt)) #000a}
@@ -897,17 +899,17 @@ function SwapDemo(el,pairs){
   addEventListener('load',()=>setTimeout(()=>pairs.forEach(p=>[p.t,p.r,p.a].forEach(u=>{const im=new Image();im.decoding='async';im.src=u;})),1500),{once:true});
   function sweep(ms){const t0=performance.now();card.classList.add('scan');(function f(t){const x=Math.min(1,(t-t0)/ms),e=x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;card.style.setProperty('--k',(e*100).toFixed(2)+'%');if(x<1&&alive)raf=requestAnimationFrame(f);else card.classList.remove('scan');})(t0);}
   function cycle(){const p=pairs[n%pairs.length];n++;
-    card.classList.remove('out');face.classList.remove('on','scan','done');load(p);lab.textContent='Template · '+p.name;lab.classList.remove('you');st.textContent='';
+    card.classList.remove('out');face.classList.remove('on','scan','done');load(p);lab.textContent='the look: '+p.name.toLowerCase();lab.classList.remove('you');st.textContent='';
     setCap('1','Pick a look');
     at(1300,()=>{card.classList.add('showself');setCap('2','Scan your face');});
     at(2000,()=>{face.classList.add('on','scan');st.textContent='Scanning…';});
     at(3300,()=>{card.classList.remove('showself');card.classList.add('flyself');face.classList.remove('scan');face.classList.add('done');st.textContent='Got it';setCap('3','ReGen puts you in it');});
     at(3700,()=>{card.classList.remove('flyself');sweep(1700);});
-    at(5500,()=>{lab.textContent='You · '+p.name;lab.classList.add('you');st.textContent='Ready for your profile';setCap('','✓  Ready for your profile');});
+    at(5500,()=>{lab.textContent='you, in '+p.name.toLowerCase();lab.classList.add('you');st.textContent='Ready for your profile';setCap('','✓  Ready for your profile');});
     at(8400,()=>card.classList.add('out'));
     at(8750,cycle);
   }
-  load(pairs[0]);lab.textContent='Template · '+pairs[0].name;
+  load(pairs[0]);lab.textContent='the look: '+pairs[0].name.toLowerCase();
   return {start(){if(alive)return;alive=true;cycle();},stop(){alive=false;T.forEach(clearTimeout);T=[];cancelAnimationFrame(raf);}};
 }
 const flow=SwapDemo(document.getElementById('rgw'),[
