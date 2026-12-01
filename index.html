@@ -222,17 +222,20 @@ h1 .ch{display:inline-block;transform-origin:50% 70%;animation:wave 1.8s ease-in
 /* depth sandwich (Ditto): phone stands in the harbor, in front of the town, behind the boats; boats only cross the bottom bezel */
 .phone-slot{z-index:4}
 .near{height:calc(250*var(--u))}
+/* shallow depth of field: the boats closest to the camera are slightly out of focus, the town stays sharp */
+.near{filter:blur(calc(3*var(--u))) saturate(1.08)}
 #phone .rg .big{aspect-ratio:1/1}
 .hero{--phone-floor:calc(15*var(--u))}
 /* VARIANT B (?hero=split): text left, a bigger phone on the right standing in the harbor. Desktop only; phones keep the centered hero. */
 @media(min-width:1000px){
  .hero.split{--title-fs:clamp(60px,calc(156*var(--u)),118px)}
- .hero.split .center{left:max(6vw,48px);right:auto;width:min(46vw,640px);bottom:auto;top:50%;transform:translateY(-58%);align-items:flex-start}
+ .hero.split{--side:calc((100vw - min(1240px,80vw))/2)}
+ .hero.split .center{left:var(--side);right:auto;width:min(46vw,640px);bottom:auto;top:50%;transform:translateY(-58%);align-items:flex-start}
  .hero.split .stage,.hero.split h1,.hero.split .sub,.hero.split .eyebrow{text-align:left}
  .hero.split h1{padding:0;white-space:normal}
  .hero.split .sub{padding:0;max-width:30ch;margin-top:calc(26*var(--u) + 8px);font-size:clamp(18px,calc(30*var(--u) + 4px),22px)}
- .hero.split .ctaw{left:max(6vw,48px);right:auto;bottom:auto;top:calc(50% + clamp(150px,22svh,210px));justify-content:flex-start}
- .hero.split .phone.iph{--w:min(calc(720*var(--u)),30vw);--h:min(calc(1280*var(--u)),calc(100svh - 150px));left:auto;right:max(10vw,80px);margin:0;bottom:auto;top:clamp(96px,12svh,130px)}
+ .hero.split .ctaw{left:var(--side);right:auto;bottom:auto;top:calc(50% + clamp(150px,22svh,210px));justify-content:flex-start}
+ .hero.split .phone.iph{--w:min(calc(720*var(--u)),30vw);--h:min(calc(1280*var(--u)),calc(100svh - 150px));left:auto;right:calc(var(--side) + 20px);margin:0;bottom:auto;top:clamp(96px,12svh,130px)}
  .hero.split .center::before{content:"";position:absolute;inset:-90px -140px -200px -160px;z-index:-1;background:radial-gradient(closest-side,#2a1430a6,#2a143059 55%,#0000);pointer-events:none}
  .hero.split .ctaw{z-index:12}
  .hero.split .phone.iph{-webkit-mask-image:linear-gradient(#000 90%,#0000 100%);mask-image:linear-gradient(#000 90%,#0000 100%)}
@@ -307,14 +310,29 @@ body{background:#14101a}
 .bgimg{image-rendering:pixelated}
 /* scene seams: a band of frosted liquid glass where two scenes meet (no colour fades, no overlap) */
 .scene::before{display:none!important}
-.scene+.scene::after{content:"";position:absolute;left:0;right:0;top:-13svh;height:26svh;z-index:2;pointer-events:none;-webkit-backdrop-filter:blur(26px) saturate(1.3) brightness(1.04);backdrop-filter:blur(26px) saturate(1.3) brightness(1.04);-webkit-mask-image:linear-gradient(#0000,#000 38%,#000 62%,#0000);mask-image:linear-gradient(#0000,#000 38%,#000 62%,#0000)}
+/* each seam is its own transition (Ditto varies them): 1 glass blur, 2 pane rises, 3 iris, 4 diagonal wipe, 5 nightfall, 6 zoom-through */
+#proof::after,#tired::after{content:"";position:absolute;left:0;right:0;top:-13svh;height:26svh;z-index:2;pointer-events:none;-webkit-backdrop-filter:blur(26px) saturate(1.3) brightness(1.04);backdrop-filter:blur(26px) saturate(1.3) brightness(1.04);-webkit-mask-image:linear-gradient(#0000,#000 38%,#000 62%,#0000);mask-image:linear-gradient(#0000,#000 38%,#000 62%,#0000)}
+#private::after{content:"";position:absolute;left:0;right:0;top:-22svh;height:44svh;z-index:2;pointer-events:none;background:linear-gradient(#0b0f2600,#0b0f26e6 45%,#0b0f26e6 55%,#0b0f2600),radial-gradient(1.5px 1.5px at 12% 40%,#fff,#0000),radial-gradient(1px 1px at 33% 55%,#fffd,#0000),radial-gradient(1.5px 1.5px at 58% 45%,#fff,#0000),radial-gradient(1px 1px at 77% 60%,#fffc,#0000),radial-gradient(1.5px 1.5px at 90% 42%,#fff,#0000)}
+.scene{view-timeline-name:--sec}
+@supports (animation-timeline: view()){
+ #tired .pane{animation:paneup linear both;animation-timeline:--sec;animation-range:entry 0% entry 70%}
+ #how .bgwrap{animation:iris linear both;animation-timeline:--sec;animation-range:entry 0% entry 100%}
+ #looks .bgwrap{animation:wipe linear both;animation-timeline:--sec;animation-range:entry 0% entry 100%}
+ #close .bgwrap .bgimg{animation:zoomthru linear both;animation-timeline:--sec;animation-range:entry 0% entry 100%}
+ #close .bgwrap{animation:fadein linear both;animation-timeline:--sec;animation-range:entry 0% entry 60%}
+}
+@keyframes paneup{from{transform:translateY(22vh) scale(.94);opacity:.2}}
+@keyframes iris{from{clip-path:circle(12% at 50% 100%)}to{clip-path:circle(150% at 50% 100%)}}
+@keyframes wipe{from{clip-path:polygon(0 100%,100% 70%,100% 100%,0 100%)}to{clip-path:polygon(0 -40%,100% -80%,100% 100%,0 100%)}}
+@keyframes zoomthru{from{transform:scale(1.6);filter:blur(10px)}}
+@keyframes fadein{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){#tired .pane,#how .bgwrap,#looks .bgwrap,#close .bgwrap,#close .bgwrap .bgimg{animation:none!important}}
 /* a light paper break between the painted scenes (Ditto alternates) */
-#tired{color:#1d1620}
-#tired .bgwrap{background:#f3ead9}
-#tired .bgimg,#tired .dots2{display:none}
-#tired .bgwrap::after{background:radial-gradient(120% 80% at 50% 40%,#0000 55%,#3b2a1a14),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* "tired": the harbor painting softly blurred, with one frosted glass pane holding the comparison */
+#tired .bgimg{filter:blur(6px) saturate(1.15);transform:scale(1.06)}
+#tired .pane{position:relative;max-width:1080px;margin:0 auto;padding:clamp(40px,6vw,72px) clamp(20px,4vw,56px);border-radius:40px;color:#1d1620;background:linear-gradient(160deg,#fff8eccc,#fff4e499 55%,#ffeedcb3);-webkit-backdrop-filter:blur(30px) saturate(1.35);backdrop-filter:blur(30px) saturate(1.35);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px #ffffff99,0 40px 90px -20px #14101a99}
 #tired .vs small{color:#1d1620a6}
-#tired .notif{background:#ffffffb8;color:#1d1620;box-shadow:0 18px 40px #3b2a1a2e,inset 0 0 0 1px #ffffff}
+#tired .notif{background:#ffffffc7;color:#1d1620;box-shadow:0 18px 40px #3b2a1a2e,inset 0 0 0 1px #ffffff}
 #tired .nbody p{color:#1d1620d0}
 /* stats (true product facts only) */
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:40px auto 0;max-width:760px;width:100%;padding:22px 8px}
@@ -332,12 +350,19 @@ body{background:#14101a}
 @media(max-width:760px){#looks .sticker,#looks .sticker.s2,#looks .sticker.s3{position:relative;left:auto;right:auto;top:auto;bottom:auto;margin:16px 6px 0}}
 #close .bgimg{image-rendering:pixelated}
 #close>.inner{justify-content:flex-end;padding-bottom:clamp(48px,8svh,90px)}
+/* close: two real prints (the look, then you in it) on the night harbor */
+#close .prints{position:relative;width:min(300px,72vw);height:min(330px,80vw);margin:0 auto 34px}
+#close .prints .pr{position:absolute;width:62%;padding:9px 9px 34px;box-shadow:inset 0 1px 0 #fff,0 2px 4px #0005,0 30px 60px -10px #000c}
+#close .prints .pr img{aspect-ratio:5/6;object-position:50% 0}
+#close .prints figcaption{bottom:9px;font-size:19px}
+#close .p-t{left:0;top:6%;rotate:-7deg;filter:saturate(.85) brightness(.92)}
+#close .p-r{right:0;top:0;rotate:5deg}
 @media(min-width:900px){
- #close .bgwrap{background:radial-gradient(90% 90% at 70% 30%,#2a1d33,#120d16 70%)}
- #close .bgwrap .bgimg{left:auto;right:5vw;width:auto;height:100%;aspect-ratio:560/699;-webkit-mask-image:radial-gradient(ellipse 50% 52% at 50% 40%,#000 55%,#0000 100%);mask-image:radial-gradient(ellipse 50% 52% at 50% 40%,#000 55%,#0000 100%)}
- #close .bgwrap::after{background:linear-gradient(90deg,#120d16e6 0%,#120d1680 45%,#120d1600 70%)}
- #close>.inner{align-items:flex-start;text-align:left;justify-content:center;padding-bottom:clamp(60px,10svh,120px)}
- #close>.inner .h2{max-width:11ch}
+ #close>.inner{display:grid;grid-template-columns:1fr auto;grid-template-areas:"h p" "row p" "qr p";column-gap:80px;align-content:center;justify-items:start;text-align:left;max-width:1180px}
+ #close .h2{grid-area:h;max-width:11ch}
+ #close .row{grid-area:row;justify-content:flex-start!important}
+ #close .qrw{grid-area:qr}
+ #close .prints{grid-area:p;align-self:center;width:440px;height:460px;margin:0}
 }
 .rg.dm{background:linear-gradient(#140c1cb3,#140c1c8c 40%,#140c1ca6)}
 .rg.dm .scr2.on{pointer-events:auto}
@@ -523,7 +548,6 @@ footer .logo2 img{width:26px;height:26px;border-radius:7px}
 <section class="scene" data-art="a/lane.webp" data-pos="50% 60%" id="proof">
   <div class="bgwrap"><img class="bgimg" alt="" loading="lazy" decoding="async"><div class="dots2"></div></div>
   <div class="inner">
-    <span class="kicker in">real result, same night</span>
     <h2 class="h2 in">same face,<br>better night</h2>
     <p class="lead in">Left is a selfie from a camera roll. Right is what ReGen made from it. Drag to compare.</p>
     <div class="pairs">
@@ -534,9 +558,9 @@ footer .logo2 img{width:26px;height:26px;border-radius:7px}
   </div>
 </section>
 
-<section class="scene" data-art="a/harbor-gold.webp" data-pos="50% 40%" id="tired" style="--veil:linear-gradient(#14101a88,#14101aaa)">
+<section class="scene" data-art="a/harbor-gold.webp" data-pos="50% 40%" id="tired" style="--veil:linear-gradient(#14101a33,#14101a55)">
   <div class="bgwrap"><img class="bgimg" alt="" loading="lazy" decoding="async"><div class="dots2"></div></div>
-  <div class="inner" style="text-align:center">
+  <div class="inner" style="text-align:center"><div class="pane">
     <div class="tags in"><span class="tag1">Tired of your camera roll?</span><br><span class="tag2">ReGen is for you</span></div>
     <div class="vs">
       <div class="in"><small>ReGen</small><h3>One tap. Your best photos.</h3>
@@ -544,13 +568,12 @@ footer .logo2 img{width:26px;height:26px;border-radius:7px}
       <div class="in"><small>Your camera roll</small><h3>Mirror selfies &amp; cropped group shots</h3>
         <div class="mess"><img src="a/obj-paper.webp" alt=""><span class="chip c1">bathroom mirror</span><span class="chip c2">cropped from a group</span><span class="chip c3">blurry, 2019</span></div></div>
     </div>
-  </div>
+  </div></div>
 </section>
 
 <section class="scene" data-art="a/terrace.webp" data-pos="50% 55%" id="how">
   <div class="bgwrap"><img class="bgimg" alt="" loading="lazy" decoding="async"><div class="dots2"></div></div>
   <div class="inner">
-    <span class="kicker in">how it works</span>
     <h2 class="h2 in">three taps,<br>then dinner</h2><span class="taphint in">try it: tap a look in the phone</span>
     <div class="how">
       <div class="sphone iph" id="sphone"><i class="hb act"></i><i class="hb vu"></i><i class="hb vd"></i><i class="hb pw"></i><div class="dev"><div class="bez"><div class="rgw2" id="rgw2"></div><div class="dyn"></div><div class="sb"><b>9:41</b><span><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#fff"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#fff"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#fff"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#fff"/></svg><svg viewBox="0 0 16 12"><path fill="#fff" d="M8 2.6c2.3 0 4.4.9 6 2.4l1.2-1.3C13.3 1.9 10.8.8 8 .8S2.7 1.9.8 3.7L2 5c1.6-1.5 3.7-2.4 6-2.4zm0 3.5c1.3 0 2.5.5 3.5 1.3l1.2-1.3C11.4 5 9.8 4.3 8 4.3S4.6 5 3.3 6.1l1.2 1.3c1-.8 2.2-1.3 3.5-1.3zm0 3.5c.5 0 .9.2 1.2.5L8 11.4 6.8 10.1c.3-.3.7-.5 1.2-.5z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="#fff" stroke-opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2" fill="#fff"/><path d="M25 4v4c.8-.3 1.3-1.1 1.3-2S25.8 4.3 25 4z" fill="#fff" fill-opacity=".5"/></svg></span></div></div></div></div>
@@ -567,7 +590,6 @@ footer .logo2 img{width:26px;height:26px;border-radius:7px}
   <div class="bgwrap"><img class="bgimg" alt="" loading="lazy" decoding="async"><div class="dots2"></div></div>
   <div class="sticker in">200+ looks<small>and counting</small></div><div class="sticker s2 in">8,000+<small>photos made in one week</small></div><div class="sticker s3 in">4,000+<small>new people in one week</small></div>
   <div class="inner">
-    <span class="kicker in">pick a look, become it</span>
     <h2 class="h2 in">pick any of 200+ looks.<br>ReGen puts you in it.</h2>
     <div class="wall in">
       <div class="track" id="t1"></div>
@@ -579,7 +601,6 @@ footer .logo2 img{width:26px;height:26px;border-radius:7px}
 <section class="scene" data-art="a/moon.webp" data-pos="50% 45%" id="private">
   <div class="bgwrap"><img class="bgimg" alt="" loading="lazy" decoding="async"><div class="dots2"></div></div>
   <div class="inner">
-    <span class="kicker in">private by default</span>
     <h2 class="h2 in">yours, and only yours</h2>
     <div class="cards3">
       <div class="c3 glass in"><img class="obj3" src="a/obj-envelope.webp" alt=""><h3>Only you see them</h3><p>Your photos go to your phone, not a public feed.</p></div>
@@ -599,11 +620,10 @@ footer .logo2 img{width:26px;height:26px;border-radius:7px}
   </div>
 </section>
 
-<section class="scene close" data-art="a/close-me.webp" data-pos="50% 0%" id="close" style="--veil:linear-gradient(#14101a66,#14101a99 60%,#14101add)">
+<section class="scene close" data-art="a/night.webp" data-pos="50% 55%" id="close" style="--veil:linear-gradient(#14101a55,#14101a88 60%,#14101acc)">
   <div class="bgwrap"><img class="bgimg" alt="" loading="lazy" decoding="async"><div class="dots2"></div></div>
   <div class="inner">
-    <span class="kicker in">see you out there</span>
-    <h2 class="h2 in">your best night starts<br>with one photo</h2>
+    <div class="prints in" aria-hidden="true"><figure class="pr p-t"><img src="a/tpl/studio-look-20.webp" alt="" loading="lazy"><figcaption>the look</figcaption></figure><figure class="pr p-r"><img src="a/app/me-road-8.webp" alt="" loading="lazy"><figcaption>you, by ReGen</figcaption></figure></div><h2 class="h2 in">your best night starts<br>with one photo</h2>
     <div class="row in" style="justify-content:center"><a class="btn" href="https://apps.apple.com/us/app/regen-ai-dating-photos/id6757136097?ct=lp-close&mt=8"><svg viewBox="0 0 24 24"><path fill="#1a1418" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.9-4.2zM13.9 5.3c.7-.9 1.2-2 1-3.2-1 .1-2.2.7-3 1.6-.6.7-1.2 1.9-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>Download on the App Store</a></div>
     <div class="qrw glass in"><div class="q" id="qr"></div><p>On a computer? Scan to get ReGen on your iPhone.</p></div>
   </div>
