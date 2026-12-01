@@ -805,7 +805,7 @@ const flow=SwapDemo(document.getElementById('rgw'),[
   {name:'Dusk Road',t:'a/tpl/studio-look-20.webp',r:'a/app/me-road-8.webp',a:'a/app/me-avatar.webp'},
   {name:'Tropical Linen',t:'a/tpl/tropical-linen.webp',r:'a/app/r2-result.webp',a:'a/app/r2-avatar.webp'}]);
 /* M = mount: start when the sky and the first tile of each layer are decoded; wait for the font at most 600 ms (Ditto mounts ~1 s after navigation) */
-if(/[?&]hero=split\b/.test(location.search)||location.hash==='#split')document.getElementById('hero').classList.add('split');
+if(!/[?&]hero=center\b/.test(location.search))document.getElementById('hero').classList.add('split');
 const key=[document.getElementById('skysrc'),hero.querySelector('.near img')].filter(Boolean);
 Promise.all(key.map(i=>i.decode().catch(()=>{}))).then(()=>Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,600))])).then(()=>{
   window.__M=performance.now();geo();setInterval(geo,300);
