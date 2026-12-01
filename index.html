@@ -327,10 +327,17 @@ body{background:#14101a}
 @keyframes wipe{from{clip-path:polygon(0 100%,100% 70%,100% 100%,0 100%)}to{clip-path:polygon(0 -40%,100% -80%,100% 100%,0 100%)}}
 @keyframes zoomthru{from{transform:scale(1.6);filter:blur(10px)}}
 @keyframes fadein{from{opacity:0}}
+/* mobile performance: off-screen scenes skip style/layout/paint until near; no live backdrop blur on phones (the harbor art is pre-blurred) */
+@media(max-width:899px){.scene{content-visibility:auto;contain-intrinsic-size:auto 112svh}#close,#tired{contain-intrinsic-size:auto 100svh}#how{contain-intrinsic-size:auto 208svh}#private{contain-intrinsic-size:auto 188svh}#looks{contain-intrinsic-size:auto 117svh}}
+@media(max-width:899px){
+ #tired .pane{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(160deg,#fff8ecf0,#fff4e4e0 55%,#ffeedcea)}
+ #proof::after,#tired::after{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(#14101a00,#14101a33 50%,#14101a00)}
+ #how .bgwrap,#looks .bgwrap,#close .bgwrap,#close .bgwrap .bgimg{animation:none!important}
+}
 @media(prefers-reduced-motion:reduce){#tired .pane,#how .bgwrap,#looks .bgwrap,#close .bgwrap,#close .bgwrap .bgimg{animation:none!important}}
 /* a light paper break between the painted scenes (Ditto alternates) */
 /* "tired": the harbor painting softly blurred, with one frosted glass pane holding the comparison */
-#tired .bgimg{filter:blur(6px) saturate(1.15);transform:scale(1.06)}
+#tired .bgimg{filter:saturate(1.15);transform:scale(1.04);image-rendering:auto!important}
 #tired .pane{position:relative;max-width:1080px;margin:0 auto;padding:clamp(40px,6vw,72px) clamp(20px,4vw,56px);border-radius:40px;color:#1d1620;background:linear-gradient(160deg,#fff8eccc,#fff4e499 55%,#ffeedcb3);-webkit-backdrop-filter:blur(30px) saturate(1.35);backdrop-filter:blur(30px) saturate(1.35);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px #ffffff99,0 40px 90px -20px #14101a99}
 #tired .vs small{color:#1d1620a6}
 #tired .notif{background:#ffffffc7;color:#1d1620;box-shadow:0 18px 40px #3b2a1a2e,inset 0 0 0 1px #ffffff}
@@ -547,48 +554,48 @@ footer .logo2 img{width:26px;height:26px;border-radius:7px}
 </section>
 
 <section class="scene" data-art="a/lane.webp" data-pos="50% 60%" id="proof">
-  <div class="bgwrap"><img class="bgimg" alt="" loading="lazy" decoding="async"><div class="dots2"></div></div>
+  <div class="bgwrap"><img class="bgimg" alt="" decoding="async"><div class="dots2"></div></div>
   <div class="inner">
     <h2 class="h2 in">same face,<br>better night</h2>
     <p class="lead in">Left is a selfie from a camera roll. Right is what ReGen made from it. Drag to compare.</p>
     <div class="pairs">
-      <figure class="pr bare in"><div class="cmp" data-sweep><img src="a/me-before.webp" alt="Selfie before ReGen"><img class="after" src="a/app/me-road-8.webp" alt="ReGen photo after"><span class="tag l">Before</span><span class="tag r">ReGen</span><div class="bar"></div><div class="knob">&#8596;</div><input type="range" min="0" max="100" value="50" aria-label="Compare before and after"></div><figcaption>my selfie &rarr; dusk road</figcaption></figure>
+      <figure class="pr bare in"><div class="cmp" data-sweep><img loading="lazy" decoding="async" src="a/me-before.webp" alt="Selfie before ReGen"><img loading="lazy" decoding="async" class="after" src="a/app/me-road-8.webp" alt="ReGen photo after"><span class="tag l">Before</span><span class="tag r">ReGen</span><div class="bar"></div><div class="knob">&#8596;</div><input type="range" min="0" max="100" value="50" aria-label="Compare before and after"></div><figcaption>my selfie &rarr; dusk road</figcaption></figure>
     </div>
         <p class="note in">Founder's own photos. More real results from ReGen creators, with their permission, coming soon.</p>
     <div class="row in"><a class="btn" href="https://apps.apple.com/us/app/regen-ai-dating-photos/id6757136097?ct=lp-proof&mt=8"><svg viewBox="0 0 24 24"><path fill="#1a1418" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.9-4.2zM13.9 5.3c.7-.9 1.2-2 1-3.2-1 .1-2.2.7-3 1.6-.6.7-1.2 1.9-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>Make yours</a></div>
   </div>
 </section>
 
-<section class="scene" data-art="a/harbor-gold.webp" data-pos="50% 40%" id="tired" style="--veil:linear-gradient(#14101a33,#14101a55)">
-  <div class="bgwrap"><img class="bgimg" alt="" loading="lazy" decoding="async"><div class="dots2"></div></div>
+<section class="scene" data-art="a/harbor-gold-blur.webp" data-pos="50% 40%" id="tired" style="--veil:linear-gradient(#14101a33,#14101a55)">
+  <div class="bgwrap"><img class="bgimg" alt="" decoding="async"><div class="dots2"></div></div>
   <div class="inner" style="text-align:center"><div class="pane">
     <div class="tags in"><span class="tag1">Tired of your camera roll?</span><br><span class="tag2">ReGen is for you</span></div>
     <div class="vs">
       <div class="in"><small>ReGen</small><h3>One tap. Your best photos.</h3>
-        <div class="notif glass"><div class="nicon"><img src="a/icon.png" alt=""><i>25</i></div><div class="nbody"><b>ReGen</b><span>now</span><p>Your 25 new photos are ready. Take a look.</p></div></div></div>
+        <div class="notif glass"><div class="nicon"><img loading="lazy" decoding="async" src="a/icon.png" alt=""><i>25</i></div><div class="nbody"><b>ReGen</b><span>now</span><p>Your 25 new photos are ready. Take a look.</p></div></div></div>
       <div class="in"><small>Your camera roll</small><h3>Mirror selfies &amp; cropped group shots</h3>
-        <div class="mess"><img src="a/obj-paper.webp" alt=""><span class="chip c1">bathroom mirror</span><span class="chip c2">cropped from a group</span><span class="chip c3">blurry, 2019</span></div></div>
+        <div class="mess"><img loading="lazy" decoding="async" src="a/obj-paper.webp" alt=""><span class="chip c1">bathroom mirror</span><span class="chip c2">cropped from a group</span><span class="chip c3">blurry, 2019</span></div></div>
     </div>
   </div></div>
 </section>
 
 <section class="scene" data-art="a/terrace.webp" data-pos="50% 55%" id="how">
-  <div class="bgwrap"><img class="bgimg" alt="" loading="lazy" decoding="async"><div class="dots2"></div></div>
+  <div class="bgwrap"><img class="bgimg" alt="" decoding="async"><div class="dots2"></div></div>
   <div class="inner">
     <h2 class="h2 in">three taps,<br>then dinner</h2><span class="taphint in">try it: tap a look in the phone</span>
     <div class="how">
       <div class="sphone iph" id="sphone"><i class="hb act"></i><i class="hb vu"></i><i class="hb vd"></i><i class="hb pw"></i><div class="dev"><div class="bez"><div class="rgw2" id="rgw2"></div><div class="dyn"></div><div class="sb"><b>9:41</b><span><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#fff"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#fff"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#fff"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#fff"/></svg><svg viewBox="0 0 16 12"><path fill="#fff" d="M8 2.6c2.3 0 4.4.9 6 2.4l1.2-1.3C13.3 1.9 10.8.8 8 .8S2.7 1.9.8 3.7L2 5c1.6-1.5 3.7-2.4 6-2.4zm0 3.5c1.3 0 2.5.5 3.5 1.3l1.2-1.3C11.4 5 9.8 4.3 8 4.3S4.6 5 3.3 6.1l1.2 1.3c1-.8 2.2-1.3 3.5-1.3zm0 3.5c.5 0 .9.2 1.2.5L8 11.4 6.8 10.1c.3-.3.7-.5 1.2-.5z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="#fff" stroke-opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2" fill="#fff"/><path d="M25 4v4c.8-.3 1.3-1.1 1.3-2S25.8 4.3 25 4z" fill="#fff" fill-opacity=".5"/></svg></span></div></div></div></div>
       <div class="steps">
-        <div class="step glass" data-s="1"><img class="obj" src="a/obj-diorama.webp" alt=""><span class="n">1</span><h3>Pick your looks</h3><p>Rooftop dinner, golden hour, coffee date. 200+ places you'd actually go.</p></div>
-        <div class="step glass" data-s="2"><img class="obj" src="a/obj-bundle.webp" alt=""><span class="n">2</span><h3>Tap Generate</h3><p>Your avatar is made once from a few selfies. Pick how many photos you want.</p></div>
-        <div class="step glass" data-s="3"><img class="obj" src="a/obj-camera.webp" alt=""><span class="n">3</span><h3>Post them on your profile</h3><p>Real-looking photos of you for Hinge, Tinder or Bumble, in minutes.</p></div>
+        <div class="step glass" data-s="1"><img loading="lazy" decoding="async" class="obj" src="a/obj-diorama.webp" alt=""><span class="n">1</span><h3>Pick your looks</h3><p>Rooftop dinner, golden hour, coffee date. 200+ places you'd actually go.</p></div>
+        <div class="step glass" data-s="2"><img loading="lazy" decoding="async" class="obj" src="a/obj-bundle.webp" alt=""><span class="n">2</span><h3>Tap Generate</h3><p>Your avatar is made once from a few selfies. Pick how many photos you want.</p></div>
+        <div class="step glass" data-s="3"><img loading="lazy" decoding="async" class="obj" src="a/obj-camera.webp" alt=""><span class="n">3</span><h3>Post them on your profile</h3><p>Real-looking photos of you for Hinge, Tinder or Bumble, in minutes.</p></div>
       </div>
     </div>
   </div>
 </section>
 
 <section class="scene" data-art="a/piazza.webp" data-pos="50% 60%" id="looks">
-  <div class="bgwrap"><img class="bgimg" alt="" loading="lazy" decoding="async"><div class="dots2"></div></div>
+  <div class="bgwrap"><img class="bgimg" alt="" decoding="async"><div class="dots2"></div></div>
   <div class="sticker in">200+ looks<small>and counting</small></div><div class="sticker s2 in">8,000+<small>photos made in one week</small></div><div class="sticker s3 in">4,000+<small>new people in one week</small></div>
   <div class="inner">
     <h2 class="h2 in">pick any of 200+ looks.<br>ReGen puts you in it.</h2>
@@ -600,13 +607,13 @@ footer .logo2 img{width:26px;height:26px;border-radius:7px}
 </section>
 
 <section class="scene" data-art="a/moon.webp" data-pos="50% 45%" id="private">
-  <div class="bgwrap"><img class="bgimg" alt="" loading="lazy" decoding="async"><div class="dots2"></div></div>
+  <div class="bgwrap"><img class="bgimg" alt="" decoding="async"><div class="dots2"></div></div>
   <div class="inner">
     <h2 class="h2 in">yours, and only yours</h2>
     <div class="cards3">
-      <div class="c3 glass in"><img class="obj3" src="a/obj-envelope.webp" alt=""><h3>Only you see them</h3><p>Your photos go to your phone, not a public feed.</p></div>
-      <div class="c3 glass in"><img class="obj3" src="a/obj-torn.webp" alt=""><h3>Delete anytime</h3><p>Remove your uploads and results whenever you want.</p></div>
-      <div class="c3 glass in"><img class="obj3" src="a/obj-stamp.webp" alt="" style="width:130px"><h3>Made from you</h3><p>No stock models, no strangers. Every photo starts from your own selfies.</p></div>
+      <div class="c3 glass in"><img loading="lazy" decoding="async" class="obj3" src="a/obj-envelope.webp" alt=""><h3>Only you see them</h3><p>Your photos go to your phone, not a public feed.</p></div>
+      <div class="c3 glass in"><img loading="lazy" decoding="async" class="obj3" src="a/obj-torn.webp" alt=""><h3>Delete anytime</h3><p>Remove your uploads and results whenever you want.</p></div>
+      <div class="c3 glass in"><img loading="lazy" decoding="async" class="obj3" src="a/obj-stamp.webp" alt="" style="width:130px"><h3>Made from you</h3><p>No stock models, no strangers. Every photo starts from your own selfies.</p></div>
     </div>
     
     <div class="faq glass in">
@@ -622,15 +629,15 @@ footer .logo2 img{width:26px;height:26px;border-radius:7px}
 </section>
 
 <section class="scene close" data-art="a/night.webp" data-pos="50% 55%" id="close" style="--veil:linear-gradient(#14101a55,#14101a88 60%,#14101acc)">
-  <div class="bgwrap"><img class="bgimg" alt="" loading="lazy" decoding="async"><div class="dots2"></div></div>
+  <div class="bgwrap"><img class="bgimg" alt="" decoding="async"><div class="dots2"></div></div>
   <div class="inner">
     <div class="prints in" aria-hidden="true"><figure class="pr p-t"><img src="a/tpl/studio-look-20.webp" alt="" loading="lazy"><figcaption>the look</figcaption></figure><figure class="pr p-r"><img src="a/app/me-road-8.webp" alt="" loading="lazy"><figcaption>you, by ReGen</figcaption></figure></div><h2 class="h2 in">your best night starts<br>with one photo</h2>
     <div class="row in" style="justify-content:center"><a class="btn" href="https://apps.apple.com/us/app/regen-ai-dating-photos/id6757136097?ct=lp-close&mt=8"><svg viewBox="0 0 24 24"><path fill="#1a1418" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.9-4.2zM13.9 5.3c.7-.9 1.2-2 1-3.2-1 .1-2.2.7-3 1.6-.6.7-1.2 1.9-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>Download on the App Store</a></div>
     <div class="qrw glass in"><div class="q" id="qr"></div><p>On a computer? Scan to get ReGen on your iPhone.</p></div>
   </div>
 </section>
-<footer><div class="fw"><div><div class="logo2"><img src="a/icon.png" alt="">ReGen</div><p class="motto">Better photos. More matches.</p></div><div><a href="mailto:regen@bounty.app">regen@bounty.app</a><a href="/help">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div><div>&copy; 2026 ReGen</div></div></footer>
-<div class="bar glass" id="bar"><img src="a/icon.png" alt=""><div>ReGen<small>Dating photos that still look like you</small></div><a href="https://apps.apple.com/us/app/regen-ai-dating-photos/id6757136097?ct=lp-sticky&mt=8">Get</a></div>
+<footer><div class="fw"><div><div class="logo2"><img loading="lazy" decoding="async" src="a/icon.png" alt="">ReGen</div><p class="motto">Better photos. More matches.</p></div><div><a href="mailto:regen@bounty.app">regen@bounty.app</a><a href="/help">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div><div>&copy; 2026 ReGen</div></div></footer>
+<div class="bar glass" id="bar"><img loading="lazy" decoding="async" src="a/icon.png" alt=""><div>ReGen<small>Dating photos that still look like you</small></div><a href="https://apps.apple.com/us/app/regen-ai-dating-photos/id6757136097?ct=lp-sticky&mt=8">Get</a></div>
 
 <script>
 /*FLOWJS*/
@@ -801,7 +808,7 @@ Promise.all(key.map(i=>i.decode().catch(()=>{}))).then(()=>Promise.race([documen
 {
 /* sticky scenes: pre-dithered images, set the source just before they come near the screen */
 const scenes=[...document.querySelectorAll('.scene')];
-const ioArt=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;const s=e.target;ioArt.unobserve(s);const im=s.querySelector('.bgimg');im.style.objectPosition=s.dataset.pos;const b=s.dataset.art.replace('.webp','');im.sizes='100vw';im.srcset=`${b}-800.webp 800w, ${b}-1600.webp 1600w`;im.src=`${b}-1600.webp`;}},{rootMargin:'60% 0px'});
+const ioArt=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;const s=e.target;ioArt.unobserve(s);const im=s.querySelector('.bgimg');im.style.objectPosition=s.dataset.pos;const b=s.dataset.art.replace('.webp','');im.sizes='100vw';im.srcset=`${b}-800.webp 800w, ${b}-1600.webp 1600w`;im.src=`${b}-1600.webp`;}},{rootMargin:'120% 0px'});
 scenes.forEach(s=>ioArt.observe(s));
 /* entrances: ah-in-up once, staggered by order inside each section */
 const ioIn=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){const el=e.target,sib=[...el.closest('.inner,.scene').querySelectorAll('.in')];el.style.animationDelay=`${Math.min(6,sib.indexOf(el))*90}ms`;el.classList.add('seen');ioIn.unobserve(el);}}},{threshold:.25});
@@ -823,10 +830,10 @@ function RGDemo(el,o){
     <div class="dgrid">${P.map((l,k)=>`<button class="dl" data-k="${k}" aria-label="Try ${l.name}">${img(l.thumb)}<span>${l.name}</span>${k===0?'<em class="pulse"></em>':''}</button>`).join('')}</div>
     <div class="h" style="margin-top:calc(14*var(--pt))">More in the app</div>
     <div class="row3">${L.map(l=>`<button class="lock" aria-label="${l.name}, in the app">${img(l.thumb)}<b aria-hidden="true">&#128274;</b></button>`).join('')}</div></div>
-  <div class="scr2 s-look"><button class="back" aria-label="Back">&#8249;</button><div class="big"><img class="lb" alt="" decoding="async"></div><div class="ln"></div><button class="rgbtn go1">&#10022;&nbsp; Generate</button></div>
-  <div class="scr2 s-sheet"><div class="dim"></div><div class="sheet"><div class="grab"></div><div class="h5">Generate photos</div><div class="lbl">AVATAR</div><div class="avs"><div class="av sel"><i class="me"><img class="avi" alt="Your avatar" decoding="async"></i>Avatar 1</div></div><div class="lbl">NUMBER OF PHOTOS</div><div class="seg" role="group" aria-label="Number of photos"><b></b>${[10,25,50].map((v,k)=>`<button data-n="${v}" aria-pressed="${k?'false':'true'}" class="${k?'':'sel'}">${v}</button>`).join('')}</div><div class="fine">Demo with a real ReGen result. In the app it uses your own selfies.</div><button class="rgbtn go2">&#10022;&nbsp; Generate for 10 credits</button></div></div>
-  <div class="scr2 s-gen"><div class="gen"><div class="th"><img class="gt" alt="" decoding="async"></div><div class="h6">Generating…</div><div class="duo"><i><img class="gi" alt="" decoding="async"></i><span class="cnt">0/10</span></div><small>Sped up for the demo.<br>In the app it takes 3 to 5 minutes.</small></div></div>
-  <div class="scr2 s-res"><div class="rh"><div class="th"><img class="rt" alt="" decoding="async"></div><div class="h6 rn">Your 10 photos</div></div><div class="res one"><i class="lit"><img class="ri" alt="ReGen result" decoding="async"></i></div><a class="rgbtn" href="${o.store}">Get ReGen</a><button class="again">Try another look</button></div>
+  <div class="scr2 s-look"><button class="back" aria-label="Back">&#8249;</button><div class="big"><img loading="lazy" decoding="async" class="lb" alt="" decoding="async"></div><div class="ln"></div><button class="rgbtn go1">&#10022;&nbsp; Generate</button></div>
+  <div class="scr2 s-sheet"><div class="dim"></div><div class="sheet"><div class="grab"></div><div class="h5">Generate photos</div><div class="lbl">AVATAR</div><div class="avs"><div class="av sel"><i class="me"><img loading="lazy" decoding="async" class="avi" alt="Your avatar" decoding="async"></i>Avatar 1</div></div><div class="lbl">NUMBER OF PHOTOS</div><div class="seg" role="group" aria-label="Number of photos"><b></b>${[10,25,50].map((v,k)=>`<button data-n="${v}" aria-pressed="${k?'false':'true'}" class="${k?'':'sel'}">${v}</button>`).join('')}</div><div class="fine">Demo with a real ReGen result. In the app it uses your own selfies.</div><button class="rgbtn go2">&#10022;&nbsp; Generate for 10 credits</button></div></div>
+  <div class="scr2 s-gen"><div class="gen"><div class="th"><img loading="lazy" decoding="async" class="gt" alt="" decoding="async"></div><div class="h6">Generating…</div><div class="duo"><i><img loading="lazy" decoding="async" class="gi" alt="" decoding="async"></i><span class="cnt">0/10</span></div><small>Sped up for the demo.<br>In the app it takes 3 to 5 minutes.</small></div></div>
+  <div class="scr2 s-res"><div class="rh"><div class="th"><img loading="lazy" decoding="async" class="rt" alt="" decoding="async"></div><div class="h6 rn">Your 10 photos</div></div><div class="res one"><i class="lit"><img loading="lazy" decoding="async" class="ri" alt="ReGen result" decoding="async"></i></div><a class="rgbtn" href="${o.store}">Get ReGen</a><button class="again">Try another look</button></div>
   <div class="scr2 s-lock"><div class="dim"></div><div class="sheet"><div class="grab"></div><div class="h5">This look is in the app</div><p class="lk-p">The demo has 2 looks. ReGen has 200+, and it puts your own face in them.</p><a class="rgbtn" href="${o.store}">Get ReGen</a><button class="again x">Back to the demo</button></div></div>`;
   const $=s=>el.querySelector(s);
   const go=(name,ph)=>{el.querySelectorAll('.scr2').forEach(x=>x.classList.toggle('on',x.classList.contains(name)));o.onPhase&&o.onPhase(ph);};
