@@ -363,6 +363,9 @@ body{background:#14101a}
 .rg.dm .again{display:block;width:100%;margin-top:calc(8*var(--pt));padding:calc(10*var(--pt));text-align:center;font:600 calc(12*var(--pt)) -apple-system,Inter;color:#ffffffc0}
 .rg.dm .lk-p{margin:calc(6*var(--pt)) 0 calc(4*var(--pt));text-align:center;font:500 calc(11.5*var(--pt))/1.45 -apple-system,Inter;color:#ffffffb8}
 .rg.dm .s-lock .sheet,.rg.dm .s-sheet .sheet{background:#1c1a22e6}
+.rg.dm .h5{margin:0 0 calc(6*var(--pt));text-align:center;font:600 calc(15*var(--pt)) -apple-system,Inter}
+.rg.dm .gen .h6{margin:calc(16*var(--pt)) 0 calc(12*var(--pt));font:700 calc(22*var(--pt)) -apple-system,Inter}
+.rg.dm .rh .h6{margin:calc(8*var(--pt)) 0 calc(10*var(--pt));font:700 calc(20*var(--pt)) -apple-system,Inter}
 .rg.dm .res.one{padding:0 calc(30*var(--pt))}
 .motto{margin:8px 0 0;font:400 22px/1.1 "Instrument Serif",serif;color:#ffffffd9}
 .taphint{display:block;margin-top:10px;font:600 20px/1 Caveat,cursive;color:#ffd9a8}
@@ -796,14 +799,14 @@ function RGDemo(el,o){
   el.innerHTML=`
   <div class="scr2 s-home on"><div class="top"><div class="brand">Regen</div><span class="dtag">Demo</span></div>
     <div class="h">Try a look</div>
-    <div class="dgrid">${P.map((l,k)=>`<button class="dl" data-k="${k}" aria-label="Try ${l.name}">${img(l.thumb,l.name)}<span>${l.name}</span>${k===0?'<em class="pulse"></em>':''}</button>`).join('')}</div>
+    <div class="dgrid">${P.map((l,k)=>`<button class="dl" data-k="${k}" aria-label="Try ${l.name}">${img(l.thumb)}<span>${l.name}</span>${k===0?'<em class="pulse"></em>':''}</button>`).join('')}</div>
     <div class="h" style="margin-top:calc(14*var(--pt))">More in the app</div>
-    <div class="row3">${L.map(l=>`<button class="lock" aria-label="${l.name}, in the app">${img(l.thumb,l.name)}<b>&#128274;</b></button>`).join('')}</div></div>
+    <div class="row3">${L.map(l=>`<button class="lock" aria-label="${l.name}, in the app">${img(l.thumb)}<b aria-hidden="true">&#128274;</b></button>`).join('')}</div></div>
   <div class="scr2 s-look"><button class="back" aria-label="Back">&#8249;</button><div class="big"><img class="lb" alt="" decoding="async"></div><div class="ln"></div><button class="rgbtn go1">&#10022;&nbsp; Generate</button></div>
-  <div class="scr2 s-sheet"><div class="dim"></div><div class="sheet"><div class="grab"></div><h5>Generate photos</h5><div class="lbl">AVATAR</div><div class="avs"><div class="av sel"><i class="me"><img class="avi" alt="Your avatar" decoding="async"></i>Avatar 1</div></div><div class="lbl">NUMBER OF PHOTOS</div><div class="seg" role="radiogroup"><b></b>${[10,25,50].map((v,k)=>`<button role="radio" data-n="${v}" class="${k?'':'sel'}">${v}</button>`).join('')}</div><div class="fine">Demo with a real ReGen result. In the app it uses your own selfies.</div><button class="rgbtn go2">&#10022;&nbsp; Generate for 10 credits</button></div></div>
-  <div class="scr2 s-gen"><div class="gen"><div class="th"><img class="gt" alt="" decoding="async"></div><h6>Generating…</h6><div class="duo"><i><img class="gi" alt="" decoding="async"></i><span class="cnt">0/10</span></div><small>Sped up for the demo.<br>In the app it takes 3 to 5 minutes.</small></div></div>
-  <div class="scr2 s-res"><div class="rh"><div class="th"><img class="rt" alt="" decoding="async"></div><h6 class="rn">Your 10 photos</h6></div><div class="res one"><i class="lit"><img class="ri" alt="ReGen result" decoding="async"></i></div><a class="rgbtn" href="${o.store}">Get ReGen</a><button class="again">Try another look</button></div>
-  <div class="scr2 s-lock"><div class="dim"></div><div class="sheet"><div class="grab"></div><h5>This look is in the app</h5><p class="lk-p">The demo has 2 looks. ReGen has 200+, and it puts your own face in them.</p><a class="rgbtn" href="${o.store}">Get ReGen</a><button class="again x">Back to the demo</button></div></div>`;
+  <div class="scr2 s-sheet"><div class="dim"></div><div class="sheet"><div class="grab"></div><div class="h5">Generate photos</div><div class="lbl">AVATAR</div><div class="avs"><div class="av sel"><i class="me"><img class="avi" alt="Your avatar" decoding="async"></i>Avatar 1</div></div><div class="lbl">NUMBER OF PHOTOS</div><div class="seg" role="group" aria-label="Number of photos"><b></b>${[10,25,50].map((v,k)=>`<button data-n="${v}" aria-pressed="${k?'false':'true'}" class="${k?'':'sel'}">${v}</button>`).join('')}</div><div class="fine">Demo with a real ReGen result. In the app it uses your own selfies.</div><button class="rgbtn go2">&#10022;&nbsp; Generate for 10 credits</button></div></div>
+  <div class="scr2 s-gen"><div class="gen"><div class="th"><img class="gt" alt="" decoding="async"></div><div class="h6">Generating…</div><div class="duo"><i><img class="gi" alt="" decoding="async"></i><span class="cnt">0/10</span></div><small>Sped up for the demo.<br>In the app it takes 3 to 5 minutes.</small></div></div>
+  <div class="scr2 s-res"><div class="rh"><div class="th"><img class="rt" alt="" decoding="async"></div><div class="h6 rn">Your 10 photos</div></div><div class="res one"><i class="lit"><img class="ri" alt="ReGen result" decoding="async"></i></div><a class="rgbtn" href="${o.store}">Get ReGen</a><button class="again">Try another look</button></div>
+  <div class="scr2 s-lock"><div class="dim"></div><div class="sheet"><div class="grab"></div><div class="h5">This look is in the app</div><p class="lk-p">The demo has 2 looks. ReGen has 200+, and it puts your own face in them.</p><a class="rgbtn" href="${o.store}">Get ReGen</a><button class="again x">Back to the demo</button></div></div>`;
   const $=s=>el.querySelector(s);
   const go=(name,ph)=>{el.querySelectorAll('.scr2').forEach(x=>x.classList.toggle('on',x.classList.contains(name)));o.onPhase&&o.onPhase(ph);};
   const stop=()=>{clearInterval(iv);iv=0;};
@@ -812,7 +815,7 @@ function RGDemo(el,o){
   $('.back').onclick=()=>go('s-home',1);
   $('.go1').onclick=()=>{$('.avi').src=cur.avatar;go('s-sheet',2);};
   $('.s-sheet .dim').onclick=()=>go('s-look',1);$('.s-lock .dim').onclick=()=>go('s-home',1);
-  el.querySelectorAll('.seg button').forEach((b,k)=>b.onclick=()=>{n=+b.dataset.n;el.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('sel',x===b));$('.seg b').style.transform=`translateX(${k*100}%)`;$('.go2').innerHTML=`&#10022;&nbsp; Generate for ${n} credits`;});
+  el.querySelectorAll('.seg button').forEach((b,k)=>b.onclick=()=>{n=+b.dataset.n;el.querySelectorAll('.seg button').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',x===b);});$('.seg b').style.transform=`translateX(${k*100}%)`;$('.go2').innerHTML=`&#10022;&nbsp; Generate for ${n} credits`;});
   $('.go2').onclick=()=>{$('.gt').src=cur.big;$('.gi').src=cur.avatar;let c=0;const N=n;$('.cnt').textContent=`0/${N}`;go('s-gen',3);stop();
     iv=setInterval(()=>{c=Math.min(N,c+Math.ceil(N/12));$('.cnt').textContent=`${c}/${N}`;if(c>=N){stop();$('.rt').src=cur.big;$('.ri').src=cur.result;$('.rn').textContent=`Your ${N} photos`;setTimeout(()=>go('s-res',3),250);}},170);};
   el.querySelectorAll('.again').forEach(b=>b.onclick=()=>{stop();go('s-home',1);});
