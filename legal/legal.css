@@ -25,3 +25,5 @@ html body{background:#1b1622!important}
 .rg-legal-foot .logo2{display:flex;align-items:center;gap:8px;font:600 18px Inter,sans-serif;margin:0}
 .rg-legal-foot .logo2 img{width:26px;height:26px;border-radius:7px}
 .rg-legal-foot .motto{margin:8px 0 0;font:400 22px/1.1 "Instrument Serif",Georgia,serif;color:#ffffffd9}
+.rg-legal-foot{padding-bottom:0;overflow:hidden;background:linear-gradient(#120d16,#1c1530 60%,#2a1d3a)}
+.rg-legal-foot .bigmark{margin:clamp(8px,2vw,24px) auto 0;max-width:1400px;text-align:center;font:600 clamp(80px,23vw,360px)/.78 Inter,system-ui,sans-serif;letter-spacing:-.06em;color:transparent;background:linear-gradient(170deg,#ffffffee 0%,#ffffff66 22%,#ffd9a855 48%,#b8a6ff33 70%,#ffffff22 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 1.5px 0 #ffffff55) drop-shadow(0 -1px 0 #ffffff80) drop-shadow(0 28px 50px #000000a0);user-select:none;transform:translateY(12%)}

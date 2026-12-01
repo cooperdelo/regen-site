@@ -402,6 +402,19 @@ body{background:#14101a}
 .rg.dm .gen .h6{margin:calc(16*var(--pt)) 0 calc(12*var(--pt));font:700 calc(22*var(--pt)) -apple-system,Inter}
 .rg.dm .rh .h6{margin:calc(8*var(--pt)) 0 calc(10*var(--pt));font:700 calc(20*var(--pt)) -apple-system,Inter}
 .rg.dm .res.one{padding:0 calc(30*var(--pt))}
+
+/* giant liquid-glass wordmark at the foot of the page (text-clip only: no backdrop-filter, perf-neutral) */
+footer{padding-bottom:0!important;overflow:hidden;background:linear-gradient(#120d16,#1c1530 60%,#2a1d3a)!important}
+.bigmark{margin:clamp(8px,2vw,24px) auto 0;max-width:1400px;text-align:center;font:600 clamp(80px,23vw,360px)/.78 Inter,system-ui,sans-serif;letter-spacing:-.06em;
+ color:transparent;background:linear-gradient(170deg,#ffffffee 0%,#ffffff66 22%,#ffd9a855 48%,#b8a6ff33 70%,#ffffff22 100%);-webkit-background-clip:text;background-clip:text;
+ filter:drop-shadow(0 1.5px 0 #ffffff55) drop-shadow(0 -1px 0 #ffffff80) drop-shadow(0 28px 50px #000000a0);user-select:none;transform:translateY(12%)}
+
+/* no container on "tired" (Cooper): copy sits straight on the blurred harbor */
+#tired .pane{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:#fff!important;padding-top:0;padding-bottom:0}
+#tired .vs small{color:#ffffffc0!important}
+#tired .vs h3{text-shadow:0 1px 2px #14101a99,0 2px 18px #14101aa0}
+#tired .bgwrap::after{background:linear-gradient(#14101a40,#14101a73)!important}
+#proof .cmp .after{object-position:50% 0}
 .motto{margin:8px 0 0;font:400 22px/1.1 "Instrument Serif",serif;color:#ffffffd9}
 .taphint{display:block;margin-top:10px;font:600 20px/1 Caveat,cursive;color:#ffd9a8}
 #private .inner{display:flex;flex-direction:column;align-items:center;text-align:center}
@@ -638,7 +651,7 @@ footer .logo2 img{width:26px;height:26px;border-radius:7px}
     <div class="qrw glass in"><div class="q" id="qr"></div><p>On a computer? Scan to get ReGen on your iPhone.</p></div>
   </div>
 </section>
-<footer><div class="fw"><div><div class="logo2"><img decoding="async" data-lsrc="a/icon.png" alt="">ReGen</div><p class="motto">Better photos. More matches.</p></div><div><a href="mailto:regen@bounty.app">regen@bounty.app</a><a href="/help">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div><div>&copy; 2026 ReGen</div></div></footer>
+<footer><div class="fw"><div><div class="logo2"><img decoding="async" data-lsrc="a/icon.png" alt="">ReGen</div><p class="motto">Better photos. More matches.</p></div><div><a href="mailto:regen@bounty.app">regen@bounty.app</a><a href="/help">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div><div>&copy; 2026 ReGen</div></div><div class="bigmark" aria-hidden="true">REGEN</div></footer>
 <div class="bar glass" id="bar"><img decoding="async" data-lsrc="a/icon.png" alt=""><div>ReGen<small>Dating photos that still look like you</small></div><a href="https://apps.apple.com/us/app/regen-ai-dating-photos/id6757136097?ct=lp-sticky&mt=8">Get</a></div>
 
 <script>
