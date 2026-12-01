@@ -547,6 +547,11 @@ footer{background:radial-gradient(40% 70% at 30% 100%,#5b3b7a99,transparent),rad
 #close .qrw .q img,#close .qrw .q canvas{width:96px!important;height:96px!important}
 /* never show the Framer page colour behind clipped scenes */
 #regen-root,.scene{background:#140f1c}
+/* stat labels on real crumpled graph paper, tinted, torn */
+.nums .lab{background:linear-gradient(#ffffff66,#ffffff66),url(a/paper-tex.webp) center/cover,var(--tint)!important;background-blend-mode:normal,multiply,normal!important;filter:drop-shadow(0 6px 10px #0007);box-shadow:none!important}
+.nums .lab b{font-family:"Instrument Serif",Georgia,serif;color:#1a1418}
+.nums .lab{font-family:Caveat,cursive!important;font-size:22px!important;line-height:1!important;font-weight:600!important;color:#1a1418!important}
+.nums .l1{--tint:#ffb3cf}.nums .l2{--tint:#ffe07a}.nums .l3{--tint:#a9d4ff}
 .motto{margin:8px 0 0;font:400 22px/1.1 "Instrument Serif",serif;color:#ffffffd9}
 .taphint{display:block;margin-top:10px;font:600 20px/1 Caveat,cursive;color:#ffd9a8}
 #private .inner{display:flex;flex-direction:column;align-items:center;text-align:center}
