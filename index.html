@@ -415,7 +415,7 @@ body{background:#14101a}
 .rgw2.vid video,.rgw2.vid canvas{grid-area:1/1;display:block;width:100%;aspect-ratio:1080/1404;margin-top:-6%}
 .rgw2.vid video{opacity:.01;pointer-events:none}
 .rgw2.vid canvas{position:relative;z-index:1}
-.rgw2.vid.nogl{background:#fff}
+.rgw2.vid.nogl{background:#fff}.rgw2.vid.nogl video{opacity:1}.rgw2.vid.nogl canvas{display:none}
 .sphone:has(.rgw2.vid) .sb{filter:invert(1)}
 .rg.dm{pointer-events:none}
 .rg.dm .again{display:none!important}
@@ -1035,7 +1035,7 @@ const steps=[...document.querySelectorAll('.step')];
 const FLOW2_ME={avatar:'a/app/me-avatar.webp',newWeek:['a/tpl-s/paris-steps.webp','a/tpl-s/amalfi-lunch.webp','a/tpl-s/riviera-beach.webp'],feed:['a/tpl-s/studio-look-20.webp','a/tpl-s/korean-cafe.webp','a/tpl-s/paris-steakhouse.webp','a/tpl-s/bar-holding-glass.webp'],big:'a/tpl/studio-look-20.webp',pick:0,results:['a/app/me-road-8.webp']};
 /* interactive demo: a working copy of the app flow with real ReGen results (2 demo looks; the rest open an App Store sheet) */
 /* how it works: the approved onboarding how-to (regen-howto-manual-FINAL), lazy, muted loop, steps follow its beats */
-{const w=document.getElementById('rgw2');w.classList.add('vid');w.innerHTML='<video muted loop playsinline preload="none" poster="a/howto-poster.webp" aria-hidden="true"></video><canvas width="720" height="936" role="img" aria-label="ReGen how it works: pick a look, add 4 photos, get your photos"></canvas>';
+{const w=document.getElementById('rgw2');w.classList.add('vid');w.innerHTML='<video muted loop playsinline preload="none" crossorigin="anonymous" poster="a/howto-poster.webp" aria-hidden="true"></video><canvas width="720" height="936" role="img" aria-label="ReGen how it works: pick a look, add 4 photos, get your photos"></canvas>';
 const v=w.firstChild,cv=w.lastChild;let drawing=0,paint;
 /* white -> see-through (colour-to-alpha against white), so the glass shows behind the app UI and black text stays solid */
 let ready=false;const init=()=>{if(ready)return;ready=true;
@@ -1046,9 +1046,9 @@ if(gl){const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.c
  gl.linkProgram(pr);gl.useProgram(pr);const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
  const lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
  const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
- gl.viewport(0,0,720,936);paint=src=>{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);};}
+ gl.viewport(0,0,720,936);paint=src=>{try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);}catch(_){paint=()=>{};w.classList.add('nogl');return;}gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);};}
 else{const cx=cv.getContext('2d');paint=src=>cx.drawImage(src,0,0,720,936);w.classList.add('nogl');}
-{const po=new Image();po.onload=()=>{if(v.readyState<2)paint(po);};po.src='a/howto-poster.webp';}
+{const po=new Image();po.crossOrigin='anonymous';po.onload=()=>{if(v.readyState<2)paint(po);};po.src='a/howto-poster.webp';}
 };
 const draw=()=>{if(v.readyState>=2)paint(v);if(!v.paused)drawing=v.requestVideoFrameCallback?v.requestVideoFrameCallback(draw):requestAnimationFrame(draw);else drawing=0;};
 v.addEventListener('play',()=>{if(!drawing)draw();});
