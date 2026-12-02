@@ -364,7 +364,7 @@ body{background:#14101a}
 @keyframes zoomthru{from{transform:scale(1.6);filter:blur(10px)}}
 @keyframes fadein{from{opacity:0}}
 /* mobile performance: off-screen scenes skip style/layout/paint until near; no live backdrop blur on phones (the harbor art is pre-blurred) */
-@media(max-width:899px){.scene{content-visibility:auto;contain-intrinsic-size:auto 112svh}#close,#tired{contain-intrinsic-size:auto 100svh}#how{contain-intrinsic-size:auto 208svh}#private{contain-intrinsic-size:auto 188svh}#looks{contain-intrinsic-size:auto 117svh}}
+@media(max-width:899px){.scene{content-visibility:auto;contain-intrinsic-size:auto 112svh}#close,#tired{contain-intrinsic-size:auto 100svh}#how{contain-intrinsic-size:auto 208svh}#private{contain-intrinsic-size:auto 110svh}#looks{contain-intrinsic-size:auto 117svh}}
 @media(max-width:899px){
  #tired .pane{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(160deg,#fff8ecf0,#fff4e4e0 55%,#ffeedcea)}
  #proof::after,#tired::after{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(#14101a00,#14101a33 50%,#14101a00)}
@@ -578,7 +578,13 @@ html,body{background:#140f1c!important}
  .step .n{width:32px;height:32px;font-size:20px}
  .step h3{font-size:24px!important;margin:8px 0 4px!important}
  .step p{font-size:13.5px!important;line-height:1.4!important}
- .step .obj{width:72px!important;top:-20px!important}
+ .step{display:grid!important;grid-template-columns:40px 1fr;column-gap:14px;align-items:start;padding:14px 58px 14px 14px!important}
+ .step .n{grid-row:1/3;width:40px!important;height:40px!important;font-size:24px!important;margin-top:-2px}
+ .step h3{grid-column:2;margin:2px 0 3px!important;font-size:25px!important}
+ .step p{grid-column:2;font-size:13.5px!important;line-height:1.38!important}
+ .step .obj{width:58px!important;right:-6px!important;top:-12px!important}
+ .steps{gap:10px!important}
+ .step.on{transform:none!important}
  .tag1,.tag2{font-size:26px!important;padding:4px 10px 6px!important}
  .tag2{margin-left:24px!important}
  .vs{margin-top:28px!important;gap:22px!important}
@@ -816,13 +822,7 @@ footer .logo2 img{width:26px;height:26px;border-radius:7px}
 <section class="scene" data-art="a/moon.webp" data-pos="50% 45%" id="private">
   <div class="bgwrap"><img class="bgimg" alt="" decoding="async"><div class="dots2"></div></div>
   <div class="inner">
-    <h2 class="h2 in">yours, and only yours</h2>
-    <div class="cards3">
-      <div class="c3 glass in"><img loading="lazy" decoding="async" class="obj3" src="a/obj-envelope.webp" alt=""><h3>Only you see them</h3><p>Your photos go to your phone, not a public feed.</p></div>
-      <div class="c3 glass in"><img loading="lazy" decoding="async" class="obj3" src="a/obj-torn.webp" alt=""><h3>Delete anytime</h3><p>Remove your uploads and results whenever you want.</p></div>
-      <div class="c3 glass in"><img loading="lazy" decoding="async" class="obj3" src="a/obj-stamp.webp" alt="" style="width:130px"><h3>Made from you</h3><p>No stock models, no strangers. Every photo starts from your own selfies.</p></div>
-    </div>
-    
+    <h2 class="h2 in">questions</h2>
     <div class="faq glass in">
       <details><summary>Is ReGen a dating app?</summary><p>No. ReGen makes photos of you for the dating apps you already use, like Hinge, Tinder and Bumble. Add them to your profile there.</p></details>
       <details><summary>Will it actually look like me?</summary><p>That's the whole point. ReGen keeps your face from the photos you add. Add 3 to 6 clear photos of you for the closest match.</p></details>
