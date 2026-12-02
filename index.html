@@ -248,6 +248,7 @@ h1 .ch{display:inline-block;transform-origin:50% 70%;animation:wave 1.8s ease-in
 @keyframes emfly{0%{offset-distance:0%;opacity:0;transform:scale(.6)}8%{opacity:1}80%{opacity:1;transform:scale(1)}100%{offset-distance:100%;opacity:0;transform:scale(.4)}}
 .hero{--emp:path("M -40 260 C 260 120, 520 80, 760 200 S 1080 360, 720 520")}
 @media(min-width:1000px){.hero.split{--emp:path("M -40 240 C 300 90, 700 60, 980 160 S 1240 300, 1080 330")}}
+@media(max-width:999px){.hero{height:max(100svh,770px)}}
 @media(max-width:600px){.hero{--emp:path("M -30 180 C 90 90, 260 120, 330 210 S 260 340, 195 420")}}
 @media(prefers-reduced-motion:reduce){.ember{display:none}}
 /* VARIANT B (?hero=split): text left, a bigger phone on the right standing in the harbor. Desktop only; phones keep the centered hero. */
@@ -409,6 +410,17 @@ body{background:#14101a}
 }
 .rg.dm{background:linear-gradient(#140c1cb3,#140c1c8c 40%,#140c1ca6)}
 .rg.dm .scr2.on{pointer-events:auto}
+.rg.dm{pointer-events:none}
+.rg.dm .again{display:none}
+.rg.dm .scr2{transition:opacity .5s cubic-bezier(.32,.72,0,1),transform .6s cubic-bezier(.32,.72,0,1);transform:translateX(14%)}
+.rg.dm .scr2.on{transform:none}.rg.dm .scr2.past{transform:translateX(-10%)}
+.rg.dm .s-sheet,.rg.dm .s-sheet.past{transform:none}
+.rg.dm .s-gen,.rg.dm .s-res{transform:scale(.96)}.rg.dm .s-gen.on,.rg.dm .s-res.on{transform:none}
+.rg.dm .tap{position:absolute;left:0;top:0;z-index:30;width:calc(34*var(--pt));height:calc(34*var(--pt));margin:calc(-17*var(--pt)) 0 0 calc(-17*var(--pt));border-radius:50%;background:#ffffff4d;border:calc(2*var(--pt)) solid #ffffffd9;box-shadow:0 4px 14px #0004;opacity:0;scale:1;transition:transform .75s cubic-bezier(.65,0,.25,1),opacity .3s,scale .14s ease}
+.rg.dm .tap.show{opacity:1}.rg.dm .tap.dn{scale:.78;background:#ffffff80}
+.rg.dm .res.many i{opacity:0;transform:translateY(8px) scale(.97);transition:opacity .5s,transform .6s cubic-bezier(.32,.72,0,1)}
+.rg.dm .res.lit2 i{opacity:1;transform:none}.rg.dm .res.lit2 i:nth-child(2){transition-delay:.15s}.rg.dm .res.lit2 i:nth-child(3){transition-delay:.25s}.rg.dm .res.lit2 i:nth-child(4){transition-delay:.35s}
+@media(prefers-reduced-motion:reduce){.rg.dm .tap{display:none}}
 :where(.rg.dm) button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .rg.dm button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .rg.dm .brand{font:700 calc(15*var(--pt)) -apple-system,Inter}
@@ -581,10 +593,12 @@ html,body{background:#140f1c!important}
  .tape{font-size:28px}
 }
 /* footer: glass REGEN as the background layer, content on top, no dead band */
-footer{position:relative;overflow:hidden;padding:clamp(40px,6vw,72px) max(5vw,20px) clamp(40px,6vw,72px)!important;min-height:clamp(200px,22vw,320px)}
-footer .fw{position:relative;z-index:2}
-footer .glassmark{position:absolute;left:0;right:0;bottom:-.16em;margin:0!important;z-index:1;pointer-events:none;font-size:clamp(110px,24vw,380px)!important;opacity:.55}
-@media(max-width:760px){footer{padding-bottom:150px!important;min-height:0}footer .glassmark{bottom:78px;font-size:31vw!important}}
+footer{position:relative;overflow:hidden;padding:0!important;min-height:0}
+footer .fw{position:absolute!important;z-index:2;left:max(5vw,20px);right:max(5vw,20px);top:clamp(20px,2.6vw,40px);margin:0 auto!important}
+footer .fw,footer .fw a{text-shadow:0 1px 10px #120d16,0 0 2px #120d16}
+footer .glassmark{display:block;position:relative;z-index:1;pointer-events:none;margin:0!important;padding:0;white-space:nowrap;text-align:center;font-size:32.7vw!important;line-height:.78!important;letter-spacing:-.035em!important;height:.763em;opacity:.5}
+footer .glassmark span{transform:translate(-.0165em,-.031em)}
+@media(max-width:760px){footer{padding-bottom:var(--barh,84px)!important}footer .fw{top:14px;gap:6px 16px!important;font-size:12px}footer .fw a{margin-right:12px}footer{padding-top:22px!important}footer .fw{top:10px}footer .glassmark{opacity:.42}}
 .motto{margin:8px 0 0;font:400 22px/1.1 "Instrument Serif",serif;color:#ffffffd9}
 .taphint{display:block;margin-top:10px;font:600 20px/1 Caveat,cursive;color:#ffd9a8}
 #private .inner{display:flex;flex-direction:column;align-items:center;text-align:center}
@@ -741,7 +755,7 @@ footer .logo2 img{width:26px;height:26px;border-radius:7px}
 <section class="scene" data-art="a/terrace.webp" data-pos="50% 55%" id="how">
   <div class="bgwrap"><img class="bgimg" alt="" decoding="async"><div class="dots2"></div></div>
   <div class="inner">
-    <h2 class="h2 in">three taps,<br>then dinner</h2><span class="taphint in">try it: tap a look in the phone</span>
+    <h2 class="h2 in">a new profile<br>before your coffee&#8217;s done</h2>
     <div class="how">
       <div class="sphone iph" id="sphone"><i class="hb act"></i><i class="hb vu"></i><i class="hb vd"></i><i class="hb pw"></i><div class="dev"><div class="bez"><div class="rgw2" id="rgw2"></div><div class="dyn"></div><div class="sb"><b>9:41</b><span><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#fff"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#fff"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#fff"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#fff"/></svg><svg viewBox="0 0 16 12"><path fill="#fff" d="M8 2.6c2.3 0 4.4.9 6 2.4l1.2-1.3C13.3 1.9 10.8.8 8 .8S2.7 1.9.8 3.7L2 5c1.6-1.5 3.7-2.4 6-2.4zm0 3.5c1.3 0 2.5.5 3.5 1.3l1.2-1.3C11.4 5 9.8 4.3 8 4.3S4.6 5 3.3 6.1l1.2 1.3c1-.8 2.2-1.3 3.5-1.3zm0 3.5c.5 0 .9.2 1.2.5L8 11.4 6.8 10.1c.3-.3.7-.5 1.2-.5z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="#fff" stroke-opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2" fill="#fff"/><path d="M25 4v4c.8-.3 1.3-1.1 1.3-2S25.8 4.3 25 4z" fill="#fff" fill-opacity=".5"/></svg></span></div></div></div></div>
       <div class="steps">
@@ -1017,26 +1031,39 @@ function RGDemo(el,o){
   el.innerHTML=`
   <div class="scr2 s-home on"><div class="top"><div class="brand">Regen</div><span class="dtag">Demo</span></div>
     <div class="h">Try a look</div>
-    <div class="dgrid">${P.map((l,k)=>`<button class="dl" data-k="${k}" aria-label="Try ${l.name}">${img(l.thumb)}<span>${l.name}</span>${k===0?'<em class="pulse"></em>':''}</button>`).join('')}</div>
+    <div class="dgrid">${P.map((l,k)=>`<button class="dl" data-k="${k}" aria-label="Try ${l.name}">${img(l.thumb)}<span>${l.name}</span></button>`).join('')}</div>
     <div class="h" style="margin-top:calc(14*var(--pt))">200+ more in the app</div>
     <div class="row3">${L.map(l=>`<button class="lock" aria-label="${l.name}, in the app">${img(l.thumb)}<b aria-hidden="true">&#128274;</b></button>`).join('')}</div></div>
   <div class="scr2 s-look"><button class="back" aria-label="Back">&#8249;</button><div class="big"><img loading="lazy" decoding="async" class="lb" alt="" decoding="async"></div><div class="ln"></div><button class="rgbtn go1">&#10022;&nbsp; Generate</button></div>
   <div class="scr2 s-sheet"><div class="dim"></div><div class="sheet"><div class="grab"></div><div class="h5">Generate photos</div><div class="lbl">AVATAR</div><div class="avs"><div class="av sel"><i class="me"><img loading="lazy" decoding="async" class="avi" alt="Your avatar" decoding="async"></i>Avatar 1</div></div><div class="lbl">NUMBER OF PHOTOS</div><div class="seg" role="group" aria-label="Number of photos"><b></b>${[10,25,50].map((v,k)=>`<button data-n="${v}" aria-pressed="${k?'false':'true'}" class="${k?'':'sel'}">${v}</button>`).join('')}</div><div class="fine">Demo with a real ReGen result. In the app it uses your own selfies.</div><button class="rgbtn go2">&#10022;&nbsp; Generate for 10 credits</button></div></div>
   <div class="scr2 s-gen"><div class="gen"><div class="th"><img loading="lazy" decoding="async" class="gt" alt="" decoding="async"></div><div class="h6">Generating…</div><div class="duo"><i><img loading="lazy" decoding="async" class="gi" alt="" decoding="async"></i><span class="cnt">0/10</span></div><small>Sped up for the demo.<br>In the app it takes 3 to 5 minutes.</small></div></div>
   <div class="scr2 s-res"><div class="rh"><div class="th"><img loading="lazy" decoding="async" class="rt" alt="" decoding="async"></div><div class="h6 rn">Your 10 photos</div></div><div class="res many"><i class="lit big"><img class="ri" alt="ReGen result" decoding="async"></i><i class="mo"><img class="rb" alt="" decoding="async"></i><i class="mo"><img class="rb" alt="" decoding="async"></i><i class="mo last"><img class="rb" alt="" decoding="async"><b class="mn"></b></i></div><p class="rnote">More of your photos are in the app</p><a class="rgbtn" href="${o.store}">Get ReGen</a><button class="again">Try another look</button></div>
-  <div class="scr2 s-lock"><div class="dim"></div><div class="sheet"><div class="grab"></div><div class="h5">This look is in the app</div><p class="lk-p">The demo has 2 looks. ReGen has 200+, and it puts your own face in them.</p><a class="rgbtn" href="${o.store}">Get ReGen</a><button class="again x">Back to the demo</button></div></div>`;
-  const $=s=>el.querySelector(s);
-  const go=(name,ph)=>{el.querySelectorAll('.scr2').forEach(x=>x.classList.toggle('on',x.classList.contains(name)));o.onPhase&&o.onPhase(ph);};
-  const stop=()=>{clearInterval(iv);iv=0;};
-  el.querySelectorAll('.dl').forEach(b=>b.onclick=()=>{el.classList.add('used');cur=P[+b.dataset.k];$('.lb').src=cur.big;$('.ln').textContent=cur.name;go('s-look',1);});
-  el.querySelectorAll('.lock').forEach(b=>b.onclick=()=>{el.classList.add('used');go('s-lock',1);});
-  $('.back').onclick=()=>go('s-home',1);
-  $('.go1').onclick=()=>{$('.avi').src=cur.avatar;go('s-sheet',2);};
-  $('.s-sheet .dim').onclick=()=>go('s-look',1);$('.s-lock .dim').onclick=()=>go('s-home',1);
-  el.querySelectorAll('.seg button').forEach((b,k)=>b.onclick=()=>{n=+b.dataset.n;el.querySelectorAll('.seg button').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',x===b);});$('.seg b').style.transform=`translateX(${k*100}%)`;$('.go2').innerHTML=`&#10022;&nbsp; Generate for ${n} credits`;});
-  $('.go2').onclick=()=>{$('.gt').src=cur.big;$('.gi').src=cur.avatar;let c=0;const N=n;$('.cnt').textContent=`0/${N}`;go('s-gen',3);stop();
-    iv=setInterval(()=>{c=Math.min(N,c+Math.ceil(N/12));$('.cnt').textContent=`${c}/${N}`;if(c>=N){stop();$('.rt').src=cur.big;$('.ri').src=cur.result;el.querySelectorAll('.rb').forEach(i=>i.src=cur.result);$('.mn').textContent=`+${N-1}`;$('.rn').textContent=`Your ${N} photos`;setTimeout(()=>go('s-res',3),250);}},170);};
-  el.querySelectorAll('.again').forEach(b=>b.onclick=()=>{stop();go('s-home',1);});
+  <i class="tap" aria-hidden="true"></i>`;
+  const $=s=>el.querySelector(s),home=$('.s-home'),tap=$('.tap');
+  el.inert=true;el.setAttribute('aria-hidden','true');
+  const go=(names,ph)=>{const on=names.split(' ');el.querySelectorAll('.scr2').forEach(x=>{const k=on.some(n=>x.classList.contains(n));if(!k&&x.classList.contains('on'))x.classList.add('past');if(k)x.classList.remove('past');x.classList.toggle('on',k);});ph&&o.onPhase&&o.onPhase(ph);};
+  const seg=k=>{n=[10,25,50][k];el.querySelectorAll('.seg button').forEach((x,j)=>{x.classList.toggle('sel',j===k);});$('.seg b').style.transform=`translateX(${k*100}%)`;$('.go2').innerHTML=`&#10022;&nbsp; Generate for ${n} credits`;};
+  const at=t=>{const r=el.getBoundingClientRect(),b=t.getBoundingClientRect();tap.style.transform=`translate(${b.left-r.left+b.width/2}px,${b.top-r.top+b.height/2}px)`;};
+  let run=0;const W=(ms,id)=>new Promise((ok,no)=>setTimeout(()=>id===run?ok():no(0),ms));
+  const reset=()=>{tap.classList.remove('show','dn');el.querySelectorAll('.scr2').forEach(x=>x.classList.remove('past'));el.querySelector('.res').classList.remove('lit2');home.scrollTop=0;seg(0);go('s-home',1);};
+  async function loop(id){let k=0;for(;;){
+    cur=P[k%P.length];reset();await W(1100,id);
+    home.scrollTo({top:home.scrollHeight,behavior:'smooth'});await W(1500,id);
+    home.scrollTo({top:0,behavior:'smooth'});await W(1000,id);
+    const card=el.querySelectorAll('.dl')[k%P.length];tap.style.transition='none';tap.style.transform=`translate(${el.clientWidth/2}px,${el.clientHeight*.92}px)`;tap.offsetWidth;tap.style.transition='';tap.classList.add('show');await W(60,id);
+    at(card);await W(800,id);tap.classList.add('dn');await W(160,id);tap.classList.remove('dn');
+    $('.lb').src=cur.big;$('.ln').textContent=cur.name;go('s-look',1);await W(1100,id);
+    at($('.go1'));await W(800,id);tap.classList.add('dn');await W(160,id);tap.classList.remove('dn');
+    $('.avi').src=cur.avatar;go('s-look s-sheet',2);await W(900,id);
+    at(el.querySelectorAll('.seg button')[1]);await W(750,id);tap.classList.add('dn');await W(160,id);tap.classList.remove('dn');seg(1);await W(550,id);
+    at($('.go2'));await W(750,id);tap.classList.add('dn');await W(160,id);tap.classList.remove('dn','show');
+    $('.gt').src=cur.big;$('.gi').src=cur.avatar;$('.cnt').textContent=`0/${n}`;go('s-gen',3);
+    for(let c=0;c<n;){await W(130,id);c=Math.min(n,c+Math.ceil(n/14));$('.cnt').textContent=`${c}/${n}`;}
+    $('.rt').src=cur.big;$('.ri').src=cur.result;el.querySelectorAll('.rb').forEach(i=>i.src=cur.result);$('.mn').textContent=`+${n-1}`;$('.rn').textContent=`Your ${n} photos`;
+    await W(250,id);go('s-res',3);await W(80,id);el.querySelector('.res').classList.add('lit2');await W(3400,id);k++;}}
+  const start=()=>{const id=++run;loop(id).catch(()=>{});},halt=()=>{run++;reset();};
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){reset();}
+  else new IntersectionObserver(([e])=>e.isIntersecting?start():halt(),{threshold:.35}).observe(el);
   o.onPhase&&o.onPhase(1);
 }
 RGDemo(document.getElementById('rgw2'),{store:'https://apps.apple.com/us/app/regen-ai-dating-photos/id6757136097?ct=lp-demo&mt=8',

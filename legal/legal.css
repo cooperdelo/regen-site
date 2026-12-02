@@ -31,6 +31,9 @@ html body{background:#1b1622!important}
 .rg-legal-foot .glassmark{text-align:center;margin:clamp(20px,4vw,48px) 0 clamp(24px,4vw,52px);font:500 clamp(72px,12vw,170px)/1 Fredoka,Inter,sans-serif}
 .rg-legal-foot .glassmark span{position:relative;display:inline-block;color:transparent;background:linear-gradient(180deg,#ffffff59 0%,#ffffff26 14%,#ffffff05 30%,#ffffff03 62%,#ffffff1c 82%,#ffffff47 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 .6px #ffffffe6) drop-shadow(0 0 .6px #ffffffe6) drop-shadow(1.5px 1px 0 #ffb84ab3) drop-shadow(-1.5px -1px 0 #5aa0ffb3) drop-shadow(0 18px 30px #00000066)}
 .rg-legal-foot{background:radial-gradient(40% 70% at 30% 100%,#5b3b7a99,transparent),radial-gradient(35% 60% at 72% 85%,#c0603a55,transparent),linear-gradient(#120d16,#1c1530 60%,#2a1d3a)}
-.rg-legal-foot{position:relative;overflow:hidden;padding:clamp(40px,6vw,72px) max(5vw,20px)!important;min-height:clamp(200px,22vw,320px)}
-.rg-legal-foot .fw{position:relative;z-index:2}
-.rg-legal-foot .glassmark{position:absolute;left:0;right:0;bottom:-.16em;margin:0!important;z-index:1;pointer-events:none;font-size:clamp(110px,24vw,380px)!important;opacity:.55}
+.rg-legal-foot{position:relative;overflow:hidden;padding:0!important;min-height:0}
+.rg-legal-foot .fw{position:absolute!important;z-index:2;left:max(5vw,20px);right:max(5vw,20px);top:clamp(20px,2.6vw,40px);margin:0 auto!important}
+.rg-legal-foot .fw,.rg-legal-foot .fw a{text-shadow:0 1px 10px #120d16,0 0 2px #120d16}
+.rg-legal-foot .glassmark{display:block;position:relative;z-index:1;pointer-events:none;margin:0!important;padding:0;white-space:nowrap;text-align:center;font-size:32.7vw!important;line-height:.78!important;letter-spacing:-.035em!important;height:.763em;opacity:.5}
+.rg-legal-foot .glassmark span{transform:translate(-.0165em,-.031em)}
+@media(max-width:760px){.rg-legal-foot{padding:16px max(5vw,20px) 12px!important}.rg-legal-foot .fw{position:relative!important;left:auto;right:auto;top:auto;gap:6px 16px!important;font-size:12px}.rg-legal-foot a{margin-right:12px}.rg-legal-foot .glassmark{position:absolute;left:0;right:0;bottom:0;opacity:.42}}
