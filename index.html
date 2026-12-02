@@ -177,6 +177,7 @@ h1 .ch{display:inline-block;transform-origin:50% 70%;animation:wave 1.8s ease-in
 .rg .toast.on{opacity:1}
 .rg .cap{position:absolute;left:50%;top:calc(46*var(--pt));translate:-50% 0;z-index:6;display:flex;align-items:center;gap:calc(6*var(--pt));padding:calc(6*var(--pt)) calc(12*var(--pt)) calc(6*var(--pt)) calc(6*var(--pt));border-radius:99px;background:rgba(255,255,255,.94);color:#14101a;font:600 calc(11*var(--pt)) Inter,sans-serif;white-space:nowrap;box-shadow:0 calc(4*var(--pt)) calc(14*var(--pt)) #0006;opacity:0;transform:translateY(calc(-6*var(--pt)));transition:opacity .3s,transform .4s cubic-bezier(.2,.9,.3,1.2)}
 .rg .cap.on{opacity:1;transform:none}
+.rg.sw .cap{display:none!important}
 .rg .cap b{display:grid;place-items:center;width:calc(17*var(--pt));height:calc(17*var(--pt));border-radius:50%;background:#14101a;color:#fff;font:700 calc(9.5*var(--pt)) Inter,sans-serif}
 /* finger: the wrapper only moves, the dot only presses */
 .rg .fing{position:absolute;left:0;top:0;width:0;height:0;opacity:0;transition:transform .7s cubic-bezier(.45,0,.2,1),opacity .3s;z-index:9;will-change:transform}
@@ -267,7 +268,7 @@ h1 .ch{display:inline-block;transform-origin:50% 70%;animation:wave 1.8s ease-in
  .hero.split .phone-slot::after{content:"";position:absolute;right:calc(max(9vw,72px) - 6vw);bottom:0;width:calc(36vw + 12vw);height:70%;background:radial-gradient(50% 60% at 50% 60%,#ffd9a840,#0000 70%);pointer-events:none;z-index:-1}
 }
 /* hero swap demo */
-.sw .swc{position:absolute;left:calc(14*var(--pt));right:calc(14*var(--pt));top:calc(90*var(--pt));aspect-ratio:1/1;border-radius:calc(22*var(--pt));overflow:hidden;box-shadow:0 calc(10*var(--pt)) calc(30*var(--pt)) #0007;transition:opacity .35s,transform .35s}
+.sw .swc{position:absolute;left:calc(14*var(--pt));right:calc(14*var(--pt));top:calc(72*var(--pt));aspect-ratio:1/1;border-radius:calc(22*var(--pt));overflow:hidden;box-shadow:0 calc(10*var(--pt)) calc(30*var(--pt)) #0007;transition:opacity .35s,transform .35s}
 .sw .swc.out{opacity:0;transform:scale(.97)}
 .sw .swc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
 .sw .swc .r{clip-path:inset(0 0 calc(100% - var(--k,0%)) 0)}
@@ -275,7 +276,7 @@ h1 .ch{display:inline-block;transform-origin:50% 70%;animation:wave 1.8s ease-in
 .sw .swc.scan .beam{opacity:1}
 .sw .lab{position:absolute;left:calc(10*var(--pt));bottom:calc(10*var(--pt));padding:calc(6*var(--pt)) calc(11*var(--pt));border-radius:99px;background:#140c1cb3;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font:600 calc(11.5*var(--pt)) -apple-system,Inter,sans-serif;box-shadow:inset 0 0 0 1px #ffffff2e;transition:background .4s,color .4s}
 .sw .lab.you{background:#fff;color:#14101a}
-.sw .face{position:absolute;left:calc(14*var(--pt));right:calc(14*var(--pt));top:calc(90*var(--pt) + (393*var(--pt) - 44*var(--pt)) + 12*var(--pt));display:flex;align-items:center;gap:calc(10*var(--pt));padding:calc(9*var(--pt)) calc(12*var(--pt));border-radius:calc(18*var(--pt));background:#1c1a22d9;box-shadow:inset 0 0 0 1px #ffffff1a;opacity:0;transform:translateY(calc(10*var(--pt)));transition:opacity .4s,transform .5s cubic-bezier(.2,.9,.3,1.2)}
+.sw .face{position:absolute;left:calc(14*var(--pt));right:calc(14*var(--pt));top:calc(72*var(--pt) + (393*var(--pt) - 44*var(--pt)) + 12*var(--pt));display:flex;align-items:center;gap:calc(10*var(--pt));padding:calc(9*var(--pt)) calc(12*var(--pt));border-radius:calc(18*var(--pt));background:#1c1a22d9;box-shadow:inset 0 0 0 1px #ffffff1a;opacity:0;transform:translateY(calc(10*var(--pt)));transition:opacity .4s,transform .5s cubic-bezier(.2,.9,.3,1.2)}
 .sw .face.on{opacity:1;transform:none}
 .sw .face i{position:relative;flex:none;width:calc(40*var(--pt));height:calc(40*var(--pt));border-radius:50%;overflow:hidden;box-shadow:0 0 0 calc(2*var(--pt)) #ffffff40;transition:box-shadow .3s}
 .sw .face.done i{box-shadow:0 0 0 calc(2*var(--pt)) #8fe3a3}
@@ -410,8 +411,11 @@ body{background:#14101a}
 }
 .rg.dm{background:linear-gradient(#140c1cb3,#140c1c8c 40%,#140c1ca6)}
 .rg.dm .scr2.on{pointer-events:auto}
-.rgw2.vid{background:#fff;display:grid;place-items:center}
-.rgw2.vid video{display:block;width:100%;aspect-ratio:1080/1404;object-fit:cover;background:#fff;margin-top:-6%}
+.rgw2.vid{display:grid;place-items:center;background:linear-gradient(170deg,#ffffffa6,#fff4ec80 55%,#ffffff99);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5)}
+.rgw2.vid video,.rgw2.vid canvas{grid-area:1/1;display:block;width:100%;aspect-ratio:1080/1404;margin-top:-6%}
+.rgw2.vid video{opacity:.01;pointer-events:none}
+.rgw2.vid canvas{position:relative;z-index:1}
+.rgw2.vid.nogl{background:#fff}
 .sphone:has(.rgw2.vid) .sb{filter:invert(1)}
 .rg.dm{pointer-events:none}
 .rg.dm .again{display:none!important}
@@ -984,13 +988,13 @@ function SwapDemo(el,pairs){
   function cycle(){const p=pairs[n%pairs.length];n++;
     card.classList.remove('out');face.classList.remove('on','scan','done');load(p);lab.textContent='the look: '+p.name.toLowerCase();lab.classList.remove('you');st.textContent='';
     setCap('1','Pick a look');
-    at(1300,()=>{card.classList.add('showself');setCap('2','Scan your face');});
-    at(2000,()=>{face.classList.add('on','scan');st.textContent='Scanning…';});
-    at(3300,()=>{card.classList.remove('showself');card.classList.add('flyself');face.classList.remove('scan');face.classList.add('done');st.textContent='Got it';setCap('3','ReGen puts you in it');});
-    at(3700,()=>{card.classList.remove('flyself');sweep(1700);});
-    at(5500,()=>{lab.textContent='you, in '+p.name.toLowerCase();lab.classList.add('you');st.textContent='Ready for your profile';setCap('','✓  Ready for your profile');});
-    at(8400,()=>card.classList.add('out'));
-    at(8750,cycle);
+    at(700,()=>{card.classList.add('showself');});
+    at(1100,()=>{face.classList.add('on','scan');st.textContent='Scanning…';});
+    at(2100,()=>{card.classList.remove('showself');card.classList.add('flyself');face.classList.remove('scan');face.classList.add('done');st.textContent='Got it';});
+    at(2400,()=>{card.classList.remove('flyself');sweep(1500);});
+    at(3900,()=>{lab.textContent='you, in '+p.name.toLowerCase();lab.classList.add('you');st.textContent='Ready for your profile';});
+    at(5600,()=>card.classList.add('out'));
+    at(5900,cycle);
   }
   load(pairs[0]);lab.textContent='the look: '+pairs[0].name.toLowerCase();
   return {start(){if(alive)return;alive=true;cycle();},stop(){alive=false;T.forEach(clearTimeout);T=[];cancelAnimationFrame(raf);}};
@@ -1031,12 +1035,28 @@ const steps=[...document.querySelectorAll('.step')];
 const FLOW2_ME={avatar:'a/app/me-avatar.webp',newWeek:['a/tpl-s/paris-steps.webp','a/tpl-s/amalfi-lunch.webp','a/tpl-s/riviera-beach.webp'],feed:['a/tpl-s/studio-look-20.webp','a/tpl-s/korean-cafe.webp','a/tpl-s/paris-steakhouse.webp','a/tpl-s/bar-holding-glass.webp'],big:'a/tpl/studio-look-20.webp',pick:0,results:['a/app/me-road-8.webp']};
 /* interactive demo: a working copy of the app flow with real ReGen results (2 demo looks; the rest open an App Store sheet) */
 /* how it works: the approved onboarding how-to (regen-howto-manual-FINAL), lazy, muted loop, steps follow its beats */
-{const w=document.getElementById('rgw2');w.classList.add('vid');w.innerHTML='<video muted loop playsinline preload="none" poster="a/howto-poster.webp" aria-label="ReGen how it works: pick a look, add 4 photos, get your photos"></video>';
-const v=w.firstChild,ph=t=>t<2?1:t<9?2:3;let last=0;
+{const w=document.getElementById('rgw2');w.classList.add('vid');w.innerHTML='<video muted loop playsinline preload="none" poster="a/howto-poster.webp" aria-hidden="true"></video><canvas width="720" height="936" role="img" aria-label="ReGen how it works: pick a look, add 4 photos, get your photos"></canvas>';
+const v=w.firstChild,cv=w.lastChild;let drawing=0,paint;
+/* white -> see-through (colour-to-alpha against white), so the glass shows behind the app UI and black text stays solid */
+let ready=false;const init=()=>{if(ready)return;ready=true;
+const gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:false});
+if(gl){const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o;},pr=gl.createProgram();
+ gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
+ gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,'precision mediump float;varying vec2 u;uniform sampler2D t;void main(){vec3 c=texture2D(t,u).rgb;float a=clamp((1.-min(min(c.r,c.g),c.b)-.03)/.97,0.,1.);gl_FragColor=vec4(max(c-(1.-a),0.),a);}'));
+ gl.linkProgram(pr);gl.useProgram(pr);const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+ const lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+ const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+ gl.viewport(0,0,720,936);paint=src=>{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);};}
+else{const cx=cv.getContext('2d');paint=src=>cx.drawImage(src,0,0,720,936);w.classList.add('nogl');}
+{const po=new Image();po.onload=()=>{if(v.readyState<2)paint(po);};po.src='a/howto-poster.webp';}
+};
+const draw=()=>{if(v.readyState>=2)paint(v);if(!v.paused)drawing=v.requestVideoFrameCallback?v.requestVideoFrameCallback(draw):requestAnimationFrame(draw);else drawing=0;};
+v.addEventListener('play',()=>{if(!drawing)draw();});
+const ph=t=>t<2?1:t<9?2:3;let last=0;
 const sync=()=>{const n=ph(v.currentTime);if(n!==last){last=n;steps.forEach(s=>s.classList.toggle('on',s.dataset.s===String(n)));}};
 v.addEventListener('timeupdate',sync);sync();
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-new IntersectionObserver(([e])=>{if(e.isIntersecting){if(!v.src)v.src='a/howto.mp4';if(!rm)v.play().catch(()=>{});}else v.pause();},{rootMargin:'200px 0px'}).observe(w);}
+new IntersectionObserver(([e])=>{if(e.isIntersecting){init();if(!v.src)v.src='a/howto.mp4';if(!rm)v.play().catch(()=>{});}else v.pause();},{rootMargin:'200px 0px'}).observe(w);}
 /* looks wall: real look names from ReGen's template list, placeholder pictures */
 const NM={"studio-look-20": "Dusk Road", "amalfi-lunch": "Amalfi Lunch", "late-night-metro": "Late Night Metro", "greece-white-beach": "Greece White Beach", "paris-steps": "Paris Steps", "bar-holding-glass": "Bar Holding Glass", "brownstone-stoop": "Brownstone Stoop", "summer-europe-boat": "Summer Europe Boat", "korean-cafe": "Korean Cafe", "coastal-sunset-dinner": "Coastal Sunset Dinner", "vintage-lounge": "Vintage Lounge", "white-miami-yacht": "White Miami Yacht", "sidewalk-bistro": "Sidewalk Bistro", "mountain-balcony": "Mountain Balcony", "paris-steakhouse": "Paris Steakhouse", "riviera-beach": "Riviera Beach", "elevator-mirror": "Elevator Mirror", "pink-dinner-sunset": "Pink Dinner Sunset", "nyc-pizza-slice": "NYC Pizza Slice", "sunset-drive": "Sunset Drive", "all-black": "All Black", "light-cafe-side": "Light Cafe Side", "rocky-sunset-beach": "Rocky Sunset Beach", "parisian-espresso": "Parisian Espresso"};
 const LK=["a/tpl/studio-look-20.webp", "a/tpl/amalfi-lunch.webp", "a/tpl/late-night-metro.webp", "a/tpl/greece-white-beach.webp", "a/tpl/paris-steps.webp", "a/tpl/bar-holding-glass.webp", "a/tpl/brownstone-stoop.webp", "a/tpl/summer-europe-boat.webp", "a/tpl/korean-cafe.webp", "a/tpl/coastal-sunset-dinner.webp", "a/tpl/vintage-lounge.webp", "a/tpl/white-miami-yacht.webp", "a/tpl/sidewalk-bistro.webp", "a/tpl/mountain-balcony.webp", "a/tpl/paris-steakhouse.webp", "a/tpl/riviera-beach.webp", "a/tpl/elevator-mirror.webp", "a/tpl/pink-dinner-sunset.webp", "a/tpl/nyc-pizza-slice.webp", "a/tpl/sunset-drive.webp", "a/tpl/all-black.webp", "a/tpl/light-cafe-side.webp", "a/tpl/rocky-sunset-beach.webp", "a/tpl/parisian-espresso.webp"];
