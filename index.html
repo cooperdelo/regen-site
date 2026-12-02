@@ -725,7 +725,7 @@ footer .logo2 img{width:26px;height:26px;border-radius:7px}
  .bar{display:flex}.ctaw{display:none}
  .pairs,.same,.cards3,.how{grid-template-columns:minmax(0,1fr)}
  .pairs .pr:nth-child(2){margin-top:0}
- .sphone{position:relative;top:0;width:min(300px,78vw)}
+ .sphone{position:relative;top:0;--pw:min(72vw,300px,calc((100svh - 240px)*.469));width:var(--pw);--pt:calc(var(--pw)/393);margin-inline:auto}
  .steps{gap:28px;padding:20px 0}.step{opacity:1}
  .qrw{display:none}.sticker{position:relative;right:auto;top:auto;display:inline-block;margin-top:24px}
  .track .pr{width:150px}
