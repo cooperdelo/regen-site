@@ -350,7 +350,6 @@ body{background:#14101a}
 /* each seam is its own transition (Ditto varies them): 1 glass blur, 2 pane rises, 3 iris, 4 diagonal wipe, 5 nightfall, 6 zoom-through */
 #proof::after{top:0!important;-webkit-mask-image:linear-gradient(#000,#000 30%,#0000)!important;mask-image:linear-gradient(#000,#000 30%,#0000)!important}
 #proof::after,#tired::after{content:"";position:absolute;left:0;right:0;top:-13svh;height:26svh;z-index:2;pointer-events:none;-webkit-backdrop-filter:blur(26px) saturate(1.3) brightness(1.04);backdrop-filter:blur(26px) saturate(1.3) brightness(1.04);-webkit-mask-image:linear-gradient(#0000,#000 38%,#000 62%,#0000);mask-image:linear-gradient(#0000,#000 38%,#000 62%,#0000)}
-#private::after{content:"";position:absolute;left:0;right:0;top:-22svh;height:44svh;z-index:2;pointer-events:none;background:linear-gradient(#0b0f2600,#0b0f26e6 45%,#0b0f26e6 55%,#0b0f2600),radial-gradient(1.5px 1.5px at 12% 40%,#fff,#0000),radial-gradient(1px 1px at 33% 55%,#fffd,#0000),radial-gradient(1.5px 1.5px at 58% 45%,#fff,#0000),radial-gradient(1px 1px at 77% 60%,#fffc,#0000),radial-gradient(1.5px 1.5px at 90% 42%,#fff,#0000)}
 .scene{view-timeline-name:--sec}
 @supports (animation-timeline: view()){
  #tired .pane{animation:paneup linear both;animation-timeline:--sec;animation-range:entry 0% entry 70%}
@@ -417,6 +416,17 @@ body{background:#14101a}
 .rgw2.vid canvas{position:relative;z-index:1}
 .rgw2.vid.nogl{background:#fff}.rgw2.vid.nogl video{opacity:1}.rgw2.vid.nogl canvas{display:none}
 .sphone:has(.rgw2.vid) .sb{filter:invert(1)}
+@media(min-width:900px){
+ #how .h2 br{display:none}
+ #how .how{margin-top:22px;align-items:center}
+ #how .sphone{--pw:min(300px,calc((100vh - 170px)*.469));width:var(--pw);--pt:calc(var(--pw)/393);top:calc(50vh - var(--pw)*1.066 + 30px)}
+ #how .steps{gap:16px;padding:0}
+ #how .step{display:grid;grid-template-columns:40px 1fr;column-gap:16px;align-items:start;padding:18px 104px 18px 20px}
+ #how .step .n{grid-row:1/3;width:40px;height:40px;font-size:24px}
+ #how .step h3{grid-column:2;margin:2px 0 4px;font-size:30px}
+ #how .step p{grid-column:2;font-size:15px;line-height:1.45}
+ #how .step .obj{width:104px;right:-20px;top:-26px}
+}
 .rg.dm{pointer-events:none}
 .rg.dm .again{display:none!important}
 .rg.dm .scr2{transition:opacity .45s ease,transform .6s cubic-bezier(.32,.72,0,1);transform:translateX(4%)}
@@ -522,8 +532,8 @@ footer{padding-bottom:0!important;overflow:hidden;background:linear-gradient(#12
 .bigmark2{display:block;width:min(720px,78vw);height:auto;margin:clamp(24px,4vw,48px) auto clamp(28px,4vw,56px)}
 /* transparent liquid-glass wordmark (Modak, text-clip only) */
 .glassmark{text-align:center;margin:clamp(20px,4vw,48px) 0 clamp(24px,4vw,52px);font:500 clamp(72px,12vw,170px)/1 Fredoka,Inter,sans-serif;letter-spacing:-.01em}
-.glassmark span{position:relative;display:inline-block;color:transparent;background:linear-gradient(180deg,#ffffff59 0%,#ffffff26 14%,#ffffff05 30%,#ffffff03 62%,#ffffff1c 82%,#ffffff47 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 .6px #ffffffe6) drop-shadow(0 0 .6px #ffffffe6) drop-shadow(1.5px 1px 0 #ffb84ab3) drop-shadow(-1.5px -1px 0 #5aa0ffb3) drop-shadow(0 18px 30px #00000066)}
-.glassmark span::after{content:attr(data-t);position:absolute;inset:0;color:transparent;-webkit-text-stroke:0;background:linear-gradient(115deg,#0000 34%,#ffffff40 42%,#0000 48%);-webkit-background-clip:text;background-clip:text;mix-blend-mode:screen}
+.glassmark span{position:relative;display:inline-block;color:transparent;background:linear-gradient(180deg,#ffffffeb 0%,#ffffffc2 50%,#ffffffd6 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 .5px #fffc) drop-shadow(0 14px 26px #0006)}
+.glassmark span::after{display:none}
 footer{background:radial-gradient(40% 70% at 30% 100%,#5b3b7a99,transparent),radial-gradient(35% 60% at 72% 85%,#c0603a55,transparent),linear-gradient(#120d16,#1c1530 60%,#2a1d3a)!important}
 .track .pr figcaption{display:none!important}
 .track .pr img{border:0!important;outline:0!important}
@@ -771,7 +781,7 @@ footer .logo2 img{width:26px;height:26px;border-radius:7px}
 <section class="scene" data-art="a/terrace.webp" data-pos="50% 55%" id="how">
   <div class="bgwrap"><img class="bgimg" alt="" decoding="async"><div class="dots2"></div></div>
   <div class="inner">
-    <h2 class="h2 in">your best photos,<br>no photoshoot</h2>
+    <h2 class="h2 in">your best photos, <br>no photoshoot</h2>
     <div class="how">
       <div class="sphone iph" id="sphone"><i class="hb act"></i><i class="hb vu"></i><i class="hb vd"></i><i class="hb pw"></i><div class="dev"><div class="bez"><div class="rgw2" id="rgw2"></div><div class="dyn"></div><div class="sb"><b>9:41</b><span><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#fff"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#fff"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#fff"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#fff"/></svg><svg viewBox="0 0 16 12"><path fill="#fff" d="M8 2.6c2.3 0 4.4.9 6 2.4l1.2-1.3C13.3 1.9 10.8.8 8 .8S2.7 1.9.8 3.7L2 5c1.6-1.5 3.7-2.4 6-2.4zm0 3.5c1.3 0 2.5.5 3.5 1.3l1.2-1.3C11.4 5 9.8 4.3 8 4.3S4.6 5 3.3 6.1l1.2 1.3c1-.8 2.2-1.3 3.5-1.3zm0 3.5c.5 0 .9.2 1.2.5L8 11.4 6.8 10.1c.3-.3.7-.5 1.2-.5z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="#fff" stroke-opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2" fill="#fff"/><path d="M25 4v4c.8-.3 1.3-1.1 1.3-2S25.8 4.3 25 4z" fill="#fff" fill-opacity=".5"/></svg></span></div></div></div></div>
       <div class="steps">
@@ -1042,7 +1052,7 @@ let ready=false;const init=()=>{if(ready)return;ready=true;
 const gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:false});
 if(gl){const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o;},pr=gl.createProgram();
  gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
- gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,'precision mediump float;varying vec2 u;uniform sampler2D t;void main(){vec3 c=texture2D(t,u).rgb;float a=clamp((1.-min(min(c.r,c.g),c.b)-.03)/.97,0.,1.);gl_FragColor=vec4(max(c-(1.-a),0.),a);}'));
+ gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,'precision mediump float;varying vec2 u;uniform sampler2D t;void main(){vec3 c=texture2D(t,u).rgb;float a=clamp((1.-min(min(c.r,c.g),c.b)-.08)/.92,0.,1.);gl_FragColor=vec4(max(c-(1.-a),0.),a);}'));
  gl.linkProgram(pr);gl.useProgram(pr);const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
  const lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
  const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
