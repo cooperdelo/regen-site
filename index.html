@@ -1079,7 +1079,7 @@ const steps=[...document.querySelectorAll('.step')];
 const FLOW2_ME={avatar:'a/app/me-avatar.webp',newWeek:['a/tpl-s/paris-steps.webp','a/tpl-s/amalfi-lunch.webp','a/tpl-s/riviera-beach.webp'],feed:['a/tpl-s/studio-look-20.webp','a/tpl-s/korean-cafe.webp','a/tpl-s/paris-steakhouse.webp','a/tpl-s/bar-holding-glass.webp'],big:'a/tpl/studio-look-20.webp',pick:0,results:['a/app/me-road-8.webp']};
 /* interactive demo: a working copy of the app flow with real ReGen results (2 demo looks; the rest open an App Store sheet) */
 /* how it works: the approved onboarding how-to (regen-howto-manual-FINAL), lazy, muted loop, steps follow its beats */
-{const w=document.getElementById('rgw2');w.classList.add('vid');w.innerHTML='<video muted loop playsinline preload="none" crossorigin="anonymous" poster="a/howto-poster.webp" aria-hidden="true"></video><canvas width="720" height="936" role="img" aria-label="ReGen how it works: pick a look, add 4 photos, get your photos"></canvas>';
+{const w=document.getElementById('rgw2');w.classList.add('vid');w.innerHTML='<video muted loop playsinline preload="none" crossorigin="anonymous" poster="a/howto-v3-poster.webp" aria-hidden="true"></video><canvas width="720" height="936" role="img" aria-label="ReGen how it works: pick a look, add 4 photos, get your photos"></canvas>';
 const v=w.firstChild,cv=w.lastChild;let drawing=0,paint;
 /* white -> see-through (colour-to-alpha against white), so the glass shows behind the app UI and black text stays solid */
 let ready=false;const init=()=>{if(ready)return;ready=true;
@@ -1092,7 +1092,7 @@ if(gl){const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.c
  const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
  gl.viewport(0,0,720,936);paint=src=>{try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);}catch(_){paint=()=>{};w.classList.add('nogl');return;}gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);};}
 else{const cx=cv.getContext('2d');paint=src=>cx.drawImage(src,0,0,720,936);w.classList.add('nogl');}
-{const po=new Image();po.crossOrigin='anonymous';po.onload=()=>{if(v.readyState<2)paint(po);};po.src='a/howto-poster.webp';}
+{const po=new Image();po.crossOrigin='anonymous';po.onload=()=>{if(v.readyState<2)paint(po);};po.src='a/howto-v3-poster.webp';}
 };
 const draw=()=>{if(v.readyState>=2)paint(v);if(!v.paused)drawing=v.requestVideoFrameCallback?v.requestVideoFrameCallback(draw):requestAnimationFrame(draw);else drawing=0;};
 v.addEventListener('play',()=>{if(!drawing)draw();});
@@ -1100,7 +1100,7 @@ const ph=t=>t<2?1:t<9?2:3;let last=0;
 const sync=()=>{const n=ph(v.currentTime);if(n!==last){last=n;steps.forEach(s=>s.classList.toggle('on',s.dataset.s===String(n)));}};
 v.addEventListener('timeupdate',sync);sync();
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-new IntersectionObserver(([e])=>{if(e.isIntersecting){init();if(!v.src)v.src='a/howto.mp4';if(!rm)v.play().catch(()=>{});}else v.pause();},{rootMargin:'200px 0px'}).observe(w);}
+new IntersectionObserver(([e])=>{if(e.isIntersecting){init();if(!v.src)v.src='a/howto-v3.mp4';if(!rm)v.play().catch(()=>{});}else v.pause();},{rootMargin:'200px 0px'}).observe(w);}
 /* looks wall: real look names from ReGen's template list, placeholder pictures */
 const NM={"studio-look-20": "Dusk Road", "amalfi-lunch": "Amalfi Lunch", "late-night-metro": "Late Night Metro", "greece-white-beach": "Greece White Beach", "paris-steps": "Paris Steps", "bar-holding-glass": "Bar Holding Glass", "brownstone-stoop": "Brownstone Stoop", "summer-europe-boat": "Summer Europe Boat", "korean-cafe": "Korean Cafe", "coastal-sunset-dinner": "Coastal Sunset Dinner", "vintage-lounge": "Vintage Lounge", "white-miami-yacht": "White Miami Yacht", "sidewalk-bistro": "Sidewalk Bistro", "mountain-balcony": "Mountain Balcony", "paris-steakhouse": "Paris Steakhouse", "riviera-beach": "Riviera Beach", "elevator-mirror": "Elevator Mirror", "pink-dinner-sunset": "Pink Dinner Sunset", "nyc-pizza-slice": "NYC Pizza Slice", "sunset-drive": "Sunset Drive", "all-black": "All Black", "light-cafe-side": "Light Cafe Side", "rocky-sunset-beach": "Rocky Sunset Beach", "parisian-espresso": "Parisian Espresso"};
 const LK=["a/tpl/studio-look-20.webp", "a/tpl/amalfi-lunch.webp", "a/tpl/late-night-metro.webp", "a/tpl/greece-white-beach.webp", "a/tpl/paris-steps.webp", "a/tpl/bar-holding-glass.webp", "a/tpl/brownstone-stoop.webp", "a/tpl/summer-europe-boat.webp", "a/tpl/korean-cafe.webp", "a/tpl/coastal-sunset-dinner.webp", "a/tpl/vintage-lounge.webp", "a/tpl/white-miami-yacht.webp", "a/tpl/sidewalk-bistro.webp", "a/tpl/mountain-balcony.webp", "a/tpl/paris-steakhouse.webp", "a/tpl/riviera-beach.webp", "a/tpl/elevator-mirror.webp", "a/tpl/pink-dinner-sunset.webp", "a/tpl/nyc-pizza-slice.webp", "a/tpl/sunset-drive.webp", "a/tpl/all-black.webp", "a/tpl/light-cafe-side.webp", "a/tpl/rocky-sunset-beach.webp", "a/tpl/parisian-espresso.webp"];
