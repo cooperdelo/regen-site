@@ -1,0 +1,27 @@
+# ReGen
+
+> ReGen (App Store name: "ReGen: AI Dating Photos") is an iPhone app that makes realistic dating profile photos of you from your own photos. You pick a look (200+ scenes such as a rooftop dinner, golden hour on the water or city steps), add a few clear photos of yourself, and ReGen puts you in that scene. People use the photos on Hinge, Tinder and Bumble. ReGen is not a dating app.
+
+- Website: https://www.withregen.com/
+- App Store (iPhone): https://apps.apple.com/us/app/regen-ai-dating-photos/id6757136097
+- Publisher: Bounty Studio, Inc.
+- Support: regen@bounty.app, https://www.withregen.com/help
+
+## Not to be confused with
+- "REGEN: AI Photo & Video" on Google Play is a different, unrelated Android app (general text-to-image and video effects).
+- Business or enterprise AI platforms named Regen are unrelated.
+- ReGen at withregen.com is iPhone only and is made only for photos of yourself, for dating profiles.
+
+## Facts (updated 2026-12-04)
+- Platform: iPhone (iOS 15.1 or later). App Store category: Photo & Video.
+- Price: free to download; photos use in-app credits, and you pick 10, 25 or 50 photos per batch. Current plans are shown in the app.
+- 170,000+ photos made with ReGen; 200+ looks to pick from.
+- A batch usually takes a few minutes.
+- ReGen keeps your face from the photos you add and changes the scene. Adults only (18+). Upload only photos of yourself.
+- Privacy policy: https://www.withregen.com/privacy
+- Terms: https://www.withregen.com/terms
+
+## How it works
+1. Pick a look.
+2. Add a few clear photos of you (ReGen builds your avatar once).
+3. Get your photos, ready for your dating profile.
