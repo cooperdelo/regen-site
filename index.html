@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Turn your own photos into realistic dating profile photos for Hinge, Tinder and Bumble. iPhone app.">
 <meta name="apple-itunes-app" content="app-id=6757136097">
@@ -363,21 +363,13 @@ body{background:#14101a}
 .scene{view-timeline-name:--sec}
 @supports (animation-timeline: view()){
  #tired .pane{animation:paneup linear both;animation-timeline:--sec;animation-range:entry 0% entry 70%}
- #how .bgwrap{animation:iris linear both;animation-timeline:--sec;animation-range:entry 0% entry 100%}
 }
 @keyframes paneup{from{transform:translateY(22vh) scale(.94);opacity:.2}}
-@keyframes iris{from{clip-path:inset(38% 6% 0 6% round 48px 48px 0 0)}to{clip-path:inset(0 0 0 0 round 0)}}
 /* mobile performance: off-screen scenes skip style/layout/paint until near; no live backdrop blur on phones (the harbor art is pre-blurred) */
 @media(max-width:899px){.scene{content-visibility:auto;contain-intrinsic-size:auto 112svh}#close,#tired{contain-intrinsic-size:auto 100svh}#how{contain-intrinsic-size:auto 208svh}#private{contain-intrinsic-size:auto 110svh}#looks{contain-intrinsic-size:auto 117svh}}
-@media(max-width:899px){
- #tired .pane{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(160deg,#fff8ecf0,#fff4e4e0 55%,#ffeedcea)}
- #how .bgwrap{animation:none!important}
-}
-@media(prefers-reduced-motion:reduce){#tired .pane,#how .bgwrap{animation:none!important}}
+@media(prefers-reduced-motion:reduce){#tired .pane{animation:none!important}}
 /* a light paper break between the painted scenes (Ditto alternates) */
 /* "tired": the harbor painting softly blurred, with one frosted glass pane holding the comparison */
-#tired .pane{position:relative;max-width:1080px;margin:0 auto;padding:clamp(40px,6vw,72px) clamp(20px,4vw,56px);border-radius:40px;color:#1d1620;background:linear-gradient(160deg,#fff8eccc,#fff4e499 55%,#ffeedcb3);-webkit-backdrop-filter:blur(30px) saturate(1.35);backdrop-filter:blur(30px) saturate(1.35);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px #ffffff99,0 40px 90px -20px #14101a99}
-#tired .vs small{color:#1d1620a6}
 #tired .notif{background:linear-gradient(160deg,#fffffff5,#f6f2f0eb);color:#16121a;border:1px solid #ffffff;box-shadow:inset 0 1px 0 #fff,0 2px 6px #0004,0 24px 60px -12px #000c}
 #tired .nbody p{color:#2b2530}
 /* stats (true product facts only) */
@@ -431,10 +423,6 @@ body{background:#14101a}
 .scene:not(#how) .bgimg{image-rendering:auto!important}
 .scene:not(#how) .dots2{display:none}
 #proof{--veil:linear-gradient(#0a0c1a59,#0a0c1a8c)}
-#tired .pane{background:#fffdf8b3!important;box-shadow:0 30px 80px #3b2a1a1f,inset 0 0 0 1px #ffffffcc!important}
-#looks{--veil:none;color:#1d1620}
-#looks .h2{color:#1d1620;text-shadow:none}
-#looks .lead,#looks p{color:#1d1620c7}
 #private .faq.glass{background:linear-gradient(160deg,#ffffff14,#ffffff08)!important;border:1px solid #ffffff24!important}
 .rg.dm{pointer-events:none}
 .rg.dm .again{display:none!important}
@@ -480,10 +468,6 @@ footer{padding-bottom:0!important;overflow:hidden;background:linear-gradient(#12
  color:transparent;background:linear-gradient(170deg,#ffffffee 0%,#ffffff66 22%,#ffd9a855 48%,#b8a6ff33 70%,#ffffff22 100%);-webkit-background-clip:text;background-clip:text;
  filter:drop-shadow(0 1.5px 0 #ffffff55) drop-shadow(0 -1px 0 #ffffff80) drop-shadow(0 28px 50px #000000a0);user-select:none;transform:translateY(12%)}
 
-/* no container on "tired" (Cooper): copy sits straight on the blurred harbor */
-#tired .pane{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:#fff!important;padding-top:0;padding-bottom:0}
-#tired .vs small{color:#ffffffc0!important}
-#tired .vs h3{text-shadow:0 1px 2px #14101a99,0 2px 18px #14101aa0}
 /* stats row (replaces sticky notes) */
 .kpis{display:flex;justify-content:center;gap:clamp(20px,5vw,72px);margin:22px auto 0;flex-wrap:wrap}
 .kpis div{text-align:center}
@@ -622,7 +606,7 @@ footer .glassmark span{transform:translateY(-.045em)}
 .nbody{flex:1;min-width:0}.nbody b{font:600 15px -apple-system,Inter}.nbody span{float:right;font:500 12px Inter;opacity:.7}.nbody p{margin:2px 0 0;font:500 14px/1.35 -apple-system,Inter;color:#ffffffe0}
 .mess{position:relative;max-width:520px;margin:0 auto}.mess img{width:100%;display:block;filter:drop-shadow(0 14px 22px #0007);rotate:-1deg}
 .chip{position:absolute;padding:5px 12px;border-radius:99px;background:#fff;color:#1a1418;font:600 13px Inter;box-shadow:0 4px 12px #0005;text-decoration:line-through;text-decoration-color:#ff3b30;text-decoration-thickness:2px}
-.chip.c1{left:10%;top:22%;rotate:-6deg}.chip.c2{left:44%;top:52%;rotate:4deg}.chip.c3{left:18%;top:66%;rotate:-2deg}
+.chip.c1{left:10%;top:22%;rotate:-6deg}.chip.c2{left:36%;top:52%;rotate:4deg}.chip.c3{left:18%;top:66%;rotate:-2deg}
 /* 3. how it works */
 .how{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,90px);align-items:start;margin-top:40px}
 .sphone{position:sticky;top:12svh;width:min(340px,80vw);aspect-ratio:9/19;justify-self:center;border-radius:48px;overflow:hidden;--pt:calc(min(340px,80vw)/393)}
@@ -640,13 +624,6 @@ footer .glassmark span{transform:translateY(-.045em)}
 .g2 i{position:absolute;right:7px;top:7px;width:20px;height:20px;border-radius:50%;background:#ff7a1a;box-shadow:0 0 0 2px #fff}
 .g2 .add{display:grid;place-items:center;background:#ffffff59;border:1.5px dashed #1d162060;box-shadow:none;font:300 34px Inter;color:#1d1620a0}
 /* 4. looks wall */
-.wall{--th:clamp(140px,22svh,240px);--gap:clamp(10px,1.2vw,18px);margin-top:clamp(28px,4svh,44px);display:grid;gap:var(--gap);overflow:hidden;-webkit-mask:linear-gradient(90deg,#0000,#000 8%,#000 92%,#0000);mask:linear-gradient(90deg,#0000,#000 8%,#000 92%,#0000)}
-.track{display:flex;gap:var(--gap);width:max-content;animation:mq 60s linear infinite}
-.track.rev{animation-direction:reverse;animation-duration:72s}
-/* looks wall: borderless photos only (Cooper 12-04: no frames, no tilt, no captions) */
-.track .lk{width:calc(var(--th)*.75);height:var(--th);flex:none;margin:0;border-radius:0;box-shadow:0 18px 36px -16px #000c}
-.track .lk img{display:block;width:100%;height:100%;object-fit:cover}
-@keyframes mq{to{transform:translateX(-50%)}}
 .sticker{position:absolute;right:max(5vw,20px);top:clamp(110px,16svh,170px);z-index:3;background:#ffe9a8;color:#3b3138;padding:14px 18px 12px;rotate:4deg;box-shadow:0 8px 22px #14101a55;font:600 30px/1 Caveat,cursive;text-align:center}
 .sticker small{display:block;font:500 12px Inter;margin-top:4px}
 /* 5. still you */
@@ -701,17 +678,13 @@ footer .logo2 img{width:26px;height:26px;border-radius:7px}
  .sphone{position:relative;top:0;--pw:min(72vw,300px,calc((100svh - 240px)*.469));width:var(--pw);--pt:calc(var(--pw)/393);margin-inline:auto}
  .qrw{display:none}.sticker{position:relative;right:auto;top:auto;display:inline-block;margin-top:24px}
 }
-@media(prefers-reduced-motion:reduce){.track{animation:none}.in{opacity:1;translate:0 0}.in.seen{animation:none}}
+@media(prefers-reduced-motion:reduce){.in{opacity:1;translate:0 0}.in.seen{animation:none}}
 
 /* 2026-12-03 paper section wins over the old painted-scene overrides */
-#tired .pane{color:#1d1620!important}
-#tired .vs small{color:#1d1620a6!important}
-#tired .vs h3{text-shadow:none!important;color:#1d1620}
 
 /* v2 after blind review: real scenes, crisp light looks, centered paper section */
 #proof{--veil:linear-gradient(#0c0a14,#0c0a1400 18%,#0c0a1400 82%,#0c0a14)}
 #close{--veil:linear-gradient(90deg,#120c08e6,#120c08a6 45%,#120c0833)!important}
-#looks .wall{-webkit-mask:none!important;mask:none!important}
 #tired>.inner{display:flex;flex-direction:column;justify-content:center}
 #tired .tags{margin-bottom:clamp(24px,4svh,48px)}
 #private>.inner{display:flex;flex-direction:column;justify-content:center}
@@ -719,16 +692,12 @@ footer .logo2 img{width:26px;height:26px;border-radius:7px}
 #private .faq summary{color:#fff}
 
 /* v3: how = airy glass-white with app photos; FAQ = clean ink with a print; looks = full-bleed tracks */
-#looks .wall{margin-inline:calc(50% - 50vw)!important;width:100vw;max-width:none}
 #looks .inner{position:relative}
 #looks .inner::before{content:"200+";position:absolute;left:50%;top:clamp(80px,14svh,150px);transform:translateX(-50%);font:400 clamp(220px,34vw,520px)/.8 "Instrument Serif",serif;color:#1d16200d;pointer-events:none;z-index:-1;letter-spacing:-.04em}
 #close{--veil:radial-gradient(70% 90% at 22% 55%,#120c08d9,#120c0866 60%,#120c0826)!important}
 
 
 /* v4: one graded night-blue photographic world (Ditto system) + one paper break */
-#looks{--veil:linear-gradient(#070a1a66,#070a1a33 40%,#070a1a80);color:#fff}
-#looks .h2{color:#fff;text-shadow:0 2px 24px #0009}
-#looks .inner::before{color:#ffffff12}
 #private .faq.glass{background:linear-gradient(160deg,#ffffff1f,#ffffff0d)!important;border:1px solid #ffffff33!important;box-shadow:inset 0 1px 0 #ffffff40,0 30px 80px #0007}
 #close{--veil:radial-gradient(70% 90% at 22% 55%,#070a1acc,#070a1a59 60%,#070a1a26)!important}
 #proof .h2{text-shadow:0 2px 24px #000a}
@@ -745,21 +714,15 @@ footer .logo2 img{width:26px;height:26px;border-radius:7px}
 
 
 /* v7: licensed night silhouette photos (Unsplash), sharp, wide; no zoomed faces */
-#tired .pane{color:#fff!important}#tired .vs small{color:#ffffffc0!important}#tired .vs h3{color:#fff!important;text-shadow:0 2px 18px #000a!important}
-#looks{--veil:linear-gradient(#070a1a8c,#070a1a33 45%,#070a1a8c)}
 #close{--veil:linear-gradient(90deg,#070a1acc,#070a1a80 40%,#070a1a1a 75%)!important}
 
 /* v8: lift exposure so each scene reads; lighter scrims only where text sits */
-#looks{--veil:linear-gradient(#070a1a73,#070a1a1a 35%,#070a1a1a 80%,#070a1a59)}
 #close{--veil:linear-gradient(90deg,#070a1ab3,#070a1a66 35%,#070a1a00 70%)!important}
-#tired .vs small{color:#ffffffe0!important;font-weight:600}
 
 /* v9 */
-#tired .vs>div{background:linear-gradient(160deg,#141a33d9,#0e1328cc);border:1px solid #ffffff2e;border-radius:22px;padding:18px 18px 20px;box-shadow:inset 0 1px 0 #ffffff33,0 24px 60px #0007}
-@media(min-width:761px){#tired>.inner{padding-top:clamp(96px,13svh,170px);padding-bottom:calc(clamp(96px,13svh,170px) + clamp(120px,16svh,200px))}}
 #tired{min-height:auto}
-@media(min-width:761px){#private>.inner{padding-top:clamp(90px,14svh,150px);padding-bottom:clamp(90px,14svh,150px)}}
-@media(min-width:761px) and (max-width:899px){#private>.inner{padding-bottom:clamp(48px,7svh,64px)}#close>.inner{padding-top:clamp(16px,3svh,28px);padding-bottom:clamp(112px,15svh,148px)}}
+@media(min-width:761px){#private>.inner{padding-top:clamp(90px,14svh,150px);padding-bottom:calc(clamp(90px,14svh,150px) + clamp(100px,14svh,150px))}}
+@media(min-width:761px) and (max-width:899px){#close>.inner{padding-top:clamp(16px,3svh,28px);padding-bottom:clamp(112px,15svh,148px)}}
 #private{min-height:auto}
 #looks{min-height:auto}
 @media(min-width:761px){#looks>.inner{padding-block:clamp(72px,11svh,140px);min-height:100svh}}
@@ -774,12 +737,10 @@ footer .logo2 img{width:26px;height:26px;border-radius:7px}
 #how .h2 br{display:none}
 @media(min-width:900px){#how .how{max-width:980px;margin:clamp(24px,4svh,40px) auto 0!important;align-items:center!important;grid-template-columns:auto minmax(0,460px)!important;justify-content:center;column-gap:clamp(40px,5vw,72px)!important}#how .steps{text-align:left}}
 @media(max-width:899px){#how .how{justify-items:center}#how .steps{text-align:left;width:100%}}
-#looks{--veil:linear-gradient(#070a1a66,#070a1a1a 40%,#070a1a1a)}
 #proof{--veil:linear-gradient(#070a1a59,#070a1a40)}
 .bgwrap{background:#1b2244}
 
 /* v10b: ReGen warm palette (Cooper: reds/oranges/yellows, no purple-blue) */
-#looks{--veil:linear-gradient(#1a0a0673,#1a0a061a 40%,#1a0a061a)}
 #proof{--veil:linear-gradient(#1a0a0640,#1a0a0626)}
 #close{--veil:linear-gradient(90deg,#1a0a06cc,#1a0a0680 38%,#1a0a0600 72%)!important}
 @media(max-width:899px){#close{--veil:linear-gradient(#1a0a0633,#1a0a0699 35%,#1a0a0659 65%,#1a0a06b3)!important}}
@@ -794,7 +755,7 @@ html,body{background:#0c0a0d!important}
 
 /* v11: Tired = warm, no outer plates around the two blocks (one card each: the notification / the torn scraps) */
 #tired .vs>div{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
-#tired .vs small{color:#fff!important;text-shadow:0 1px 10px #000c}
+#tired .vs small{color:#fff!important;font-weight:600;text-shadow:0 1px 10px #000c}
 #tired .vs h3{color:#fff!important;text-shadow:0 2px 16px #000c!important}
 
 .nums .lab{background:#120a07d9;color:#fff;border:1px solid #ffffff26;border-radius:10px;font:600 15px/1.2 Inter,system-ui,sans-serif;box-shadow:0 8px 24px #0006;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
@@ -813,12 +774,11 @@ footer{--xf:clamp(60px,8svh,90px)!important}
 @media(max-width:760px){:root{--xfp:clamp(80px,12svh,120px);--sp:clamp(28px,4svh,40px)}.scene{padding-bottom:var(--xfp)}.scene>.inner{padding-top:var(--sp);padding-bottom:var(--sp)}#tired>.inner{padding-top:calc(var(--sp) + 32px);padding-bottom:calc(var(--sp) + 64px)}}
 /* tired (v72, Cooper "not enough whitespace above and below"): +32px top, +64px bottom (sticker pills hang below the paper; tape label box above the text) */
 /* a dark hand-off inside each crossfade so two busy pictures never sit on top of each other */
-.scene::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(var(--xf) + clamp(60px,10svh,120px));z-index:1;pointer-events:none;background:linear-gradient(#0c0a0d00,#0c0a0de6 calc(var(--xf)*.5),#0c0a0da6 var(--xf),#0c0a0d00)}
+.scene:not(#tired):not(#looks):not(#how)::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(var(--xf) + clamp(60px,10svh,120px));z-index:1;pointer-events:none;background:linear-gradient(#0c0a0d00,#0c0a0de6 calc(var(--xf)*.5),#0c0a0da6 var(--xf),#0c0a0d00)}
 @media(min-width:761px){#how>.inner{padding-bottom:clamp(56px,8svh,96px)}}
 #how .steps{grid-auto-rows:1fr}
 @media(max-width:760px){#how .h2{font-size:clamp(28px,7.4vw,32px)!important}}
-#how{--xf:clamp(80px,10svh,110px)}#how::before{background:linear-gradient(#100c10e6,#100c10d9 calc(var(--xf)*.5),#100c1066 var(--xf),#100c1000)}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(60px,9svh,100px);z-index:60;pointer-events:none;background:linear-gradient(#100c1000,#100c10e6)}
+#how{--xf:clamp(80px,10svh,110px)}
 #how .sphone.iph .dev{background:linear-gradient(155deg,#8a705e,#3a2a21 34%,#22170f 62%,#6e5646)}
 #how .sphone.iph .bez{box-shadow:inset 0 0 0 1px #ffffff2e,inset 0 1px 0 #ffffff59!important}
 footer{border-top:0!important}
@@ -845,11 +805,51 @@ footer{border-top:0!important}
    how: v67's terrace painting and iris scroll reveal restored, with a slightly darker top so the headline holds 4.5:1.
    v72 (Cooper: "why is this poop color"): one ink base #0c0a0d site-wide, sunset accents only as glows (amber #ff8a4c, rose #e0567a), no brown.
    tired: amber glow from above, faint rose low right. questions: amber/rose horizon leading into the close. */
-#tired .bgwrap{background:radial-gradient(42% 34% at 50% 26%,#ff8a4c40,#ff8a4c14 55%,#0000 80%),radial-gradient(70% 55% at 50% 0%,#ff8a4c33,#0000 70%),radial-gradient(45% 45% at 88% 92%,#e0567a33,#0000 70%),radial-gradient(40% 40% at 8% 82%,#ff8a4c1f,#0000 70%),#0c0a0d}
 #how{--veil:linear-gradient(#14101a8c,#14101a40 38%,#14101a4d 70%,#14101a66)}
-#tired .bgwrap::after{background:none}
-#private .bgwrap{background:radial-gradient(85% 50% at 50% 100%,#ff8a4c4d,#e0567a26 45%,#0000 75%),radial-gradient(50% 40% at 50% 0%,#e0567a1f,#0000 70%),#0c0a0d}
-#private .bgwrap::after{background:none}
+#private .bgwrap{background:#0c0a0d}
+#private{--veil:linear-gradient(#0c0a0d8c,#0c0a0d59 30%,#0c0a0d73 62%,#0c0a0dcc 100%)}
+/* v73 (Cooper 12-06: "really weird contrast between these two ... more of a liquid glass panel", "I don't like that background still").
+   Refs (captured 12-06 in refs/): Ditto (one blurred picture carried behind consecutive sections, glass panels on top), Raycast (hairline silver-edged glass on one ink canvas),
+   Apple iOS 26 liquid glass (dark tint, specular top edge). Tired: the How painting carries on, pre-blurred and dimmed (a/tired-moon, a different night harbor scene, lighter blur), and melts into the ink base;
+   the comparison sits on one liquid-glass panel (blur, silver edge, a thread of orange low). Desktop crossfade is longer so the seam is feathered, not cut.
+   Phones: no live backdrop blur, a dark tinted panel. The only background, panel and seam rules for #tired. */
+@media(min-width:761px){:root{--xft:clamp(180px,26svh,280px)}#tired{--xf:var(--xft)}#how>.inner{padding-bottom:calc(clamp(56px,8svh,96px) + var(--xft) - clamp(100px,14svh,150px))}#tired>.inner{padding-top:clamp(40px,6svh,80px);padding-bottom:calc(clamp(40px,6svh,80px) + var(--xft)/2 + clamp(100px,14svh,150px)/2)}}
+#tired{--veil:linear-gradient(#0c0a0d33,#0c0a0d00 30%,#0c0a0d38 60%,#0c0a0d 98%)}
+#tired .pane{position:relative;max-width:1080px;margin:0 auto;padding:clamp(32px,6vw,80px) clamp(18px,4vw,64px);border-radius:clamp(26px,5vw,40px);color:#fff;background:radial-gradient(80% 46% at 50% 116%,#ff9a4d4d,#0000 72%),linear-gradient(165deg,#ffffff24,#ffffff0a 36%,#ffffff05 70%),linear-gradient(#0c0a0d59,#0c0a0d59);-webkit-backdrop-filter:blur(16px) saturate(1.5) brightness(.8);backdrop-filter:blur(16px) saturate(1.5) brightness(.8);box-shadow:inset 0 1px 0 #ffffffcc,inset 0 0 0 1px #d4dae666,inset 4px 4px 12px -5px #ffffff59,inset -4px -4px 14px -7px #ff9a4d4d,inset 0 -1px 0 #ff9a4dd9,0 40px 90px -34px #000d,0 56px 90px -56px #ff8a4c80}
+@media(max-width:899px){#tired .pane{-webkit-backdrop-filter:none;backdrop-filter:none;background:radial-gradient(80% 46% at 50% 116%,#ff9a4d4d,#0000 72%),linear-gradient(165deg,#2e2c44eb,#1a1828f5 60%,#14111cf5)}}
+/* v80 (Cooper 12-07, with his Tinder-card reference: full-bleed photo, name + age + check over a bottom gradient, a few detail lines, a glass action row; "no icons" meant the old chips).
+   Background: the dusk lane painting from the same art set (a/looks-lane*.webp), pre-blurred and darkened. Cards: 8 big glass profile cards in one level row, whole photo (the card takes the photo's aspect, never cropped),
+   details over a dark-to-clear gradient, glass round action buttons under the photo (generic glyphs and colours, no brand marks). Static gradients and rims, no backdrop-filter, no filters.
+   Slow seamless marquee (transform only), hover pause, static for reduced motion. Names, ages and details are illustrative (Cooper's call 12-07, licence audit S-05/S-06 in view); the caption under the row says so.
+   Calm dark-gradient backup: variants/looks-gradient.css. The only background and looks rules for #looks. */
+#looks{color:#fff;--veil:linear-gradient(#0c0a0d73,#0c0a0d33 40%,#0c0a0d8c)}
+#looks .h2{color:#fff;text-shadow:0 2px 24px #0009}
+.mq{--cw:clamp(250px,21vw,340px);--gap:clamp(16px,1.8vw,28px);position:relative;width:100vw;margin:clamp(24px,4svh,44px) calc(50% - 50vw) 0;overflow:hidden;padding:8px 0 24px}
+.mrow{display:flex;align-items:flex-start;gap:var(--gap);width:max-content;animation:mqx 100s linear infinite;will-change:transform}
+@keyframes mqx{to{transform:translateX(calc(-50% - var(--gap)/2))}}
+@media(hover:hover){.mq:hover .mrow{animation-play-state:paused}}
+@media(prefers-reduced-motion:reduce){.mrow{animation:none}}
+.pcard{position:relative;flex:none;width:var(--cw);margin:0;box-sizing:border-box;padding:9px 9px 12px;border-radius:36px;color:#fff;
+ background:linear-gradient(160deg,#ffffff42,#ffffff17 42%,#ffffff24);
+ box-shadow:inset 0 0 0 1px #ffffff52,inset 0 1px 0 #ffffffbf,inset 3px 4px 14px -5px #ffffff66,0 30px 50px -22px #000d,0 2px 8px #0004}
+.pcard .pp{position:relative;border-radius:28px;overflow:hidden;background:#1b1420;box-shadow:0 0 0 1px #ffffff2e}
+.pcard .pp img{display:block;width:100%;height:auto}
+.pcard .pp::after{content:"";position:absolute;left:0;right:0;bottom:0;height:68%;background:linear-gradient(0deg,#0a0810fa 0,#0a0810ea 42%,#0a0810a6 70%,#0a081000);pointer-events:none}
+.pcard .pov{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:0 16px 16px;text-align:left}
+.pcard .pl{display:inline-block;margin:0 0 9px;padding:5px 11px;border-radius:99px;background:linear-gradient(145deg,#ffd27a,#f5a524);color:#2a1a00;font:700 12px/1 Inter,-apple-system,system-ui,sans-serif}
+.pcard .pn{display:flex;align-items:center;gap:8px;margin:0 0 8px;font:700 clamp(26px,2.2vw,34px)/1 Inter,-apple-system,system-ui,sans-serif;letter-spacing:-.02em}
+.pcard .pn b{font-weight:300;letter-spacing:-.01em;opacity:.92}
+.pcard .pv{width:.62em;height:.62em;flex:none;border-radius:50%;background:#2d8cff;display:inline-flex;align-items:center;justify-content:center}
+.pcard .pv svg{width:62%;height:62%;display:block}
+.pcard .pd{display:flex;align-items:center;gap:9px;margin:5px 0 0;font:500 clamp(14px,1.05vw,16px)/1.2 Inter,-apple-system,system-ui,sans-serif;color:#fffffff2}
+.pcard .pd svg{width:16px;height:16px;flex:none;color:#ffffffd9}
+.pcard .pa{display:flex;justify-content:center;align-items:center;gap:clamp(10px,1vw,16px);padding:14px 4px 2px}
+.pcard .pa i{display:flex;align-items:center;justify-content:center;width:clamp(38px,3.2vw,48px);height:clamp(38px,3.2vw,48px);border-radius:50%;
+ background:linear-gradient(160deg,#ffffff38,#ffffff12 55%,#ffffff22);box-shadow:inset 0 0 0 1px #ffffff59,inset 0 1px 0 #ffffffb3,0 10px 16px -8px #000b}
+.pcard .pa i.big{width:clamp(46px,3.9vw,58px);height:clamp(46px,3.9vw,58px)}
+.pcard .pa svg{width:46%;height:46%;display:block}
+.mqnote{margin:4px auto 0;padding:0 20px;text-align:center;font:500 12.5px/1.4 Inter,-apple-system,system-ui,sans-serif;color:#ffffffbf;text-shadow:0 1px 8px #000a}
+@media(max-width:760px){.mq{--cw:min(76vw,320px)}}
 
 
 </style>
@@ -859,7 +859,15 @@ footer{border-top:0!important}
 <meta property="og:description" content="Realistic dating profile photos made from your own photos. Still you, on your best night. iPhone app for Hinge, Tinder and Bumble.">
 <meta property="og:image" content="https://withregen.com/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://withregen.com/og.jpg">
-<meta name="theme-color" content="#140f1c"><link rel="icon" href="a/icon.png">
+<meta name="theme-color" content="#140f1c">
+<link rel="icon" href="favicon/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon/icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+<link rel="manifest" href="favicon/site.webmanifest">
+<meta property="og:site_name" content="ReGen">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "@id": "https://www.withregen.com/#app", "name": "ReGen: AI Dating Photos", "alternateName": "ReGen", "operatingSystem": "iOS", "applicationCategory": "MultimediaApplication", "description": "iPhone app that makes realistic dating profile photos of you from your own photos. Pick one of 200+ looks and ReGen puts you in it, for Hinge, Tinder and Bumble.", "url": "https://www.withregen.com/", "downloadUrl": "https://apps.apple.com/us/app/regen-ai-dating-photos/id6757136097", "installUrl": "https://apps.apple.com/us/app/regen-ai-dating-photos/id6757136097", "image": "https://cooperdelo.github.io/regen-site/meta/og.jpg", "publisher": {"@id": "https://www.withregen.com/#org"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free download, photos use in-app credits"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is ReGen?", "acceptedAnswer": {"@type": "Answer", "text": "ReGen (ReGen: AI Dating Photos) is an iPhone app that makes realistic dating profile photos of you from your own photos. Pick one of 200+ looks, like a rooftop dinner or golden hour on the water, add a few clear photos of you, and ReGen puts you in that scene, ready for Hinge, Tinder or Bumble."}}, {"@type": "Question", "name": "Is ReGen a dating app?", "acceptedAnswer": {"@type": "Answer", "text": "No. ReGen makes photos of you for the dating apps you already use, like Hinge, Tinder and Bumble. Add them to your profile there."}}, {"@type": "Question", "name": "Will it actually look like me?", "acceptedAnswer": {"@type": "Answer", "text": "That's the whole point. ReGen keeps your face from the photos you add. Add 3 to 6 clear photos of you for the closest match."}}, {"@type": "Question", "name": "Is it allowed on Hinge, Tinder and Bumble?", "acceptedAnswer": {"@type": "Answer", "text": "They want photos that show the real you. ReGen photos are made from your own face, so they still look like you. Mix them with your favorite real photos."}}, {"@type": "Question", "name": "How many photos do I get?", "acceptedAnswer": {"@type": "Answer", "text": "Each look gives you a set of photos to choose from. Keep the ones you'd post."}}, {"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "Usually a few minutes. We'll tell you when they're ready."}}, {"@type": "Question", "name": "What happens to my photos?", "acceptedAnswer": {"@type": "Answer", "text": "They're used to make your photos and stay in your account. You can delete them anytime."}}, {"@type": "Question", "name": "How much is it?", "acceptedAnswer": {"@type": "Answer", "text": "You buy credits in the app and pick 10, 25 or 50 photos per batch. See the current plans in the app."}}, {"@type": "Question", "name": "Is this the same as other apps called Regen?", "acceptedAnswer": {"@type": "Answer", "text": "No. This ReGen is the iPhone app ReGen: AI Dating Photos at withregen.com, made by Bounty Studio, Inc. It isn't the Android app REGEN: AI Photo & Video or any business AI platform with a similar name."}}]}</script>
 </head>
@@ -892,8 +900,8 @@ footer{border-top:0!important}
   </div>
 </section>
 
-<section class="scene" id="tired">
-  <div class="bgwrap" aria-hidden="true"></div>
+<section class="scene" id="tired" data-art="a/tired-moon.webp" data-pos="50% 55%">
+  <div class="bgwrap" aria-hidden="true"><img class="bgimg" alt="" decoding="async"></div>
   <div class="inner" style="text-align:center"><div class="pane">
     <div class="tags in"><span class="tag1">Tired of your camera roll?</span><br><span class="tag2">ReGen is for you</span></div>
     <div class="vs">
@@ -921,19 +929,17 @@ footer{border-top:0!important}
   </div>
 </section>
 
-<section class="scene" data-art="a/bg-looks.webp" data-pos="50% 50%" id="looks">
-  <div class="bgwrap"><img class="bgimg" alt="" decoding="async"><div class="dots2"></div></div>
+<section class="scene" id="looks" data-art="a/looks-lane.webp" data-pos="50% 50%">
+  <div class="bgwrap" aria-hidden="true"><img class="bgimg" alt="" decoding="async"></div>
   <div class="inner">
     <h2 class="h2 in">pick any of 200+ looks.<br>ReGen puts you in it.</h2>
-    <div class="wall in">
-      <div class="track" id="t1"></div>
-      <div class="track rev" id="t2"></div>
-    </div>
+    <div class="mq in" aria-label="Example profiles"><div class="mrow" id="m1"></div></div>
+    <p class="mqnote in">Example looks from ReGen's template library. Names and details are illustrative.</p>
   </div>
 </section>
 
-<section class="scene" id="private">
-  <div class="bgwrap" aria-hidden="true"></div>
+<section class="scene" id="private" data-art="a/faq-night.webp" data-pos="50% 60%">
+  <div class="bgwrap" aria-hidden="true"><img class="bgimg" alt="" decoding="async"></div>
   <div class="inner">
     <h2 class="h2 in">questions</h2>
     <div class="faq glass in">
@@ -958,7 +964,7 @@ footer{border-top:0!important}
     <div class="qrw glass in"><div class="q" id="qr"></div><p>On a computer? Scan to get ReGen on your iPhone.</p></div>
   </div>
 </section>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://www.withregen.com/#org", "name": "ReGen", "url": "https://www.withregen.com/", "logo": "https://cooperdelo.github.io/regen-site/a/icon.png", "email": "regen@bounty.app", "description": "ReGen makes the iPhone app ReGen: AI Dating Photos, which turns your own photos into realistic dating profile photos.", "parentOrganization": {"@type": "Organization", "name": "Bounty Studio, Inc."}, "sameAs": ["https://apps.apple.com/us/app/regen-ai-dating-photos/id6757136097"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://www.withregen.com/#org", "name": "ReGen", "url": "https://www.withregen.com/", "logo": {"@type": "ImageObject", "url": "https://cooperdelo.github.io/regen-site/favicon/icon-512.png", "contentUrl": "https://cooperdelo.github.io/regen-site/favicon/icon-512.png", "width": 512, "height": 512}, "email": "regen@bounty.app", "description": "ReGen makes the iPhone app ReGen: AI Dating Photos, which turns your own photos into realistic dating profile photos.", "parentOrganization": {"@type": "Organization", "name": "Bounty Studio, Inc."}, "sameAs": ["https://apps.apple.com/us/app/regen-ai-dating-photos/id6757136097"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://www.withregen.com/#website", "name": "ReGen", "alternateName": "ReGen: AI Dating Photos", "url": "https://www.withregen.com/", "publisher": {"@id": "https://www.withregen.com/#org"}}</script>
 <footer><div class="fw"><div><div class="logo2"><img decoding="async" data-lsrc="a/icon.png" alt="">ReGen</div><p class="motto">Better photos. More matches.</p></div><div><a href="mailto:regen@bounty.app">regen@bounty.app</a><a href="/help">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div><div>&copy; 2026 ReGen</div></div><div class="glassmark" aria-hidden="true"><span data-t="REGEN">REGEN</span></div></footer>
 <div class="bar glass" id="bar"><img decoding="async" data-lsrc="a/icon.png" alt=""><div>ReGen<small>Dating photos that still look like you</small></div><a href="https://apps.apple.com/us/app/regen-ai-dating-photos/id6757136097?ct=lp-sticky&mt=8">Get</a></div>
@@ -1174,10 +1180,14 @@ new IntersectionObserver(([e])=>{if(e.isIntersecting){init();if(!v.src)v.src='a/
 /* looks wall: real look names from ReGen's template list, placeholder pictures */
 const NM={"studio-look-20": "Dusk Road", "amalfi-lunch": "Amalfi Lunch", "late-night-metro": "Late Night Metro", "greece-white-beach": "Greece White Beach", "paris-steps": "Paris Steps", "bar-holding-glass": "Bar Holding Glass", "brownstone-stoop": "Brownstone Stoop", "summer-europe-boat": "Summer Europe Boat", "korean-cafe": "Korean Cafe", "coastal-sunset-dinner": "Coastal Sunset Dinner", "vintage-lounge": "Vintage Lounge", "white-miami-yacht": "White Miami Yacht", "sidewalk-bistro": "Sidewalk Bistro", "mountain-balcony": "Mountain Balcony", "paris-steakhouse": "Paris Steakhouse", "riviera-beach": "Riviera Beach", "elevator-mirror": "Elevator Mirror", "pink-dinner-sunset": "Pink Dinner Sunset", "nyc-pizza-slice": "NYC Pizza Slice", "sunset-drive": "Sunset Drive", "all-black": "All Black", "light-cafe-side": "Light Cafe Side", "rocky-sunset-beach": "Rocky Sunset Beach", "parisian-espresso": "Parisian Espresso"};
 const LK=["a/tpl/studio-look-20.webp", "a/tpl/amalfi-lunch.webp", "a/tpl/late-night-metro.webp", "a/tpl/greece-white-beach.webp", "a/tpl/paris-steps.webp", "a/tpl/bar-holding-glass.webp", "a/tpl/brownstone-stoop.webp", "a/tpl/summer-europe-boat.webp", "a/tpl/korean-cafe.webp", "a/tpl/coastal-sunset-dinner.webp", "a/tpl/vintage-lounge.webp", "a/tpl/white-miami-yacht.webp", "a/tpl/sidewalk-bistro.webp", "a/tpl/mountain-balcony.webp", "a/tpl/paris-steakhouse.webp", "a/tpl/riviera-beach.webp", "a/tpl/elevator-mirror.webp", "a/tpl/pink-dinner-sunset.webp", "a/tpl/nyc-pizza-slice.webp", "a/tpl/sunset-drive.webp", "a/tpl/all-black.webp", "a/tpl/light-cafe-side.webp", "a/tpl/rocky-sunset-beach.webp", "a/tpl/parisian-espresso.webp"];
-const card=(src,i)=>`<figure class="lk"><img src="${src}" alt="${NM[src.split('/').pop().replace('.webp','')]||''} look" loading="lazy" decoding="async"></figure>`;
-const half=a=>a.map((x,i)=>card(x,i)).join('');
-document.getElementById('t1').innerHTML=half(LK.slice(0,12))+half(LK.slice(0,12));
-document.getElementById('t2').innerHTML=half(LK.slice(12))+half(LK.slice(12));
+/* Example profiles (Cooper 12-07): illustrative names, ages and details on ReGen template-library photos; the caption under the row says so. Photos are whole (the card takes their aspect). */
+const LKP=[["amalfi-lunch","Marco",26,1,["Pickup soccer","Fordham '21","Will cook for you"]],["greece-white-beach","Theo",24,0,["Rock climbing","UCLA '24","Dog person, sorry not sorry"]],["bar-holding-glass","Julian",28,0,["Wine bars","Northwestern '19","Ask me about my sourdough"]],["summer-europe-boat","Nico",27,1,["Sailing","Miami '20","Fluent in bad puns"]],["white-miami-yacht","Jake",25,0,["Early runs","Duke '23","Late dinners, long talks"]],["paris-steakhouse","Dev",29,0,["Pickleball","Georgetown '18","Looking for a sushi partner"]],["light-cafe-side","Owen",26,1,["Jazz records","Stanford '22","Farmers market regular"]],["rocky-sunset-beach","Cole",23,0,["Surfing","UCSB '25","Sunsets, mostly"]]];
+const G={a:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.7 1-5.9L3.5 9.7l5.9-.8z"/></svg>',b:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5V16c1.5 1.6 3.4 2.4 5.5 2.4s4-.8 5.5-2.4v-4.5"/></svg>',c:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 13.5c.9 1.4 2.1 2.1 3.5 2.1s2.6-.7 3.5-2.1"/><path d="M9 9.8h.01M15 9.8h.01"/></svg>'};
+const CK='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2L18.5 8"/></svg>';
+const AB=(c,d,big)=>`<i${big?' class="big"':''} style="color:${c}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg></i>`;
+const ACT='<div class="pa" aria-hidden="true">'+AB('#ffc247','<path d="M4 12a8 8 0 108-8H7"/><path d="M7 2v4h4"/>')+AB('#ff5a7a','<path d="M6 6l12 12M18 6L6 18"/>',1)+AB('#5cb6ff','<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.7 1-5.9L3.5 9.7l5.9-.8z"/>')+AB('#4fe08f','<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/>',1)+AB('#6cb0ff','<path d="M21 3L3 10.5l6.5 2.5L12 20z"/><path d="M9.5 13L21 3"/>')+'</div>';
+const card=([k,n,age,likes,d])=>`<figure class="pcard"><div class="pp"><img src="a/tpl/${k}.webp" alt="Example profile photo of ${n}" width="640" loading="lazy" decoding="async"><div class="pov">${likes?'<span class="pl">Likes You</span>':''}<div class="pn"><span>${n}</span><b>${age}</b><span class="pv">${CK}</span></div><div class="pd">${G.a}<span>${d[0]}</span></div><div class="pd">${G.b}<span>${d[1]}</span></div><div class="pd">${G.c}<span>${d[2]}</span></div></div></div>${ACT}</figure>`;
+document.getElementById('m1').innerHTML=LKP.map(card).join('')+LKP.map(card).join('');
 /* sticky install bar on phones once the hero is passed */
 const bar=document.getElementById('bar');new IntersectionObserver(([e])=>bar.classList.toggle('show',!e.isIntersecting),{threshold:.15}).observe(document.getElementById('hero'));
 /* desktop QR to the tagged App Store link */
