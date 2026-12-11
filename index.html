@@ -845,9 +845,35 @@ footer{border-top:0!important}
 .pcard .pd{display:flex;align-items:center;gap:9px;margin:5px 0 0;font:500 clamp(14px,1.05vw,16px)/1.2 Inter,-apple-system,system-ui,sans-serif;color:#fffffff2}
 .pcard .pd svg{width:16px;height:16px;flex:none;color:#ffffffd9}
 .pcard .pa{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:2;display:flex;justify-content:center;align-items:center;gap:clamp(6px,.6vw,9px);padding:6px 9px;border-radius:99px;background:linear-gradient(160deg,#ffffff3d,#ffffff14 55%,#ffffff24);box-shadow:inset 0 0 0 1px #ffffff52,inset 0 1px 0 #ffffffbf,0 12px 20px -10px #000c}
-.pcard .pa i{display:flex;align-items:center;justify-content:center;width:var(--bh);height:var(--bh);border-radius:50%;
- background:linear-gradient(160deg,#ffffff38,#ffffff12 55%,#ffffff22);box-shadow:inset 0 0 0 1px #ffffff59,inset 0 1px 0 #ffffffb3,0 10px 16px -8px #000b}
-.pcard .pa i.big{width:calc(var(--bh)*1.2);height:calc(var(--bh)*1.2)}
+.pcard .pa button{position:relative;display:flex;align-items:center;justify-content:center;width:var(--bh);height:var(--bh);padding:0;border:0;border-radius:50%;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+ background:linear-gradient(160deg,#ffffff38,#ffffff12 55%,#ffffff22);box-shadow:inset 0 0 0 1px #ffffff59,inset 0 1px 0 #ffffffb3,0 10px 16px -8px #000b;transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .25s,box-shadow .25s}
+.pcard .pa button.big{width:calc(var(--bh)*1.2);height:calc(var(--bh)*1.2)}
+@media(hover:hover){.pcard .pa button:hover{transform:translateY(-2px) scale(1.08)}}
+.pcard .pa button:active{transform:scale(.88);transition-duration:.08s}
+.pcard .pa button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* v81 (Cooper 12-09: "make the buttons interactable for fun"): like and star keep their state (filled, tinted glass), pass wobbles the card, send flies the plane out, rewind spins and undoes. Transform and opacity only. */
+.pcard[data-like] .pa .lk{background:linear-gradient(160deg,#4fe08f66,#4fe08f26);box-shadow:inset 0 0 0 1px #4fe08fd9,inset 0 1px 0 #ffffffb3,0 0 18px -3px #4fe08f99}
+.pcard[data-star] .pa .st{background:linear-gradient(160deg,#5cb6ff66,#5cb6ff26);box-shadow:inset 0 0 0 1px #5cb6ffd9,inset 0 1px 0 #ffffffb3,0 0 18px -3px #5cb6ff99}
+.pcard[data-like] .lk svg,.pcard[data-star] .st svg{fill:currentColor}
+.pcard .pa button.go svg{animation:pk-pop .55s cubic-bezier(.34,1.56,.64,1)}
+.pcard .pa .rw.go svg{animation:pk-spin .6s cubic-bezier(.3,.7,.2,1)}
+.pcard .pa .sd.go svg{animation:pk-send .7s ease-in}
+.pcard.f-like{animation:pk-lift .6s cubic-bezier(.3,.7,.2,1)}
+.pcard.f-nope{animation:pk-nope .8s cubic-bezier(.3,.7,.2,1)}
+.pcard.f-nope .pp{animation:pk-dim .8s ease}
+.pcard .pl.pop{animation:pk-pill .55s cubic-bezier(.34,1.56,.64,1)}
+.pcard .fx{position:absolute;z-index:4;width:24px;height:24px;margin:-12px 0 0 -12px;pointer-events:none;animation:pk-fly 1s cubic-bezier(.2,.7,.3,1) both}
+.pcard .fx svg{display:block;width:100%;height:100%;fill:currentColor}
+.mq.poke .mrow{animation-play-state:paused}
+@keyframes pk-pop{40%{transform:scale(1.45)}}
+@keyframes pk-spin{to{transform:rotate(-360deg)}}
+@keyframes pk-send{45%{transform:translate(28px,-28px);opacity:0}46%{transform:translate(-28px,28px);opacity:0}}
+@keyframes pk-lift{40%{transform:translateY(-8px) scale(1.02)}}
+@keyframes pk-nope{25%{transform:translateX(-12px) rotate(-3deg)}55%{transform:translateX(6px) rotate(1.5deg)}}
+@keyframes pk-dim{40%{opacity:.62}}
+@keyframes pk-pill{0%{opacity:0;transform:translateY(6px) scale(.6)}}
+@keyframes pk-fly{0%{opacity:0;transform:translate(0,0) scale(.4)}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),-130px) scale(1.05)}}
+@media(prefers-reduced-motion:reduce){.pcard,.pcard .pp,.pcard .pl,.pcard .pa button,.pcard .pa svg{animation:none!important;transition:none!important}.pcard .fx{display:none}}
 .pcard .pa svg{width:46%;height:46%;display:block}
 .mqnote{margin:4px auto 0;padding:0 20px;text-align:center;font:500 12.5px/1.4 Inter,-apple-system,system-ui,sans-serif;color:#ffffffbf;text-shadow:0 1px 8px #000a}
 @media(max-width:760px){.mq{--cw:min(76vw,320px)}.pcard{--bh:40px}}
@@ -1187,11 +1213,25 @@ const LK=["a/tpl/studio-look-20.webp", "a/tpl/amalfi-lunch.webp", "a/tpl/late-ni
 const LKP=[["a/tpl/amalfi-lunch.webp","Marco",26,1,["Pickup soccer","Fordham '21","Will cook for you"]],["a/tpl/greece-white-beach.webp","Theo",24,0,["Rock climbing","UCLA '24","Dog person, sorry not sorry"]],["a/tpl/bar-holding-glass.webp","Julian",28,0,["Wine bars","Northwestern '19","Ask me about my sourdough"]],["a/tpl/summer-europe-boat.webp","Nico",27,1,["Sailing","Miami '20","Fluent in bad puns"]],["a/tpl/white-miami-yacht.webp","Jake",25,0,["Early runs","Duke '23","Late dinners, long talks"]],["a/tpl/paris-steakhouse.webp","Dev",29,0,["Pickleball","Georgetown '18","Looking for a sushi partner"]],["a/tpl/light-cafe-side.webp","Owen",26,1,["Jazz records","Stanford '22","Farmers market regular"]],["a/tpl/rocky-sunset-beach.webp","Cole",23,0,["Surfing","UCSB '25","Sunsets, mostly"]]];
 const G={a:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.7 1-5.9L3.5 9.7l5.9-.8z"/></svg>',b:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5V16c1.5 1.6 3.4 2.4 5.5 2.4s4-.8 5.5-2.4v-4.5"/></svg>',c:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 13.5c.9 1.4 2.1 2.1 3.5 2.1s2.6-.7 3.5-2.1"/><path d="M9 9.8h.01M15 9.8h.01"/></svg>'};
 const CK='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2L18.5 8"/></svg>';
-const AB=(c,d,big)=>`<i${big?' class="big"':''} style="color:${c}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg></i>`;
-const ACT='<div class="pa" aria-hidden="true">'+AB('#ffc247','<path d="M4 12a8 8 0 108-8H7"/><path d="M7 2v4h4"/>')+AB('#ff5a7a','<path d="M6 6l12 12M18 6L6 18"/>',1)+AB('#5cb6ff','<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.7 1-5.9L3.5 9.7l5.9-.8z"/>')+AB('#4fe08f','<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/>',1)+AB('#6cb0ff','<path d="M21 3L3 10.5l6.5 2.5L12 20z"/><path d="M9.5 13L21 3"/>')+'</div>';
+const AB=(c,d,big,a,l,cls)=>`<button type="button" data-a="${a}" aria-label="${l}"${cls||big?` class="${[cls,big?'big':''].filter(Boolean).join(' ')}"`:''} style="color:${c}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg></button>`;
+const ACT='<div class="pa">'+AB('#ffc247','<path d="M4 12a8 8 0 108-8H7"/><path d="M7 2v4h4"/>',0,'rw','Undo','rw')+AB('#ff5a7a','<path d="M6 6l12 12M18 6L6 18"/>',1,'nx','Pass','nx')+AB('#5cb6ff','<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.7 1-5.9L3.5 9.7l5.9-.8z"/>',0,'st','Super like','st')+AB('#4fe08f','<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/>',1,'lk','Like','lk')+AB('#6cb0ff','<path d="M21 3L3 10.5l6.5 2.5L12 20z"/><path d="M9.5 13L21 3"/>',0,'sd','Send','sd')+'</div>';
 const FP={"amalfi-lunch": "56% 30%", "greece-white-beach": "46% 30%", "bar-holding-glass": "44% 30%", "summer-europe-boat": "62% 30%", "white-miami-yacht": "52% 30%", "paris-steakhouse": "72% 30%", "light-cafe-side": "60% 30%", "rocky-sunset-beach": "52% 30%"};
-const card=([k,n,age,likes,d])=>`<figure class="pcard"><div class="pp"><img src="${k}" alt="Example profile photo of ${n}" width="640" height="853" style="object-position:${FP[k.split('/').pop().replace('.webp','')]}" loading="lazy" decoding="async"><div class="pov">${likes?'<span class="pl">Likes You</span>':''}<div class="pn"><span>${n}</span><b>${age}</b><span class="pv">${CK}</span></div><div class="pd">${G.a}<span>${d[0]}</span></div><div class="pd">${G.b}<span>${d[1]}</span></div><div class="pd">${G.c}<span>${d[2]}</span></div></div></div>${ACT}</figure>`;
-document.getElementById('m1').innerHTML=LKP.map(card).join('')+LKP.map(card).join('');
+const card=([k,n,age,likes,d],dup)=>`<figure class="pcard"${dup?' aria-hidden="true"':''}><div class="pp"><img src="${k}" alt="Example profile photo of ${n}" width="640" height="853" style="object-position:${FP[k.split('/').pop().replace('.webp','')]}" loading="lazy" decoding="async"><div class="pov">${likes?'<span class="pl">Likes You</span>':''}<div class="pn"><span>${n}</span><b>${age}</b><span class="pv">${CK}</span></div><div class="pd">${G.a}<span>${d[0]}</span></div><div class="pd">${G.b}<span>${d[1]}</span></div><div class="pd">${G.c}<span>${d[2]}</span></div></div></div>${dup?ACT.replace(/<button /g,'<button tabindex="-1" '):ACT}</figure>`;
+const M1=document.getElementById('m1');M1.innerHTML=LKP.map(x=>card(x)).join('')+LKP.map(x=>card(x,1)).join('');
+/* v81 playful buttons: like/star keep state on both copies of a card, pass wobbles it, send and rewind animate; the row pauses while you play */
+{const MQ=M1.parentNode,RM=matchMedia('(prefers-reduced-motion:reduce)'),H='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>',S='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.7 1-5.9L3.5 9.7l5.9-.8z"/></svg>';let pt;
+const poke=()=>{clearTimeout(pt);MQ.classList.add('poke');pt=setTimeout(()=>MQ.classList.remove('poke'),2800)};
+const once=(e,c,ms)=>{e.classList.remove(c);void e.offsetWidth;e.classList.add(c);setTimeout(()=>e.classList.remove(c),ms)};
+const twins=f=>{const i=[].indexOf.call(M1.children,f)%LKP.length;return[M1.children[i],M1.children[i+LKP.length]]};
+const flag=(f,k,on)=>twins(f).forEach(c=>{c.toggleAttribute('data-'+k,on);const b=c.querySelector('.'+(k==='like'?'lk':'st'));b&&b.setAttribute('aria-pressed',on)});
+const pill=(f,on)=>twins(f).forEach(c=>{const o=c.querySelector('.pov'),x=o.querySelector('.pl');if(on&&!x){const p=document.createElement('span');p.className='pl pop add';p.textContent='Likes You';o.prepend(p)}else if(!on&&x&&x.classList.contains('add'))x.remove()});
+const burst=(f,b,svg,col,n)=>{if(RM.matches)return;const a=f.getBoundingClientRect(),r=b.getBoundingClientRect();for(let j=0;j<n;j++){const e=document.createElement('span');e.className='fx';e.innerHTML=svg;e.style.cssText='color:'+col+';left:'+(r.left-a.left+r.width/2)+'px;top:'+(r.top-a.top+r.height/2)+'px;--x:'+((Math.random()-.5)*96|0)+'px;animation-duration:'+(.85+Math.random()*.4).toFixed(2)+'s;animation-delay:'+j*70+'ms';f.appendChild(e);e.addEventListener('animationend',()=>e.remove())}};
+M1.addEventListener('pointerdown',e=>{if(e.target.closest('button[data-a]'))poke()});
+M1.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const f=b.closest('.pcard'),a=b.dataset.a;poke();once(b,'go',700);
+ if(a==='lk'){const on=!f.hasAttribute('data-like');flag(f,'like',on);pill(f,on);if(on){once(f,'f-like',700);burst(f,b,H,'#4fe08f',6)}}
+ else if(a==='st'){const on=!f.hasAttribute('data-star');flag(f,'star',on);if(on)burst(f,b,S,'#5cb6ff',5)}
+ else if(a==='nx'){flag(f,'like',false);pill(f,false);once(f,'f-nope',900)}
+ else if(a==='rw'){flag(f,'like',false);flag(f,'star',false);pill(f,false)}})}
 /* sticky install bar on phones once the hero is passed */
 const bar=document.getElementById('bar');new IntersectionObserver(([e])=>bar.classList.toggle('show',!e.isIntersecting),{threshold:.15}).observe(document.getElementById('hero'));
 /* desktop QR to the tagged App Store link */
