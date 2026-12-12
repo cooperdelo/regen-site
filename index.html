@@ -821,14 +821,13 @@ footer{border-top:0!important}
    v80 (Cooper 12-07, with his Tinder-card reference: full-bleed photo, name + age + check over a bottom gradient, a few detail lines, a glass action row; "no icons" meant the old chips).
    Background: the dusk lane painting from the same art set (a/looks-lane*.webp), pre-blurred and darkened. Cards: 8 big glass profile cards in one level row, whole photo (the card takes the photo's aspect, never cropped),
    details over a dark-to-clear gradient, glass round action buttons under the photo (generic glyphs and colours, no brand marks). Static gradients and rims, no backdrop-filter, no filters.
-   Slow seamless marquee (transform only), hover pause, static for reduced motion. Names, ages and details are illustrative (Cooper's call 12-07, licence audit S-05/S-06 in view); the caption under the row says so.
+   Slow seamless marquee (transform only), never pauses (not on hover, tap or button press), static for reduced motion. Names, ages and details are illustrative (Cooper's call 12-07, licence audit S-05/S-06 in view); the caption under the row says so.
    Calm dark-gradient backup: variants/looks-gradient.css. The only background and looks rules for #looks. */
 #looks{color:#fff;--veil:linear-gradient(#0c0a0d73,#0c0a0d33 40%,#0c0a0d8c)}
 #looks .h2{color:#fff;text-shadow:0 2px 24px #0009}
 .mq{--cw:clamp(250px,21vw,340px);--gap:clamp(16px,1.8vw,28px);position:relative;width:100vw;margin:clamp(24px,4svh,44px) calc(50% - 50vw) -72px;overflow:hidden;padding:8px 0 96px}
 .mrow{display:flex;align-items:flex-start;gap:var(--gap);width:max-content;animation:mqx 100s linear infinite;will-change:transform}
 @keyframes mqx{to{transform:translateX(calc(-50% - var(--gap)/2))}}
-@media(hover:hover){.mq:hover .mrow{animation-play-state:paused}}
 @media(prefers-reduced-motion:reduce){.mrow{animation:none}}
 .pcard{--bh:clamp(34px,2.7vw,44px);position:relative;flex:none;width:var(--cw);aspect-ratio:3/4.6;margin:0;box-sizing:border-box;border-radius:34px;overflow:hidden;color:#fff;background:#1b1420;
  box-shadow:0 30px 50px -22px #000d,0 2px 8px #0004}
@@ -864,7 +863,7 @@ footer{border-top:0!important}
 .pcard .pl.pop{animation:pk-pill .55s cubic-bezier(.34,1.56,.64,1)}
 .pcard .fx{position:absolute;z-index:4;width:24px;height:24px;margin:-12px 0 0 -12px;pointer-events:none;animation:pk-fly 1s cubic-bezier(.2,.7,.3,1) both}
 .pcard .fx svg{display:block;width:100%;height:100%;fill:currentColor}
-.mq.poke .mrow{animation-play-state:paused}
+.pcard .pa button::after{content:"";position:absolute;inset:-4px;border-radius:50%}
 @keyframes pk-pop{40%{transform:scale(1.45)}}
 @keyframes pk-spin{to{transform:rotate(-360deg)}}
 @keyframes pk-send{45%{transform:translate(28px,-28px);opacity:0}46%{transform:translate(-28px,28px);opacity:0}}
@@ -1218,16 +1217,14 @@ const ACT='<div class="pa">'+AB('#ffc247','<path d="M4 12a8 8 0 108-8H7"/><path 
 const FP={"amalfi-lunch": "56% 30%", "greece-white-beach": "46% 30%", "bar-holding-glass": "44% 30%", "summer-europe-boat": "62% 30%", "white-miami-yacht": "52% 30%", "paris-steakhouse": "72% 30%", "light-cafe-side": "60% 30%", "rocky-sunset-beach": "52% 30%"};
 const card=([k,n,age,likes,d],dup)=>`<figure class="pcard"${dup?' aria-hidden="true"':''}><div class="pp"><img src="${k}" alt="Example profile photo of ${n}" width="640" height="853" style="object-position:${FP[k.split('/').pop().replace('.webp','')]}" loading="lazy" decoding="async"><div class="pov">${likes?'<span class="pl">Likes You</span>':''}<div class="pn"><span>${n}</span><b>${age}</b><span class="pv">${CK}</span></div><div class="pd">${G.a}<span>${d[0]}</span></div><div class="pd">${G.b}<span>${d[1]}</span></div><div class="pd">${G.c}<span>${d[2]}</span></div></div></div>${dup?ACT.replace(/<button /g,'<button tabindex="-1" '):ACT}</figure>`;
 const M1=document.getElementById('m1');M1.innerHTML=LKP.map(x=>card(x)).join('')+LKP.map(x=>card(x,1)).join('');
-/* v81 playful buttons: like/star keep state on both copies of a card, pass wobbles it, send and rewind animate; the row pauses while you play */
-{const MQ=M1.parentNode,RM=matchMedia('(prefers-reduced-motion:reduce)'),H='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>',S='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.7 1-5.9L3.5 9.7l5.9-.8z"/></svg>';let pt;
-const poke=()=>{clearTimeout(pt);MQ.classList.add('poke');pt=setTimeout(()=>MQ.classList.remove('poke'),2800)};
+/* v81 playful buttons: like/star keep state on both copies of a card, pass wobbles it, send and rewind animate; the row keeps moving while you play */
+{const MQ=M1.parentNode,RM=matchMedia('(prefers-reduced-motion:reduce)'),H='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>',S='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.7 1-5.9L3.5 9.7l5.9-.8z"/></svg>';
 const once=(e,c,ms)=>{e.classList.remove(c);void e.offsetWidth;e.classList.add(c);setTimeout(()=>e.classList.remove(c),ms)};
 const twins=f=>{const i=[].indexOf.call(M1.children,f)%LKP.length;return[M1.children[i],M1.children[i+LKP.length]]};
 const flag=(f,k,on)=>twins(f).forEach(c=>{c.toggleAttribute('data-'+k,on);const b=c.querySelector('.'+(k==='like'?'lk':'st'));b&&b.setAttribute('aria-pressed',on)});
 const pill=(f,on)=>twins(f).forEach(c=>{const o=c.querySelector('.pov'),x=o.querySelector('.pl');if(on&&!x){const p=document.createElement('span');p.className='pl pop add';p.textContent='Likes You';o.prepend(p)}else if(!on&&x&&x.classList.contains('add'))x.remove()});
 const burst=(f,b,svg,col,n)=>{if(RM.matches)return;const a=f.getBoundingClientRect(),r=b.getBoundingClientRect();for(let j=0;j<n;j++){const e=document.createElement('span');e.className='fx';e.innerHTML=svg;e.style.cssText='color:'+col+';left:'+(r.left-a.left+r.width/2)+'px;top:'+(r.top-a.top+r.height/2)+'px;--x:'+((Math.random()-.5)*96|0)+'px;animation-duration:'+(.85+Math.random()*.4).toFixed(2)+'s;animation-delay:'+j*70+'ms';f.appendChild(e);e.addEventListener('animationend',()=>e.remove())}};
-M1.addEventListener('pointerdown',e=>{if(e.target.closest('button[data-a]'))poke()});
-M1.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const f=b.closest('.pcard'),a=b.dataset.a;poke();once(b,'go',700);
+M1.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const f=b.closest('.pcard'),a=b.dataset.a;once(b,'go',700);
  if(a==='lk'){const on=!f.hasAttribute('data-like');flag(f,'like',on);pill(f,on);if(on){once(f,'f-like',700);burst(f,b,H,'#4fe08f',6)}}
  else if(a==='st'){const on=!f.hasAttribute('data-star');flag(f,'star',on);if(on)burst(f,b,S,'#5cb6ff',5)}
  else if(a==='nx'){flag(f,'like',false);pill(f,false);once(f,'f-nope',900)}
