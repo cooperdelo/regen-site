@@ -115,7 +115,8 @@ a{color:inherit}
    type     Figtree only: h2 700 clamp(38px,5.1vw,74px)/1.02 tracking -.03em, h3 600 clamp(24px,2.4vw,32px), body 17px, small 14px
    shape    photos --rp 20px, device screens --rd 32px, cards --rc 24px, buttons --rb 16px; every photo is 3:4 with no border, filter or frame
    space    8px scale; every section --pad above and below */
-.s{padding-block:var(--pad)}
+#regen-root{background:var(--bg,#fbf9f6)}
+.s{padding-block:var(--pad);background:var(--bg,#fbf9f6)} /* opaque: on Framer the page fill (red) showed through transparent sections */
 .s.how,.s.what{padding-top:calc(var(--g) - var(--h2)*.17)}
 .s.alt{background:var(--bg2)}
 .eq figure{border-radius:var(--rp)}
@@ -177,7 +178,7 @@ a{color:inherit}
 .faq details p{padding:0 48px 16px 0;color:var(--ink2);font-size:clamp(14px,min(1.2vw,2.5svh),17px);max-width:38em}
 
 /* get the app: a big rounded warm card (Bumble's closing block): bold headline, one line, QR tile on the left, three fanned real light app screens on the right bleeding off the bottom */
-.end{padding:var(--pad) var(--edge) 0}
+.end{padding:var(--pad) var(--edge) 0;background:var(--bg,#fbf9f6)}
 .endcard{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;background:var(--field);color:var(--ink);border-radius:var(--rd);overflow:hidden;height:clamp(280px,min(32vw,54svh),500px);padding:clamp(20px,min(3.6vw,6svh),56px) clamp(20px,3.6vw,56px)}
 .end .tag{margin-top:clamp(6px,1.6svh,16px);font:400 clamp(15px,min(1.5vw,2.8svh),21px)/1.4 var(--sans);color:#3a2a20}
 .end .acts{margin-top:clamp(14px,4svh,40px)}
