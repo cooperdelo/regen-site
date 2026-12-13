@@ -236,11 +236,11 @@ a{color:inherit}
 <script>(function(){var d=document.documentElement,seen=false;
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('hrm');return}
 try{seen=sessionStorage.getItem('rg-hero-intro')==='1'}catch(e){}
-if(seen){d.classList.add('hskip');addEventListener('DOMContentLoaded',function(){dispatchEvent(new Event('hero-go'))});return}
+if(seen){d.classList.add('hskip');addEventListener('DOMContentLoaded',function(){window.__heroGo=performance.now();dispatchEvent(new Event('hero-go'))});return}
 d.classList.add('hjs');
 var f=document.fonts&&document.fonts.load?document.fonts.load('800 100px HeroFig'):Promise.resolve();
 var im=new Promise(function(r){var run=function(){Promise.all([].slice.call(document.querySelectorAll('.hcards figure[data-s="0"] img')).map(function(i){return i.decode?i.decode().catch(function(){}):0})).then(r)};document.readyState==='complete'||document.readyState==='interactive'&&document.querySelector('.hcards')?run():addEventListener('DOMContentLoaded',run)});
-var go=function(){if(d.classList.contains('hgo'))return;d.classList.add('hgo');try{sessionStorage.setItem('rg-hero-intro','1')}catch(e){}dispatchEvent(new Event('hero-go'))};
+var go=function(){if(d.classList.contains('hgo'))return;d.classList.add('hgo');try{sessionStorage.setItem('rg-hero-intro','1')}catch(e){}window.__heroGo=performance.now();dispatchEvent(new Event('hero-go'))};
 Promise.race([Promise.all([f,im]),new Promise(function(r){setTimeout(r,1200)})]).then(function(){requestAnimationFrame(function(){requestAnimationFrame(go)})});
 setTimeout(function(){d.classList.add('hdone');go()},7000)})();</script>
 <link rel="canonical" href="https://www.withregen.com/">
@@ -380,8 +380,10 @@ if(d.classList.contains('hrm')||window.__heroStill)return; // __heroStill: test 
 var vis=true;if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(hero);
 function tick(){if(!vis||document.hidden)return;var gone;cs.forEach(function(c){var s=c.dataset.s;if(s==='0'){c.dataset.s='x';gone=c}else if(s!=='x')c.dataset.s=String(+s-1)});
  setTimeout(function(){if(!gone)return;gone.classList.add('hnt');gone.dataset.s='3';void gone.offsetWidth;gone.classList.remove('hnt')},420)}
-addEventListener('hero-go',function(){if(d.classList.contains('hjs'))setTimeout(function(){d.classList.add('hdone')},2450);
- setTimeout(function(){tick();setInterval(tick,1350)},d.classList.contains('hskip')?1400:3400)});
+function start(){var late=window.__heroGo?performance.now()-window.__heroGo:0; // Framer injects this script after hydration: the head script may have fired hero-go already
+ if(d.classList.contains('hjs'))setTimeout(function(){d.classList.add('hdone')},Math.max(0,2450-late));
+ setTimeout(function(){tick();setInterval(tick,1350)},Math.max(0,(d.classList.contains('hskip')?1400:3400)-late))}
+if(window.__heroGo)start();else addEventListener('hero-go',start);
 })();</script>
 <script>document.documentElement.classList.add('js');</script>
 
